@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="armorGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e5e7eb"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <!-- 頸部與領口 -->
+  <rect x="275" y="295" width="50" height="45" fill="#f7cbb7" stroke="#3a2718" stroke-width="3"/>
+  <path d="M258 325 L342 325 L335 352 L265 352 Z" fill="url(#armorGrad)" stroke="#3a2718" stroke-width="3"/>
+
+  <!-- 左右肩甲 -->
+  <path d="M245 340 Q175 345 162 415 L220 440 L255 380 Z" fill="url(#armorGrad)" stroke="#3a2718" stroke-width="3.5"/>
+  <path d="M172 395 L228 418" stroke="#c59732" stroke-width="4"/>
+  <path d="M355 340 Q425 345 438 415 L380 440 L345 380 Z" fill="url(#armorGrad)" stroke="#3a2718" stroke-width="3.5"/>
+  <path d="M428 395 L372 418" stroke="#c59732" stroke-width="4"/>
+
+  <!-- 左手自然垂放 -->
+  <path d="M412 435 Q455 510 478 585 L445 605 Q420 530 385 465 Z" fill="url(#armorGrad)" stroke="#3a2718" stroke-width="3"/>
+
+  <!-- 腰甲與深綠百褶裙 -->
+  <path d="M235 555 L365 555 L425 715 L175 715 Z" fill="#1b4d3e" stroke="#112b22" stroke-width="3.5"/>
+  <path d="M260 560 L235 715 M300 560 L300 715 M340 560 L365 715" stroke="#112b22" stroke-width="2.5" opacity="0.7"/>
+
+  <!-- 兩側白色裙甲 + 金色百合扣飾 -->
+  <path d="M238 525 L165 565 L155 660 L252 630 Z" fill="url(#armorGrad)" stroke="#3a2718" stroke-width="3.5"/>
+  <path d="M362 525 L435 565 L445 660 L348 630 Z" fill="url(#armorGrad)" stroke="#3a2718" stroke-width="3.5"/>
+  <path d="M235 530 Q300 555 365 530 L358 560 Q300 582 242 560 Z" fill="#f8fafc" stroke="#c59732" stroke-width="3"/>
+  <circle cx="300" cy="560" r="9" fill="#eab308" stroke="#3a2718" stroke-width="2"/>
+</svg>

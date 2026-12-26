@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  
+        <path d="M350 385 L575 180 L590 198 L372 410 Z" fill="#e2e8f0" stroke="#334155" stroke-width="3.5"/>
+        <line x1="362" y1="398" x2="582" y2="189" stroke="#ffffff" stroke-width="2.5"/>
+        <path d="M312 340 Q345 375 388 425 L376 436 Q336 392 300 352 Z" fill="#facc15" stroke="#231410" stroke-width="3"/>
+      
+  <rect x="285" y="385" width="56" height="44" rx="14" transform="rotate(-38 314 408)" fill="#dc2626" stroke="#231410" stroke-width="3.5"/>
+</svg>

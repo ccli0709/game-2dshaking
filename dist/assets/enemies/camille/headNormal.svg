@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="fh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fce7f3"/>
+      <stop offset="100%" stop-color="#f9a8d4"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="222" cy="248" rx="11" ry="18" fill="#fff0f5" stroke="#231410" stroke-width="3"/>
+  <ellipse cx="378" cy="248" rx="11" ry="18" fill="#fff0f5" stroke="#231410" stroke-width="3"/>
+  <path d="M226 155 Q300 120 374 155 Q386 245 362 286 Q300 322 238 286 Q214 245 226 155 Z"
+        fill="#fff0f5" stroke="#231410" stroke-width="3.5"/>
+  <ellipse cx="254" cy="258" rx="24" ry="12" fill="#f43f5e" opacity="0.36"/>
+  <ellipse cx="346" cy="258" rx="24" ry="12" fill="#f43f5e" opacity="0.36"/>
+  
+      <ellipse cx="262" cy="235" rx="22" ry="17" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+      <ellipse cx="264" cy="236" rx="13" ry="14" fill="#f43f5e"/>
+      <ellipse cx="264" cy="236" rx="7" ry="8" fill="#881337"/>
+      <circle cx="257" cy="229" r="4" fill="#ffffff"/>
+      <circle cx="270" cy="242" r="2" fill="#ffffff"/>
+      <path d="M232 222 Q262 212 288 226" stroke="#0f172a" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+      <ellipse cx="338" cy="235" rx="22" ry="17" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+      <ellipse cx="336" cy="236" rx="13" ry="14" fill="#f43f5e"/>
+      <ellipse cx="336" cy="236" rx="7" ry="8" fill="#881337"/>
+      <circle cx="329" cy="229" r="4" fill="#ffffff"/>
+      <circle cx="342" cy="242" r="2" fill="#ffffff"/>
+      <path d="M368 222 Q338 212 312 226" stroke="#0f172a" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+      <path d="M240 200 L282 212 M360 200 L318 212" stroke="#231410" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M284 275 Q300 284 316 272" stroke="#231410" stroke-width="3" fill="none" stroke-linecap="round"/>
+    
+  <!-- 兩側鬢髮與前髮 -->
+  <path d="M220 198 Q224 108 300 112 Q376 108 380 198 Q364 142 312 138 Q254 138 220 198 Z"
+        fill="url(#fh)" stroke="#231410" stroke-width="3.2"/>
+  <path d="M220 195 Q208 265 222 325 Q236 285 232 225 Z" fill="url(#fh)" stroke="#231410" stroke-width="2.5"/>
+  <path d="M380 195 Q392 265 378 325 Q364 285 368 225 Z" fill="url(#fh)" stroke="#231410" stroke-width="2.5"/>
+  
+        <circle cx="240" cy="135" r="16" fill="#e11d48" stroke="#231410" stroke-width="2.5"/>
+        <circle cx="268" cy="122" r="14" fill="#fb7185" stroke="#231410" stroke-width="2.5"/>
+        <circle cx="360" cy="135" r="16" fill="#e11d48" stroke="#231410" stroke-width="2.5"/>
+      
+</svg>

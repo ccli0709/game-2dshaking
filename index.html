@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>2D Shaking - 豎屏節奏格擋</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-container">
+        <!-- Canvas 主舞台：背景 + 立繪(2D彈簧晃動) + 雙圓QTE + 粒子 -->
+        <canvas id="stage-canvas"></canvas>
+
+        <!-- 頂部 HUD -->
+        <header class="top-hud">
+          <div class="hp-bar-wrap">
+            <div class="avatar-badge" id="enemy-avatar">伊</div>
+            <div class="hp-info">
+              <div class="enemy-name-row">
+                <span id="enemy-name">伊索德</span>
+                <span id="enemy-hp-text">10000 / 10000</span>
+              </div>
+              <div class="hp-track">
+                <div class="hp-lag" id="hp-lag"></div>
+                <div class="hp-fill" id="hp-fill"></div>
+              </div>
+            </div>
+            <button class="fullscreen-btn" id="btn-open-admin" type="button" title="後台管理" aria-label="後台管理">
+              ⚙️
+            </button>
+            <button class="fullscreen-btn" id="btn-fullscreen" type="button" aria-label="全螢幕">
+              ⛶
+            </button>
+          </div>
+
+          <!-- 護盾 / 階段標記 -->
+          <div class="phase-shields" id="phase-shields">
+            <span class="shield active">🛡️</span>
+            <span class="shield active">🛡️</span>
+            <span class="shield active">🛡️</span>
+          </div>
+
+          <!-- 增益按鈕列 -->
+          <div class="buff-row">
+            <button class="buff-btn buff-purple" id="btn-buff-2x" type="button">
+              <span class="buff-title">💎 魔力2倍</span>
+              <span class="buff-sub" id="sub-buff-2x">點擊啟動 (15s)</span>
+            </button>
+            <button class="buff-btn buff-teal" id="btn-buff-auto" type="button">
+              <span class="buff-title">⚔️ 自動格擋</span>
+              <span class="buff-sub" id="sub-buff-auto">點擊啟動 (3次)</span>
+            </button>
+            <button class="buff-btn buff-gold" id="btn-buff-10x" type="button">
+              <span class="buff-title">⚡ 魔力10倍</span>
+              <span class="buff-sub" id="sub-buff-10x">點擊啟動 (5s)</span>
+            </button>
+          </div>
+
+          <!-- 敵人對話氣泡 -->
+          <div class="dialogue-bubble" id="dialogue-bubble">
+            剛才微微抖了一下，我全都看見了喔。想掩飾也是沒用的呢。
+          </div>
+        </header>
+
+        <!-- 中央狀態提示 (Fever Time 倒數 / 連擊 / 結果) -->
+        <div class="center-overlay" id="center-overlay">
+          <div class="fever-banner hidden" id="fever-banner">
+            <div class="fever-title">FEVER TIME!</div>
+            <div class="fever-timer"><span id="fever-time-left">0.0</span>s</div>
+            <div class="fever-combo"><span id="fever-combo-count">0</span> HITS</div>
+          </div>
+        </div>
+
+        <!-- 底部 HUD：10 格進度條 + 導覽列 -->
+        <footer class="bottom-hud">
+          <div class="round-panel">
+            <div class="round-slots" id="round-slots"></div>
+            <div class="round-progress-track">
+              <div class="round-progress-fill" id="round-progress-fill"></div>
+            </div>
+          </div>
+
+          <nav class="bottom-nav">
+            <button class="nav-btn" id="nav-stats" type="button" title="戰績">📊 戰績</button>
+            <button class="nav-btn" id="nav-reset" type="button" title="重置">🔄 重置</button>
+            <button class="nav-btn" id="nav-sound" type="button" title="音效">🔊 音效</button>
+          </nav>
+        </footer>
+
+        <!-- 開始遮罩 (解鎖手機 AudioContext) -->
+        <div class="start-modal" id="start-modal">
+          <div class="start-card">
+            <h1>2D SHAKING</h1>
+            <p>
+              點擊重合雙圓進行格擋反擊<br />
+              每 10 次攻擊進入 <strong>Fever Time</strong><br />
+              每次有效攻擊 <strong>+1 秒</strong> 狂熱連點
+            </p>
+            <button class="start-btn" id="btn-start" type="button">點擊開始戰鬥</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2D Shaking - 後台管理系統</title>
+    <script type="module" crossorigin src="/assets/admin-b6p_qXFm.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/StageCanvas-CWlq5ACG.js">
+    <link rel="stylesheet" crossorigin href="/assets/admin-BD1gE4VH.css">
+  </head>
+  <body>
+    <div class="admin-shell">
+      <header class="admin-header">
+        <div class="header-left">
+          <h1>2D SHAKING 後台管理中心</h1>
+          <span class="sync-badge" id="sync-status">已同步至本機資料庫</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" id="btn-export" type="button">匯出設定 JSON</button>
+          <label class="btn btn-secondary file-btn">
+            匯入 JSON
+            <input type="file" id="input-import" accept="application/json" hidden />
+          </label>
+          <button class="btn btn-danger" id="btn-reset-all" type="button">還原預設</button>
+          <button class="btn btn-primary" id="btn-open-front" type="button">開啟前台遊戲 ↗</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <!-- 左側管理區 -->
+        <section class="editor-pane">
+          <!-- 10 位敵人角色選擇列 -->
+          <div class="card enemy-roster-card">
+            <div class="roster-head">
+              <h2>選擇管理敵人 (共 10 位美少女)</h2>
+              <span class="hint-inline">點擊切換編輯對象，設為「出戰中」將同步至前台</span>
+            </div>
+            <div class="enemy-roster" id="enemy-roster"></div>
+          </div>
+
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="cg" type="button">🎭 敵人 2D CG 部位</button>
+            <button class="tab-btn" data-tab="bg" type="button">🖼️ 背景場景貼圖</button>
+            <button class="tab-btn" data-tab="dialogue" type="button">💬 對話台詞管理</button>
+          </div>
+
+          <!-- Tab 1: 敵人 CG 部位管理 -->
+          <div class="tab-panel active" id="panel-cg">
+            <div class="card basic-info-card">
+              <h2>敵人基本數值</h2>
+              <div class="form-grid-3">
+                <label class="field">
+                  <span>敵人名稱</span>
+                  <input type="text" id="input-enemy-name" />
+                </label>
+                <label class="field">
+                  <span>單條血量 (HP)</span>
+                  <input type="number" id="input-enemy-hp" min="100" step="500" />
+                </label>
+                <label class="field">
+                  <span>護盾階段數</span>
+                  <input type="number" id="input-enemy-shields" min="1" max="10" />
+                </label>
+              </div>
+            </div>
+
+            <div class="cg-parts-grid" id="cg-parts-grid"></div>
+          </div>
+
+          <!-- Tab 2: 背景場景管理 -->
+          <div class="tab-panel" id="panel-bg">
+            <div class="card bg-card">
+              <h2>戰鬥背景貼圖</h2>
+              <p class="hint">建議上傳 9:16 豎屏比例圖片（PNG / JPG / WebP）。未上傳時使用預設紫藤花林漸層。</p>
+              <div class="bg-upload-row">
+                <label class="btn btn-primary file-btn">
+                  上傳背景圖片
+                  <input type="file" id="input-bg-file" accept="image/*" hidden />
+                </label>
+                <button class="btn btn-danger" id="btn-bg-clear" type="button">清除背景</button>
+              </div>
+              <div class="bg-preview-box" id="bg-preview-box">
+                <span>尚未上傳自訂背景（使用預設背景）</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: 對話管理 -->
+          <div class="tab-panel" id="panel-dialogue">
+            <div class="card">
+              <h2>戰鬥情境台詞設定</h2>
+              <p class="hint">每行輸入一句台詞，戰鬥中將依情境隨機抽取顯示於敵人對話氣泡。</p>
+              <div class="dialogue-list" id="dialogue-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右側即時預覽區 (9:16 電腦模擬框) -->
+        <aside class="preview-pane">
+          <div class="preview-card">
+            <div class="preview-header">
+              <span>即時舞台預覽 (9:16)</span>
+              <span class="preview-sub" id="preview-enemy-label">伊索德</span>
+            </div>
+            <div class="preview-stage-wrap">
+              <canvas id="preview-canvas"></canvas>
+            </div>
+            <div class="preview-controls">
+              <button class="btn btn-primary" id="btn-test-hit" type="button">💥 測試受擊晃動</button>
+              <button class="btn btn-secondary" id="btn-test-lunge" type="button">⚔️ 測試攻擊前搖</button>
+              <button class="btn btn-secondary" id="btn-toggle-hurt" type="button">😤 切換受擊表情</button>
+              <button class="btn btn-danger" id="btn-test-chest-break" type="button">💔 測試胸甲破碎</button>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7cf73"/>
+      <stop offset="65%" stop-color="#dfa747"/>
+      <stop offset="100%" stop-color="#b97d26"/>
+    </linearGradient>
+  </defs>
+  <!-- 蓬鬆金髮後層 -->
+  <path d="M210 155 Q140 240 120 420 Q85 570 115 735 Q185 755 245 710 L355 710 Q425 755 495 735 Q535 560 485 400 Q450 230 385 155 Z"
+        fill="url(#hairGrad)" stroke="#3a2718" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 髮絲紋理陰影 -->
+  <path d="M165 380 Q135 520 150 675 M435 370 Q465 520 445 675" stroke="#a86d1c" stroke-width="3" fill="none" opacity="0.65"/>
+</svg>

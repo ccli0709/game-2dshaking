@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <radialGradient id="chestGrad" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#e5e7eb"/>
+      <stop offset="100%" stop-color="#b8c2cc"/>
+    </radialGradient>
+  </defs>
+  <!-- 白色騎士胸甲 -->
+  <path d="M225 365 Q300 340 375 365 Q435 425 415 500 Q375 545 300 538 Q225 545 185 500 Q165 425 225 365 Z"
+        fill="url(#chestGrad)" stroke="#3a2718" stroke-width="3.5"/>
+  <!-- 中心金色百合花與麥穗刺繡 -->
+  <path d="M300 385 L307 402 L322 400 L310 412 L314 426 L300 418 L286 426 L290 412 L278 400 L293 402 Z"
+        fill="#eab308" stroke="#713f12" stroke-width="1.5"/>
+  <g stroke="#c59732" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M292 435 Q255 460 235 505"/>
+    <path d="M308 435 Q345 460 365 505"/>
+    <path d="M275 450 L255 445 M262 468 L242 465 M250 486 L230 486"/>
+    <path d="M325 450 L345 445 M338 468 L358 465 M350 486 L370 486"/>
+  </g>
+</svg>

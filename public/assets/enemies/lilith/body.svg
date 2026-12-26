@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </linearGradient>
+  </defs>
+  <!-- 脖子與鎖骨 -->
+  <rect x="276" y="290" width="48" height="50" fill="#fbe8ef" stroke="#231410" stroke-width="3"/>
+  <path d="M245 340 Q300 375 355 340 L375 390 L225 390 Z" fill="#fbe8ef" stroke="#231410" stroke-width="3"/>
+  <!-- 頸圈/領飾 -->
+  <path d="M266 322 Q300 338 334 322 L330 338 Q300 352 270 338 Z" fill="#f43f5e" stroke="#231410" stroke-width="2.5"/>
+  <!-- 雙肩與手臂 -->
+  <path d="M242 342 Q175 350 158 422 L218 446 L252 382 Z" fill="url(#bodyG)" stroke="#231410" stroke-width="3.5"/>
+  <path d="M358 342 Q425 350 442 422 L382 446 L348 382 Z" fill="url(#bodyG)" stroke="#231410" stroke-width="3.5"/>
+  <path d="M412 435 Q455 510 478 592 L442 608 Q418 532 385 465 Z" fill="#fbe8ef" stroke="#231410" stroke-width="3"/>
+  <!-- 束腰 -->
+  <path d="M242 490 L358 490 L368 552 L232 552 Z" fill="#581c87" stroke="#231410" stroke-width="3"/>
+  <circle cx="300" cy="542" r="10" fill="#f43f5e" stroke="#231410" stroke-width="2.5"/>
+  
+      <path d="M235 545 L365 545 L435 720 L165 720 Z" fill="#581c87" stroke="#231410" stroke-width="3.5"/>
+      <path d="M255 550 L225 720 M285 550 L275 720 M315 550 L325 720 M345 550 L375 720" stroke="#09060e" stroke-width="2.5" opacity="0.45"/>
+      <path d="M165 720 Q200 704 235 720 Q270 704 300 720 Q330 704 365 720 Q400 704 435 720" fill="none" stroke="#f43f5e" stroke-width="4"/>
+      <path d="M235 525 L165 568 L155 660 L252 630 Z" fill="#18181b" stroke="#231410" stroke-width="3.5"/>
+      <path d="M365 525 L435 568 L445 660 L348 630 Z" fill="#18181b" stroke="#231410" stroke-width="3.5"/>
+    
+</svg>

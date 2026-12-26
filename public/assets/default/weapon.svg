@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+  <!-- 騎士劍身 (斜指右上) -->
+  <path d="M350 385 L575 180 L590 198 L372 410 Z" fill="url(#bladeGrad)" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="362" y1="398" x2="582" y2="189" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- 金色十字護手 + 綠寶石 -->
+  <path d="M312 340 Q345 375 388 425 L376 436 Q336 392 300 352 Z" fill="#eab308" stroke="#3a2718" stroke-width="3"/>
+  <polygon points="354,394 364,386 368,398 358,406" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
+
+  <!-- 白色騎士手套握拳 -->
+  <rect x="285" y="385" width="58" height="46" rx="14" transform="rotate(-38 314 408)" fill="#f8fafc" stroke="#3a2718" stroke-width="3.5"/>
+  <path d="M298 408 L322 388 M306 418 L330 398" stroke="#94a3b8" stroke-width="2.5"/>
+</svg>

@@ -1,8 +1,11 @@
 import './admin.css';
 import {
   CG_PART_META,
+  DEFAULT_STYLE_PROMPT,
   DIALOGUE_META,
+  buildEnemySheetPrompt,
   createDefaultConfig,
+  createDefaultPoseSheet,
   loadGameConfig,
   readFileAsDataUrl,
   saveGameConfig,
@@ -50,6 +53,8 @@ class AdminApp {
     this.selectedEnemyId = this.config.activeEnemyId;
     this.bindTabs();
     this.bindHeaderAndPreviewControls();
+    this.bindPoseSheetControls();
+    this.bindStylePromptControls();
     this.renderRoster();
     this.renderFormFromEnemy();
     await this.previewStage.applyEnemy(this.getCurrentEnemy());
@@ -224,6 +229,7 @@ class AdminApp {
     this.inputShields.value = String(enemy.maxShields);
     this.previewEnemyLabel.textContent = `${enemy.name} (${enemy.title})`;
 
+    this.renderPoseSheetStatus(enemy);
     this.renderCgPartCards(enemy);
     this.renderBgPreview();
     this.renderDialogueEditors(enemy);
@@ -278,7 +284,8 @@ class AdminApp {
         if (!file) return;
         part.image = await readFileAsDataUrl(file);
         await this.persistAndSync();
-        this.renderCgPartCards(enemy);
+        this.renderPoseSheetStatus(enemy);
+    this.renderCgPartCards(enemy);
       });
 
       const clearBtn = card.querySelector<HTMLButtonElement>(`[data-clear="${meta.key}"]`)!;
@@ -288,7 +295,8 @@ class AdminApp {
         part.offsetY = 0;
         part.scale = 1;
         await this.persistAndSync();
-        this.renderCgPartCards(enemy);
+        this.renderPoseSheetStatus(enemy);
+    this.renderCgPartCards(enemy);
       });
 
       const bindSlider = (
@@ -342,6 +350,145 @@ class AdminApp {
         void this.persistAndSync(false);
       });
       this.dialogueList.appendChild(wrap);
+    });
+  }
+
+  private bindPoseSheetControls(): void {
+    const fileInput = document.getElementById('input-posesheet-file') as HTMLInputElement | null;
+    const chromaChk = document.getElementById('chk-posesheet-chroma') as HTMLInputElement | null;
+    const btnCopyPrompt = document.getElementById('btn-copy-sheet-prompt');
+    const inputScale = document.getElementById('input-ps-scale') as HTMLInputElement | null;
+    const inputOy = document.getElementById('input-ps-oy') as HTMLInputElement | null;
+    const inputChestY = document.getElementById('input-ps-chesty') as HTMLInputElement | null;
+
+    fileInput?.addEventListener('change', async () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const rawUrl = await readFileAsDataUrl(file);
+      const finalUrl = chromaChk?.checked ? await this.removeChromaGreen(rawUrl) : rawUrl;
+      const enemy = this.getCurrentEnemy();
+      enemy.poseSheet = enemy.poseSheet ?? createDefaultPoseSheet();
+      enemy.poseSheet.cols = 5;
+      enemy.poseSheet.rows = 4;
+      enemy.poseSheet.image = finalUrl;
+      await this.persistAndSync(true);
+      this.renderPoseSheetStatus(enemy);
+      fileInput.value = '';
+    });
+
+    btnCopyPrompt?.addEventListener('click', async () => {
+      const prompt = buildEnemySheetPrompt(this.getCurrentEnemy(), this.config.stylePrompt);
+      await navigator.clipboard.writeText(prompt);
+      const orig = btnCopyPrompt.textContent;
+      btnCopyPrompt.textContent = '✅ 已複製 Prompt';
+      setTimeout(() => (btnCopyPrompt.textContent = orig), 1500);
+    });
+
+    const syncSliders = () => {
+      const enemy = this.getCurrentEnemy();
+      if (!enemy.poseSheet) return;
+      if (inputScale) enemy.poseSheet.scale = Number(inputScale.value);
+      if (inputOy) enemy.poseSheet.offsetY = Number(inputOy.value);
+      if (inputChestY) enemy.poseSheet.deformZones.chest.cy = Number(inputChestY.value);
+      this.renderPoseSheetStatus(enemy);
+      void this.persistAndSync(false);
+    };
+
+    inputScale?.addEventListener('input', syncSliders);
+    inputOy?.addEventListener('input', syncSliders);
+    inputChestY?.addEventListener('input', syncSliders);
+  }
+
+  private bindStylePromptControls(): void {
+    const textarea = document.getElementById('input-style-prompt') as HTMLTextAreaElement | null;
+    const btnSave = document.getElementById('btn-style-save');
+    const btnReset = document.getElementById('btn-style-reset');
+    const statusEl = document.getElementById('style-prompt-status');
+
+    if (textarea) {
+      textarea.value = this.config.stylePrompt || DEFAULT_STYLE_PROMPT;
+      textarea.addEventListener('input', () => {
+        this.config.stylePrompt = textarea.value;
+        void this.persistAndSync(false);
+      });
+    }
+
+    btnSave?.addEventListener('click', async () => {
+      if (textarea) {
+        this.config.stylePrompt = textarea.value.trim() || DEFAULT_STYLE_PROMPT;
+      }
+      await this.persistAndSync(false);
+      if (statusEl) {
+        statusEl.textContent = '✅ 已儲存全局畫風提示詞';
+        setTimeout(() => (statusEl.textContent = ''), 2000);
+      }
+    });
+
+    btnReset?.addEventListener('click', async () => {
+      this.config.stylePrompt = DEFAULT_STYLE_PROMPT;
+      if (textarea) textarea.value = DEFAULT_STYLE_PROMPT;
+      await this.persistAndSync(false);
+      if (statusEl) {
+        statusEl.textContent = '↺ 已還原預設畫風提示詞';
+        setTimeout(() => (statusEl.textContent = ''), 2000);
+      }
+    });
+  }
+
+  private renderPoseSheetStatus(enemy: EnemyProfile): void {
+    const statusEl = document.getElementById('posesheet-status');
+    const inputScale = document.getElementById('input-ps-scale') as HTMLInputElement | null;
+    const inputOy = document.getElementById('input-ps-oy') as HTMLInputElement | null;
+    const inputChestY = document.getElementById('input-ps-chesty') as HTMLInputElement | null;
+    const valScale = document.getElementById('val-ps-scale');
+    const valOy = document.getElementById('val-ps-oy');
+    const valChestY = document.getElementById('val-ps-chesty');
+
+    const ps = enemy.poseSheet;
+    if (ps) {
+      if (inputScale) inputScale.value = String(ps.scale);
+      if (inputOy) inputOy.value = String(ps.offsetY);
+      if (inputChestY) inputChestY.value = String(ps.deformZones.chest.cy);
+      if (valScale) valScale.textContent = ps.scale.toFixed(2);
+      if (valOy) valOy.textContent = String(ps.offsetY);
+      if (valChestY) valChestY.textContent = ps.deformZones.chest.cy.toFixed(2);
+    }
+    if (statusEl) {
+      statusEl.textContent = ps?.image
+        ? '✅ 已啟用 5×4 整張立繪（局部網格變形模式）'
+        : '尚未匯入 5×4 立繪（目前使用下方 8 層分件）';
+    }
+  }
+
+  /** 一鍵去除純綠幕 (#00FF00) 背景，轉為透明 PNG DataURL */
+  private removeChromaGreen(dataUrl: string): Promise<string> {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const ctx = c.getContext('2d');
+        if (!ctx) {
+          resolve(dataUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0);
+        const imgData = ctx.getImageData(0, 0, c.width, c.height);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i];
+          const g = d[i + 1];
+          const b = d[i + 2];
+          if (g > 150 && g > r * 1.35 && g > b * 1.35) {
+            d[i + 3] = 0;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+        resolve(c.toDataURL('image/png'));
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
     });
   }
 

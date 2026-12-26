@@ -24,7 +24,18 @@ export interface VocabQuestion {
 interface StoredVocabState {
   difficulty: number;
   correctCounts: Record<number, number>;
+  wrongCounts?: Record<number, number>;
   activePoolIds: number[];
+}
+
+export interface WordRecord {
+  id: number;
+  en: string;
+  zh: string;
+  lv: number;
+  correct: number;
+  wrong: number;
+  mastered: boolean;
 }
 
 const STORAGE_KEY = '2dshaking_vocab_progress_v1';
@@ -79,6 +90,7 @@ export class VocabManager {
         this.state = {
           difficulty: Math.min(10, Math.max(1, Number(parsed.difficulty) || 1)),
           correctCounts: parsed.correctCounts ?? {},
+          wrongCounts: parsed.wrongCounts ?? {},
           activePoolIds: Array.isArray(parsed.activePoolIds) ? parsed.activePoolIds : [],
         };
       }
@@ -240,6 +252,63 @@ export class VocabManager {
     return { newCount, isUltimate, mastered };
   }
 
+  recordWrong(wordId: number): void {
+    const wc = this.state.wrongCounts ?? {};
+    wc[wordId] = (wc[wordId] ?? 0) + 1;
+    this.state.wrongCounts = wc;
+    this.saveState();
+  }
+
+  getTotalCorrectAnswers(): number {
+    return Object.values(this.state.correctCounts).reduce((sum, v) => sum + (v || 0), 0);
+  }
+
+  getWordRecords(): WordRecord[] {
+    const wc = this.state.wrongCounts ?? {};
+    const list: WordRecord[] = [];
+    for (const w of this.words) {
+      const correct = this.state.correctCounts[w.id] ?? 0;
+      const wrong = wc[w.id] ?? 0;
+      if (correct > 0 || wrong > 0) {
+        list.push({
+          id: w.id,
+          en: w.en,
+          zh: w.zh,
+          lv: w.lv,
+          correct,
+          wrong,
+          mastered: correct >= MASTERY_THRESHOLD,
+        });
+      }
+    }
+    list.sort((a, b) => Number(b.mastered) - Number(a.mastered) || b.correct - a.correct || b.wrong - a.wrong);
+    return list;
+  }
+
+  getLevelMasteryStats(): {
+    all: { mastered: number; total: number };
+    byLevel: Record<number, { mastered: number; total: number }>;
+  } {
+    const byLevel: Record<number, { mastered: number; total: number }> = {};
+    for (let lv = 1; lv <= 10; lv++) {
+      byLevel[lv] = { mastered: 0, total: 0 };
+    }
+    let allMastered = 0;
+    for (const w of this.words) {
+      const m = this.isMastered(w.id);
+      if (m) allMastered += 1;
+      const bucket = byLevel[w.lv];
+      if (bucket) {
+        bucket.total += 1;
+        if (m) bucket.mastered += 1;
+      }
+    }
+    return {
+      all: { mastered: allMastered, total: this.words.length },
+      byLevel,
+    };
+  }
+
   getStats(): {
     totalWords: number;
     masteredTotal: number;
@@ -271,6 +340,7 @@ export class VocabManager {
 
   resetProgress(): void {
     this.state.correctCounts = {};
+    this.state.wrongCounts = {};
     this.state.activePoolIds = [];
     this.refillActivePool();
     this.saveState();

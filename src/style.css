@@ -254,6 +254,23 @@ body {
   display: none;
 }
 
+/* 題目圓角方框（位於答案選項下方、10 格招式記錄上方，與答案選項同透明度） */
+.question-box {
+  background: rgba(15, 23, 42, 0.84);
+  color: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.question-box::after {
+  display: none;
+}
+
 /* 中央 Fever 提示 */
 .center-overlay {
   position: absolute;
@@ -569,4 +586,164 @@ body {
   border: 1px dashed rgba(250, 204, 21, 0.5);
   border-radius: 10px;
   padding: 8px 10px;
+}
+
+/* 戰績與角色解鎖彈窗 */
+.stats-card {
+  max-height: 82%;
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stats-tab-btn {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stats-tab-btn.active {
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  border-color: #fde68a;
+  color: #fff;
+}
+
+.stats-panel {
+  flex: 1;
+  min-height: 180px;
+  max-height: 300px;
+  overflow-y: auto;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding-right: 4px;
+}
+
+.stats-panel.hidden {
+  display: none;
+}
+
+.enemy-unlock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.enemy-unlock-row.is-locked {
+  opacity: 0.65;
+}
+
+.enemy-unlock-row.is-active {
+  border-color: #fde047;
+  background: rgba(250, 204, 21, 0.12);
+}
+
+.enemy-unlock-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.enemy-unlock-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.enemy-unlock-meta {
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.enemy-action-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.enemy-action-btn.is-current {
+  background: rgba(250, 204, 21, 0.25);
+  color: #fde047;
+  cursor: default;
+}
+
+.word-record-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+}
+
+.word-record-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.word-record-en {
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.word-record-zh {
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.word-record-stat {
+  font-weight: 700;
+  color: #fde68a;
+  white-space: nowrap;
+}
+
+.stats-lv-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.stats-lv-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stats-lv-btn.active {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  border-color: #f9a8d4;
+  color: #fff;
 }

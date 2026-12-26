@@ -10,6 +10,7 @@ export class HudController {
   private shields: HTMLElement[] = [];
   private dialogue = document.getElementById('dialogue-bubble') as HTMLElement;
   private replyBubble = document.getElementById('reply-bubble') as HTMLElement;
+  private replyHideTimer: number | null = null;
 
   private roundSlotsContainer = document.getElementById('round-slots') as HTMLElement;
   private roundProgressFill = document.getElementById('round-progress-fill') as HTMLElement;
@@ -90,6 +91,10 @@ export class HudController {
   }
 
   setReplyDialogue(text: string | null): void {
+    if (this.replyHideTimer !== null) {
+      window.clearTimeout(this.replyHideTimer);
+      this.replyHideTimer = null;
+    }
     if (!text) {
       this.replyBubble.textContent = '';
       this.replyBubble.classList.add('hidden');
@@ -97,6 +102,11 @@ export class HudController {
     }
     this.replyBubble.textContent = text;
     this.replyBubble.classList.remove('hidden');
+    this.replyHideTimer = window.setTimeout(() => {
+      this.replyHideTimer = null;
+      this.replyBubble.textContent = '';
+      this.replyBubble.classList.add('hidden');
+    }, 3000);
   }
 
   showFever(active: boolean, timeLeft = 0, combo = 0): void {

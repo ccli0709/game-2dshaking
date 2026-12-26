@@ -1,6 +1,6 @@
 import type { JiggleRig } from './JigglePhysics';
 import type { QTETarget } from '../gameplay/QTEManager';
-import type { CgPartKey, EnemyProfile } from '../storage/AssetStore';
+import { POSE_ORDER, type CgPartKey, type DeformZone, type EnemyProfile, type PoseKey } from '../storage/AssetStore';
 
 interface FloatingText {
   x: number;
@@ -71,7 +71,12 @@ export class StageCanvas {
 
   private bgImage: HTMLImageElement | null = null;
   private partImages: Partial<Record<CgPartKey, HTMLImageElement>> = {};
+  private poseBitmaps: Partial<Record<PoseKey, HTMLCanvasElement>> = {};
   private activeEnemy: EnemyProfile | null = null;
+  private activeActionPose: PoseKey = 'idle';
+  private hurtPose: PoseKey = 'hurtMiddle';
+  private poseActionTimer = 0;
+  private isCleared = false;
 
   constructor(private canvas: HTMLCanvasElement) {
     const context = canvas.getContext('2d');
@@ -118,6 +123,32 @@ export class StageCanvas {
       }),
     );
     this.partImages = nextParts;
+
+    // 若有設定 5x4 合併立繪，預先切為 20 張離屏位圖快取
+    const nextPoses: Partial<Record<PoseKey, HTMLCanvasElement>> = {};
+    if (enemy.poseSheet?.image) {
+      const sheetImg = await this.loadImg(enemy.poseSheet.image);
+      const cols = 5;
+      const rows = 4;
+      const cellW = Math.floor(sheetImg.width / cols);
+      const cellH = Math.floor(sheetImg.height / rows);
+      POSE_ORDER.forEach((pose, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        if (row >= rows || cellW <= 0 || cellH <= 0) return;
+        const c = document.createElement('canvas');
+        c.width = cellW;
+        c.height = cellH;
+        const cctx = c.getContext('2d');
+        if (cctx) {
+          cctx.drawImage(sheetImg, col * cellW, row * cellH, cellW, cellH, 0, 0, cellW, cellH);
+          nextPoses[pose] = c;
+        }
+      });
+      nextPoses.attackWindup = nextPoses.attackWindup ?? nextPoses.attackTop;
+      nextPoses.hurt = nextPoses.hurt ?? nextPoses.hurtMiddle;
+    }
+    this.poseBitmaps = nextPoses;
   }
 
   private loadImg(src: string): Promise<HTMLImageElement> {
@@ -133,6 +164,15 @@ export class StageCanvas {
     this.forceHurtPreview = force;
   }
 
+  setPoseAction(pose: PoseKey, durationSec = 0): void {
+    this.activeActionPose = pose;
+    this.poseActionTimer = durationSec;
+  }
+
+  setCleared(cleared: boolean): void {
+    this.isCleared = cleared;
+  }
+
   resize(): void {
     const rect = this.canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -143,10 +183,19 @@ export class StageCanvas {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  triggerHitFeedback(power = 1, color = '#fde047'): void {
+  triggerHitFeedback(power = 1, color = '#fde047', hitNormY?: number): void {
     this.hitFlash = Math.min(1, 0.55 * power);
     this.screenShake = Math.min(10, 5 * power);
     this.enemyHurtTimer = 0.28;
+    if (hitNormY !== undefined) {
+      if (hitNormY < 0.42) {
+        this.hurtPose = 'hurtTop';
+      } else if (hitNormY < 0.68) {
+        this.hurtPose = 'hurtMiddle';
+      } else {
+        this.hurtPose = 'hurtBottom';
+      }
+    }
     this.slashes.push({
       x: this.width * (0.35 + Math.random() * 0.3),
       y: this.height * (0.38 + Math.random() * 0.22),
@@ -190,9 +239,12 @@ export class StageCanvas {
     this.spawnFloatingText(0.5, 0.44, 'CHEST BREAK!!', '#f472b6', 1.45);
   }
 
-  /** 敵人成功攻擊時的畫面震動與紅色劈砍軌跡 */
+  /** 敵人成功攻擊時的畫面震動與紅色劈砍軌跡（隨機三種攻擊立繪） */
   triggerEnemyAttackFeedback(): void {
     this.screenShake = 9;
+    const attackPoses: PoseKey[] = ['attackTop', 'attackMiddle', 'attackBottom'];
+    const picked = attackPoses[Math.floor(Math.random() * attackPoses.length)];
+    this.setPoseAction(picked, 0.35);
     this.slashes.push({
       x: this.width * 0.5,
       y: this.height * 0.52,
@@ -253,6 +305,10 @@ export class StageCanvas {
     if (this.hitFlash > 0) this.hitFlash = Math.max(0, this.hitFlash - dt * 3.8);
     if (this.screenShake > 0) this.screenShake = Math.max(0, this.screenShake - dt * 28);
     if (this.enemyHurtTimer > 0) this.enemyHurtTimer = Math.max(0, this.enemyHurtTimer - dt);
+    if (this.poseActionTimer > 0) {
+      this.poseActionTimer = Math.max(0, this.poseActionTimer - dt);
+      if (this.poseActionTimer === 0) this.activeActionPose = 'idle';
+    }
 
     // 敵人隨機左右 + 前後走位
     this.moveTimeAcc += dt;
@@ -462,6 +518,191 @@ export class StageCanvas {
     return true;
   }
 
+  private resolveActivePose(isHurt: boolean): PoseKey {
+    let base: PoseKey = 'idle';
+    if (this.isCleared) {
+      base = 'clear';
+    } else if (isHurt) {
+      base = this.hurtPose;
+    } else if (this.poseActionTimer > 0 && this.activeActionPose !== 'idle') {
+      base = this.activeActionPose;
+    } else if (this.chestBroken) {
+      return this.poseBitmaps.idle_broken ? 'idle_broken' : 'chestBreak';
+    }
+
+    if (this.chestBroken) {
+      const brokenMap: Partial<Record<PoseKey, PoseKey>> = {
+        idle: 'idle_broken',
+        attackWindup: 'attackTop_broken',
+        attackTop: 'attackTop_broken',
+        attackMiddle: 'attackMiddle_broken',
+        attackBottom: 'attackBottom_broken',
+        attackSlash: 'attackSlash_broken',
+        hurt: 'hurtMiddle_broken',
+        hurtTop: 'hurtTop_broken',
+        hurtMiddle: 'hurtMiddle_broken',
+        hurtBottom: 'hurtBottom_broken',
+        clear: 'clear_broken',
+      };
+      const brokenKey = brokenMap[base];
+      if (brokenKey && this.poseBitmaps[brokenKey]) {
+        return brokenKey;
+      }
+    }
+    return base;
+  }
+
+  private gaussianWeight(u: number, v: number, z: DeformZone): number {
+    const dx = (u - z.cx) / Math.max(0.01, z.rx);
+    const dy = (v - z.cy) / Math.max(0.01, z.ry);
+    return Math.exp(-0.5 * (dx * dx + dy * dy));
+  }
+
+  private drawTexturedTriangle(
+    ctx: CanvasRenderingContext2D,
+    img: HTMLCanvasElement,
+    sx0: number,
+    sy0: number,
+    sx1: number,
+    sy1: number,
+    sx2: number,
+    sy2: number,
+    dx0: number,
+    dy0: number,
+    dx1: number,
+    dy1: number,
+    dx2: number,
+    dy2: number,
+  ): void {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(dx0, dy0);
+    ctx.lineTo(dx1, dy1);
+    ctx.lineTo(dx2, dy2);
+    ctx.closePath();
+    ctx.clip();
+
+    const denom = sx0 * (sy1 - sy2) - sy0 * (sx1 - sx2) + (sx1 * sy2 - sx2 * sy1);
+    if (Math.abs(denom) < 1e-5) {
+      ctx.restore();
+      return;
+    }
+    const a = (dx0 * (sy1 - sy2) - sy0 * (dx1 - dx2) + (dx1 * sy2 - dx2 * sy1)) / denom;
+    const b = (dy0 * (sy1 - sy2) - sy0 * (dy1 - dy2) + (dy1 * sy2 - dy2 * sy1)) / denom;
+    const c = (sx0 * (dx1 - dx2) - dx0 * (sx1 - sx2) + (sx1 * dx2 - sx2 * dx1)) / denom;
+    const d = (sx0 * (dy1 - dy2) - dy0 * (sx1 - sx2) + (sx1 * dy2 - sx2 * dy1)) / denom;
+    const e =
+      (sx0 * (sy1 * dx2 - sy2 * dx1) - sy0 * (sx1 * dx2 - sx2 * dx1) + dx0 * (sx1 * sy2 - sx2 * sy1)) /
+      denom;
+    const f =
+      (sx0 * (sy1 * dy2 - sy2 * dy1) - sy0 * (sx1 * dy2 - sx2 * dy1) + dy0 * (sx1 * sy2 - sx2 * sy1)) /
+      denom;
+
+    ctx.transform(a, b, c, d, e, f);
+    ctx.drawImage(img, 0, 0);
+    ctx.restore();
+  }
+
+  private drawPoseMesh(
+    ctx: CanvasRenderingContext2D,
+    bx: number,
+    by: number,
+    baseSize: number,
+    rig: JiggleRig,
+    timeSec: number,
+    isHurt: boolean,
+  ): boolean {
+    const cfg = this.activeEnemy?.poseSheet;
+    if (!cfg) return false;
+    const pose = this.resolveActivePose(isHurt);
+    const img = this.poseBitmaps[pose] ?? this.poseBitmaps.idle;
+    if (!img) return false;
+
+    const cols = 8;
+    const rows = 10;
+    const isAttackPose = pose.startsWith('attack');
+    const isHurtPose = pose.startsWith('hurt');
+    const poseScale = isAttackPose ? 1.3 : isHurtPose ? 1 / 1.1 : 1;
+    const drawSize = baseSize * cfg.scale * poseScale;
+    const depthAnchorY = isAttackPose ? drawSize * 0.06 : isHurtPose ? -drawSize * 0.04 : 0;
+    const ox = bx + cfg.offsetX - drawSize * 0.5;
+    const maxBottomY = this.height * 0.92;
+    const rawOy = by + cfg.offsetY - drawSize * 0.5 + depthAnchorY;
+    const oy = Math.min(rawOy, maxBottomY - drawSize * 0.95);
+    const breath = Math.sin(timeSec * 2.8) * 3;
+    const z = cfg.deformZones;
+
+    const pts: { sx: number; sy: number; dx: number; dy: number }[][] = [];
+    for (let r = 0; r <= rows; r++) {
+      const v = r / rows;
+      const rowPts: { sx: number; sy: number; dx: number; dy: number }[] = [];
+      for (let c = 0; c <= cols; c++) {
+        const u = c / cols;
+        const wChest = this.gaussianWeight(u, v, z.chest);
+        const wHair = this.gaussianWeight(u, v, z.hairL) + this.gaussianWeight(u, v, z.hairR);
+        const wSkirt = this.gaussianWeight(u, v, z.skirt);
+
+        const chestDx = wChest * rig.chest.x * 0.55;
+        const chestDy = wChest * (rig.chest.y * 0.75 + breath * 0.8);
+        const squeezeX = wChest * (u - z.chest.cx) * (-rig.chest.y * 0.03);
+
+        const hairDx = wHair * (rig.hair.x * 0.55 + Math.sin(timeSec * 3 + v * 4) * 2.2);
+        const hairDy = wHair * rig.hair.y * 0.32;
+        const skirtDx = wSkirt * rig.body.x * 0.4;
+
+        rowPts.push({
+          sx: u * img.width,
+          sy: v * img.height,
+          dx: ox + u * drawSize + chestDx + squeezeX + hairDx + skirtDx,
+          dy: oy + v * drawSize + chestDy + hairDy,
+        });
+      }
+      pts.push(rowPts);
+    }
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const p00 = pts[r][c];
+        const p10 = pts[r][c + 1];
+        const p01 = pts[r + 1][c];
+        const p11 = pts[r + 1][c + 1];
+        this.drawTexturedTriangle(
+          ctx,
+          img,
+          p00.sx,
+          p00.sy,
+          p10.sx,
+          p10.sy,
+          p01.sx,
+          p01.sy,
+          p00.dx,
+          p00.dy,
+          p10.dx,
+          p10.dy,
+          p01.dx,
+          p01.dy,
+        );
+        this.drawTexturedTriangle(
+          ctx,
+          img,
+          p10.sx,
+          p10.sy,
+          p11.sx,
+          p11.sy,
+          p01.sx,
+          p01.sy,
+          p10.dx,
+          p10.dy,
+          p11.dx,
+          p11.dy,
+          p01.dx,
+          p01.dy,
+        );
+      }
+    }
+    return true;
+  }
+
   private drawCharacter(
     ctx: CanvasRenderingContext2D,
     w: number,
@@ -470,13 +711,18 @@ export class StageCanvas {
     timeSec: number,
   ): void {
     const baseX = w * 0.5 + this.moveX;
-    const depthOffsetY = (this.moveDepth - 1) * h * 0.14;
-    const baseY = h * 0.54 + depthOffsetY - this.stepBob;
+    const depthOffsetY = (this.moveDepth - 1) * h * 0.1;
+    const baseY = h * 0.56 + depthOffsetY - this.stepBob;
     const breath = Math.sin(timeSec * 2.8) * 3;
     const bx = baseX + rig.body.x;
     const by = baseY + rig.body.y + breath;
     const isHurt = this.forceHurtPreview || this.enemyHurtTimer > 0;
     const partBaseSize = h * 0.72 * this.moveDepth;
+
+    // 若已匯入單張 3x2 立繪表，優先以局部網格變形渲染
+    if (this.drawPoseMesh(ctx, bx, by, partBaseSize, rig, timeSec, isHurt)) {
+      return;
+    }
 
     const headX = bx + rig.head.x;
     const headY = by + rig.head.y;

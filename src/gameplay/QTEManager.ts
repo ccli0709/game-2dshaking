@@ -164,6 +164,22 @@ export class QTEManager {
     return this.resolveCorrectHit(multiplier, false, bestChoice.index);
   }
 
+  /**
+   * 玩家透過鍵盤選擇選項 (0: 左, 1: 中/上, 2: 右)
+   */
+  handleChoiceIndex(choiceIndex: number, multiplier: number): JudgeResult | null {
+    const t = this.activeTarget;
+    if (!t || t.resolved) return null;
+    const choice = t.choices[choiceIndex];
+    if (!choice) return null;
+
+    if (!choice.isCorrect) {
+      return this.markMiss(true, choice.index);
+    }
+
+    return this.resolveCorrectHit(multiplier, false, choice.index);
+  }
+
   private resolveCorrectHit(
     multiplier: number,
     forcePerfect: boolean,

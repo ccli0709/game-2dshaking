@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .cell-bg { fill: #1e293b; stroke: #334155; stroke-width: 2; }
+      .safe-box { fill: none; stroke: #38bdf8; stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.45; }
+      .center-axis { stroke: #64748b; stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.4; }
+      .label-bg { fill: #020617; opacity: 0.85; }
+      .label-txt { fill: #f8fafc; font-family: system-ui, sans-serif; font-size: 18px; font-weight: 700; }
+      .sub-txt { fill: #94a3b8; font-family: system-ui, sans-serif; font-size: 13px; }
+      .zone-chest { fill: rgba(244, 114, 182, 0.22); stroke: #f472b6; stroke-width: 2; stroke-dasharray: 5 3; }
+      .zone-hair { fill: rgba(56, 189, 248, 0.16); stroke: #38bdf8; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .zone-skirt { fill: rgba(250, 204, 21, 0.14); stroke: #facc15; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .skin { fill: #fde8dc; stroke: #1e2430; stroke-width: 2.5; }
+      .hair { fill: #f3c969; stroke: #1e2430; stroke-width: 2.5; }
+      .armor { fill: #f8fafc; stroke: #1e2430; stroke-width: 2.5; }
+      .inner { fill: #1f4e43; stroke: #1e2430; stroke-width: 2.5; }
+      .gold { fill: #eab308; stroke: #1e2430; stroke-width: 2; }
+      .sword { fill: #cbd5e1; stroke: #1e2430; stroke-width: 2.5; }
+      .eye { fill: #2f855a; }
+      .blush { fill: rgba(244, 63, 94, 0.38); }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1536" height="1024" />
+
+  <!-- Cell 0: idle (0, 0) -->
+  <g transform="translate(0, 0)">
+    <rect class="cell-bg" x="4" y="4" width="504" height="504" rx="12" />
+    <rect class="safe-box" x="40" y="40" width="432" height="432" />
+    <line class="center-axis" x1="256" y1="20" x2="256" y2="492" />
+    <!-- Character: Idle -->
+    <g transform="translate(256, 280)">
+      <path class="hair" d="M-55,-145 C-88,-50 -85,60 -60,130 L60,130 C85,60 88,-50 55,-145 Z" />
+      <path class="inner" d="M-42,30 L42,30 L65,175 L-65,175 Z" />
+      <path class="armor" d="M-46,-45 L46,-45 L40,45 L-40,45 Z" />
+      <!-- Chest -->
+      <ellipse class="armor" cx="-19" cy="-12" rx="22" ry="20" />
+      <ellipse class="armor" cx="19" cy="-12" rx="22" ry="20" />
+      <path class="gold" d="M-24,8 L24,8 L0,24 Z" />
+      <!-- Head -->
+      <circle class="skin" cx="0" cy="-105" r="42" />
+      <ellipse class="eye" cx="-15" cy="-105" rx="6" ry="7" />
+      <ellipse class="eye" cx="15" cy="-105" rx="6" ry="7" />
+      <path d="M-8,-86 Q0,-81 8,-86" fill="none" stroke="#1e2430" stroke-width="2.5" />
+      <path class="hair" d="M-46,-115 C-40,-160 40,-160 46,-115 C25,-128 0,-118 -20,-128 Z" />
+      <!-- Weapon -->
+      <g transform="translate(-85, 20) rotate(-18)">
+        <rect class="sword" x="-8" y="-175" width="16" height="190" rx="4" />
+        <rect class="gold" x="-26" y="10" width="52" height="12" rx="4" />
+      </g>
+    </g>
+    <!-- Deform Zones Overlay -->
+    <ellipse class="zone-chest" cx="256" cy="268" rx="62" ry="38" />
+    <ellipse class="zone-hair" cx="190" cy="310" rx="34" ry="85" />
+    <ellipse class="zone-hair" cx="322" cy="310" rx="34" ry="85" />
+    <ellipse class="zone-skirt" cx="256" cy="405" rx="75" ry="48" />
+    <rect class="label-bg" x="14" y="14" width="210" height="46" rx="8" />
+    <text class="label-txt" x="26" y="36">1. idle (待機)</text>
+    <text class="sub-txt" x="26" y="53">512×512 | Grid (0,0)</text>
+  </g>
+
+  <!-- Cell 1: attackWindup (1, 0) -->
+  <g transform="translate(512, 0)">
+    <rect class="cell-bg" x="4" y="4" width="504" height="504" rx="12" />
+    <rect class="safe-box" x="40" y="40" width="432" height="432" />
+    <line class="center-axis" x1="256" y1="20" x2="256" y2="492" />
+    <g transform="translate(268, 285) rotate(8)">
+      <path class="hair" d="M-55,-145 C-95,-40 -95,60 -68,130 L52,130 C78,60 80,-40 55,-145 Z" />
+      <path class="inner" d="M-42,30 L42,30 L68,175 L-62,175 Z" />
+      <path class="armor" d="M-46,-45 L46,-45 L40,45 L-40,45 Z" />
+      <ellipse class="armor" cx="-19" cy="-12" rx="22" ry="20" />
+      <ellipse class="armor" cx="19" cy="-12" rx="22" ry="20" />
+      <circle class="skin" cx="0" cy="-105" r="42" />
+      <ellipse class="eye" cx="-15" cy="-105" rx="6" ry="7" />
+      <ellipse class="eye" cx="15" cy="-105" rx="6" ry="7" />
+      <path d="M-24,-118 L-8,-112 M24,-118 L8,-112" stroke="#1e2430" stroke-width="3" />
+      <path class="hair" d="M-46,-115 C-40,-160 40,-160 46,-115 C25,-128 0,-118 -20,-128 Z" />
+      <g transform="translate(88, -35) rotate(42)">
+        <rect class="sword" x="-8" y="-175" width="16" height="190" rx="4" />
+        <rect class="gold" x="-26" y="10" width="52" height="12" rx="4" />
+      </g>
+    </g>
+    <rect class="label-bg" x="14" y="14" width="250" height="46" rx="8" />
+    <text class="label-txt" x="26" y="36">2. attackWindup (前搖)</text>
+    <text class="sub-txt" x="26" y="53">512×512 | Grid (1,0)</text>
+  </g>
+
+  <!-- Cell 2: attackSlash (2, 0) -->
+  <g transform="translate(1024, 0)">
+    <rect class="cell-bg" x="4" y="4" width="504" height="504" rx="12" />
+    <rect class="safe-box" x="40" y="40" width="432" height="432" />
+    <line class="center-axis" x1="256" y1="20" x2="256" y2="492" />
+    <g transform="translate(240, 295) rotate(-12)">
+      <path class="hair" d="M-55,-145 C-75,-50 -60,60 -35,130 L85,130 C110,50 95,-50 55,-145 Z" />
+      <path class="inner" d="M-42,30 L42,30 L65,175 L-65,175 Z" />
+      <path class="armor" d="M-46,-45 L46,-45 L40,45 L-40,45 Z" />
+      <ellipse class="armor" cx="-19" cy="-12" rx="22" ry="20" />
+      <ellipse class="armor" cx="19" cy="-12" rx="22" ry="20" />
+      <circle class="skin" cx="0" cy="-105" r="42" />
+      <ellipse class="eye" cx="-15" cy="-105" rx="6" ry="7" />
+      <ellipse class="eye" cx="15" cy="-105" rx="6" ry="7" />
+      <ellipse cx="0" cy="-85" rx="8" ry="6" fill="#be185d" />
+      <path class="hair" d="M-46,-115 C-40,-160 40,-160 46,-115 C25,-128 0,-118 -20,-128 Z" />
+      <g transform="translate(-75, 45) rotate(-108)">
+        <rect class="sword" x="-8" y="-175" width="16" height="190" rx="4" />
+        <rect class="gold" x="-26" y="10" width="52" height="12" rx="4" />
+      </g>
+    </g>
+    <path d="M90,340 Q250,420 420,260" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round" opacity="0.7" />
+    <rect class="label-bg" x="14" y="14" width="240" height="46" rx="8" />
+    <text class="label-txt" x="26" y="36">3. attackSlash (揮砍)</text>
+    <text class="sub-txt" x="26" y="53">512×512 | Grid (2,0)</text>
+  </g>
+
+  <!-- Cell 3: hurt (0, 1) -->
+  <g transform="translate(0, 512)">
+    <rect class="cell-bg" x="4" y="4" width="504" height="504" rx="12" />
+    <rect class="safe-box" x="40" y="40" width="432" height="432" />
+    <line class="center-axis" x1="256" y1="20" x2="256" y2="492" />
+    <g transform="translate(256, 290) rotate(6)">
+      <path class="hair" d="M-65,-145 C-100,-40 -95,60 -70,130 L70,130 C95,60 100,-40 65,-145 Z" />
+      <path class="inner" d="M-42,30 L42,30 L65,175 L-65,175 Z" />
+      <path class="armor" d="M-46,-45 L46,-45 L40,45 L-40,45 Z" />
+      <ellipse class="armor" cx="-21" cy="-8" rx="24" ry="18" />
+      <ellipse class="armor" cx="21" cy="-8" rx="24" ry="18" />
+      <circle class="skin" cx="0" cy="-105" r="42" />
+      <ellipse class="blush" cx="-22" cy="-95" rx="10" ry="6" />
+      <ellipse class="blush" cx="22" cy="-95" rx="10" ry="6" />
+      <!-- > < Eyes -->
+      <path d="M-22,-112 L-10,-105 L-22,-98 M22,-112 L10,-105 L22,-98" fill="none" stroke="#1e2430" stroke-width="3" />
+      <ellipse cx="0" cy="-84" rx="9" ry="7" fill="#e11d48" />
+      <path class="hair" d="M-46,-115 C-40,-160 40,-160 46,-115 C25,-128 0,-118 -20,-128 Z" />
+    </g>
+    <rect class="label-bg" x="14" y="14" width="240" height="46" rx="8" />
+    <text class="label-txt" x="26" y="36">4. hurt (受擊/Fever)</text>
+    <text class="sub-txt" x="26" y="53">512×512 | Grid (0,1)</text>
+  </g>
+
+  <!-- Cell 4: chestBreak (1, 1) -->
+  <g transform="translate(512, 512)">
+    <rect class="cell-bg" x="4" y="4" width="504" height="504" rx="12" />
+    <rect class="safe-box" x="40" y="40" width="432" height="432" />
+    <line class="center-axis" x1="256" y1="20" x2="256" y2="492" />
+    <g transform="translate(256, 286)">
+      <path class="hair" d="M-65,-145 C-95,-40 -90,60 -65,130 L65,130 C90,60 95,-40 65,-145 Z" />
+      <path class="inner" d="M-42,-40 L42,-40 L65,175 L-65,175 Z" />
+      <!-- Exposed skin / inner corset -->
+      <ellipse class="skin" cx="-20" cy="-10" rx="22" ry="20" />
+      <ellipse class="skin" cx="20" cy="-10" rx="22" ry="20" />
+      <path class="inner" d="M-42,-2 C-20,8 20,8 42,-2 L40,25 L-40,25 Z" />
+      <circle class="skin" cx="0" cy="-105" r="42" />
+      <ellipse class="blush" cx="-22" cy="-95" rx="11" ry="6" />
+      <ellipse class="blush" cx="22" cy="-95" rx="11" ry="6" />
+      <path d="M-22,-110 L-10,-105 L-22,-100 M22,-110 L10,-105 L22,-100" fill="none" stroke="#1e2430" stroke-width="3" />
+      <path d="M-10,-85 Q0,-78 10,-85" fill="none" stroke="#1e2430" stroke-width="2.5" />
+      <path class="hair" d="M-46,-115 C-40,-160 40,-160 46,-115 C25,-128 0,-118 -20,-128 Z" />
+    </g>
+    <ellipse class="zone-chest" cx="256" cy="276" rx="64" ry="40" />
+    <rect class="label-bg" x="14" y="14" width="250" height="46" rx="8" />
+    <text class="label-txt" x="26" y="36">5. chestBreak (破甲)</text>
+    <text class="sub-txt" x="26" y="53">512×512 | Grid (1,1)</text>
+  </g>
+
+  <!-- Cell 5: clear (2, 1) -->
+  <g transform="translate(1024, 512)">
+    <rect class="cell-bg" x="4" y="4" width="504" height="504" rx="12" />
+    <rect class="safe-box" x="40" y="40" width="432" height="432" />
+    <line class="center-axis" x1="256" y1="20" x2="256" y2="492" />
+    <g transform="translate(256, 355)">
+      <path class="hair" d="M-65,-135 C-100,-40 -105,40 -85,95 L85,95 C105,40 100,-40 65,-135 Z" />
+      <path class="inner" d="M-55,15 L55,15 L85,105 L-85,105 Z" />
+      <ellipse class="skin" cx="-19" cy="-10" rx="21" ry="19" />
+      <ellipse class="skin" cx="19" cy="-10" rx="21" ry="19" />
+      <path class="inner" d="M-40,0 L40,0 L38,25 L-38,25 Z" />
+      <circle class="skin" cx="0" cy="-95" r="40" />
+      <ellipse class="blush" cx="-20" cy="-86" rx="10" ry="6" />
+      <ellipse class="blush" cx="20" cy="-86" rx="10" ry="6" />
+      <path d="M-20,-96 Q-14,-90 -8,-96 M8,-96 Q14,-90 20,-96" fill="none" stroke="#1e2430" stroke-width="2.5" />
+      <path d="M-7,-76 Q0,-72 7,-76" fill="none" stroke="#1e2430" stroke-width="2.2" />
+      <path class="hair" d="M-44,-105 C-38,-148 38,-148 44,-105 C25,-118 0,-108 -20,-118 Z" />
+    </g>
+    <rect class="label-bg" x="14" y="14" width="240" height="46" rx="8" />
+    <text class="label-txt" x="26" y="36">6. clear (擊敗)</text>
+    <text class="sub-txt" x="26" y="53">512×512 | Grid (2,1)</text>
+  </g>
+</svg>

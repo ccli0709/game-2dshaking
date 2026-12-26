@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>整張立繪 × 局部網格變形 (SVG 示意原型)</title>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --panel: #131b2e;
+        --border: #26324d;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #f472b6;
+        --cyan: #38bdf8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: grid;
+        grid-template-columns: 440px 1fr;
+        min-height: 100vh;
+      }
+      @media (max-width: 960px) {
+        body {
+          grid-template-columns: 1fr;
+        }
+      }
+      .stage-col {
+        padding: 20px;
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+      }
+      .canvas-wrap {
+        position: relative;
+        width: 380px;
+        height: 460px;
+        background: radial-gradient(circle at 50% 40%, #2e1065, #090d1a);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      canvas,
+      svg.overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      svg.overlay {
+        pointer-events: none;
+      }
+      .controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      button {
+        background: #1e293b;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      button:hover {
+        border-color: var(--cyan);
+      }
+      button.active {
+        background: #334155;
+        border-color: var(--accent);
+        color: #fff;
+      }
+      button.hit {
+        background: linear-gradient(135deg, #be185d, #e11d48);
+        border-color: #fb7185;
+        grid-column: span 3;
+        padding: 10px;
+        font-size: 14px;
+      }
+      .toggles {
+        width: 100%;
+        display: flex;
+        gap: 14px;
+        font-size: 13px;
+        color: var(--muted);
+        align-items: center;
+      }
+      .info-col {
+        padding: 20px 24px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .card h2 {
+        margin: 0 0 10px;
+        font-size: 15px;
+        color: var(--cyan);
+      }
+      pre {
+        margin: 0;
+        background: #070b14;
+        border: 1px solid #1e293b;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-x: auto;
+        color: #cbd5e1;
+        white-space: pre-wrap;
+      }
+      .sheet-preview {
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #0f172a;
+      }
+      .row-between {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage-col">
+      <div class="canvas-wrap">
+        <canvas id="stage" width="380" height="460"></canvas>
+        <!-- SVG 示意網格與變形熱區疊加層 -->
+        <svg id="mesh-svg" class="overlay" viewBox="0 0 380 460"></svg>
+      </div>
+
+      <div class="controls" id="pose-btns">
+        <button data-pose="0" class="active">1. idle 待機</button>
+        <button data-pose="1">2. attackWindup</button>
+        <button data-pose="2">3. attackSlash</button>
+        <button data-pose="3">4. hurt 受擊</button>
+        <button data-pose="4">5. chestBreak</button>
+        <button data-pose="5">6. clear 擊敗</button>
+        <button class="hit" id="btn-hit">觸發受擊 / 乳搖 + 局部網格變形</button>
+      </div>
+
+      <div class="toggles">
+        <label><input type="checkbox" id="chk-mesh" checked /> 顯示 SVG 變形網格</label>
+        <label><input type="checkbox" id="chk-zones" checked /> 顯示熱區範圍</label>
+      </div>
+    </div>
+
+    <div class="info-col">
+      <div class="card">
+        <h2>3×2 合併一次繪出格式示意 (1536×1024 SVG)</h2>
+        <img class="sheet-preview" src="./pose-sheet-template.svg" alt="3x2 pose sheet" />
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h2>AI 工具「合併一次繪出」Prompt 模板 (16:9 / 3:2)</h2>
+          <button id="btn-copy-prompt">複製 Prompt</button>
+        </div>
+        <pre id="prompt-text"></pre>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h2>人物設定 + 單張變形規格 (EnemySheetSpec JSON)</h2>
+          <button id="btn-copy-json">複製 JSON</button>
+        </div>
+        <pre id="json-text"></pre>
+      </div>
+    </div>
+
+    <script>
+      // 1. 阻尼彈簧 (對應原本 Spring2D)
+      class Spring {
+        constructor(k = 210, d = 9.5) {
+          this.k = k;
+          this.d = d;
+          this.x = 0;
+          this.y = 0;
+          this.vx = 0;
+          this.vy = 0;
+        }
+        impulse(ix, iy) {
+          this.vx += ix;
+          this.vy += iy;
+        }
+        update(dt) {
+          const c = Math.min(dt, 0.05);
+          const ax = -this.k * this.x - this.d * this.vx;
+          const ay = -this.k * this.y - this.d * this.vy;
+          this.vx += ax * c;
+          this.vy += ay * c;
+          this.x += this.vx * c;
+          this.y += this.vy * c;
+        }
+      }
+
+      // 2. 變形熱區定義 (正規化座標 0~1，對應單格 512x512 立繪)
+      const ZONES = {
+        chest: { cx: 0.5, cy: 0.52, rx: 0.14, ry: 0.09 },
+        hairL: { cx: 0.37, cy: 0.6, rx: 0.09, ry: 0.18 },
+        hairR: { cx: 0.63, cy: 0.6, rx: 0.09, ry: 0.18 },
+        skirt: { cx: 0.5, cy: 0.79, rx: 0.17, ry: 0.11 },
+      };
+
+      const GRID_COLS = 8;
+      const GRID_ROWS = 10;
+      const CELL_SIZE = 512;
+      const chestSpring = new Spring(210, 8.5);
+      const hairSpring = new Spring(120, 5.5);
+      const bodySpring = new Spring(260, 14);
+
+      let currentPose = 0;
+      let showMesh = true;
+      let showZones = true;
+
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const svgOverlay = document.getElementById('mesh-svg');
+
+      // 預先建立 SVG 元素，避免每幀 innerHTML 重建 DOM
+      const meshPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      meshPath.setAttribute('fill', 'none');
+      meshPath.setAttribute('stroke', 'rgba(56,189,248,0.35)');
+      meshPath.setAttribute('stroke-width', '1');
+      svgOverlay.appendChild(meshPath);
+
+      const zoneGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      svgOverlay.appendChild(zoneGroup);
+      const zColors = { chest: '#f472b6', hairL: '#38bdf8', hairR: '#38bdf8', skirt: '#facc15' };
+      const zoneEls = {};
+      for (const k of Object.keys(ZONES)) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+        el.setAttribute('fill', 'none');
+        el.setAttribute('stroke', zColors[k]);
+        el.setAttribute('stroke-width', '1.5');
+        el.setAttribute('stroke-dasharray', '4 3');
+        zoneGroup.appendChild(el);
+        zoneEls[k] = el;
+      }
+
+      // 將 3x2 SVG 預先光柵化切為 6 張 512x512 位圖 Canvas，避免每幀重繪 SVG 導致嚴重卡頓
+      const poseBitmaps = [];
+      const sheetImg = new Image();
+      sheetImg.onload = () => {
+        poseBitmaps.length = 0;
+        for (let i = 0; i < 6; i++) {
+          const c = document.createElement('canvas');
+          c.width = CELL_SIZE;
+          c.height = CELL_SIZE;
+          const cctx = c.getContext('2d');
+          const col = i % 3;
+          const row = Math.floor(i / 3);
+          cctx.drawImage(
+            sheetImg,
+            col * CELL_SIZE,
+            row * CELL_SIZE,
+            CELL_SIZE,
+            CELL_SIZE,
+            0,
+            0,
+            CELL_SIZE,
+            CELL_SIZE,
+          );
+          poseBitmaps.push(c);
+        }
+      };
+      sheetImg.src = './pose-sheet-template.svg';
+
+      // 高斯衰減權重：距離熱區中心越近變形越大，邊緣平滑歸零不破圖
+      function gaussian(u, v, z) {
+        const dx = (u - z.cx) / z.rx;
+        const dy = (v - z.cy) / z.ry;
+        return Math.exp(-0.5 * (dx * dx + dy * dy));
+      }
+
+      // 仿射三角形貼圖 (Canvas 2D 無需 WebGL 即可跑局部網格變形)
+      function drawTexturedTriangle(img, sx0, sy0, sx1, sy1, sx2, sy2, dx0, dy0, dx1, dy1, dx2, dy2) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(dx0, dy0);
+        ctx.lineTo(dx1, dy1);
+        ctx.lineTo(dx2, dy2);
+        ctx.closePath();
+        ctx.clip();
+
+        const denom = sx0 * (sy1 - sy2) - sy0 * (sx1 - sx2) + (sx1 * sy2 - sx2 * sy1);
+        if (Math.abs(denom) < 1e-5) {
+          ctx.restore();
+          return;
+        }
+        const a = (dx0 * (sy1 - sy2) - sy0 * (dx1 - dx2) + (dx1 * sy2 - dx2 * sy1)) / denom;
+        const b = (dy0 * (sy1 - sy2) - sy0 * (dy1 - dy2) + (dy1 * sy2 - dy2 * sy1)) / denom;
+        const c = (sx0 * (dx1 - dx2) - dx0 * (sx1 - sx2) + (sx1 * dx2 - sx2 * dx1)) / denom;
+        const d = (sx0 * (dy1 - dy2) - dy0 * (sx1 - sx2) + (sx1 * dy2 - sx2 * dy1)) / denom;
+        const e =
+          (sx0 * (sy1 * dx2 - sy2 * dx1) - sy0 * (sx1 * dx2 - sx2 * dx1) + dx0 * (sx1 * sy2 - sx2 * sy1)) /
+          denom;
+        const f =
+          (sx0 * (sy1 * dy2 - sy2 * dy1) - sy0 * (sx1 * dy2 - sx2 * dy1) + dy0 * (sx1 * sy2 - sx2 * sy1)) /
+          denom;
+
+        ctx.transform(a, b, c, d, e, f);
+        ctx.drawImage(img, 0, 0);
+        ctx.restore();
+      }
+
+      let last = performance.now();
+      function tick(now) {
+        const dt = (now - last) / 1000;
+        last = now;
+        const t = now / 1000;
+
+        chestSpring.update(dt);
+        hairSpring.update(dt);
+        bodySpring.update(dt);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const poseImg = poseBitmaps[currentPose];
+        if (poseImg) {
+          const drawSize = 360;
+          const ox = (canvas.width - drawSize) / 2 + bodySpring.x * 0.25;
+          const oy = (canvas.height - drawSize) / 2 + 24 + bodySpring.y * 0.2;
+          const breath = Math.sin(t * 2.8) * 3.5;
+
+          // 建立變形後的頂點網格
+          const pts = [];
+          for (let r = 0; r <= GRID_ROWS; r++) {
+            const v = r / GRID_ROWS;
+            const rowPts = [];
+            for (let c = 0; c <= GRID_COLS; c++) {
+              const u = c / GRID_COLS;
+              const wChest = gaussian(u, v, ZONES.chest);
+              const wHair = gaussian(u, v, ZONES.hairL) + gaussian(u, v, ZONES.hairR);
+              const wSkirt = gaussian(u, v, ZONES.skirt);
+
+              // 胸部：垂直擠壓膨脹 + 彈簧偏移（取代原本整塊 chest.svg 飛出）
+              const chestDx = wChest * chestSpring.x * 0.55;
+              const chestDy = wChest * (chestSpring.y * 0.75 + breath * 0.8);
+              const squeezeX = wChest * (u - ZONES.chest.cx) * (-chestSpring.y * 0.03);
+
+              // 髮梢與裙擺：跟隨彈簧擺動
+              const hairDx = wHair * (hairSpring.x * 0.65 + Math.sin(t * 3 + v * 4) * 2.5);
+              const hairDy = wHair * hairSpring.y * 0.35;
+              const skirtDx = wSkirt * bodySpring.x * 0.45;
+
+              rowPts.push({
+                sx: u * CELL_SIZE,
+                sy: v * CELL_SIZE,
+                dx: ox + u * drawSize + chestDx + squeezeX + hairDx + skirtDx,
+                dy: oy + v * drawSize + chestDy + hairDy,
+              });
+            }
+            pts.push(rowPts);
+          }
+
+          // 繪製網格三角形（來源是 512x512 位圖快取）
+          for (let r = 0; r < GRID_ROWS; r++) {
+            for (let c = 0; c < GRID_COLS; c++) {
+              const p00 = pts[r][c];
+              const p10 = pts[r][c + 1];
+              const p01 = pts[r + 1][c];
+              const p11 = pts[r + 1][c + 1];
+              drawTexturedTriangle(
+                poseImg,
+                p00.sx, p00.sy, p10.sx, p10.sy, p01.sx, p01.sy,
+                p00.dx, p00.dy, p10.dx, p10.dy, p01.dx, p01.dy
+              );
+              drawTexturedTriangle(
+                poseImg,
+                p10.sx, p10.sy, p11.sx, p11.sy, p01.sx, p01.sy,
+                p10.dx, p10.dy, p11.dx, p11.dy, p01.dx, p01.dy
+              );
+            }
+          }
+
+          // 更新 SVG 示意網格與熱區（僅更新屬性，不重建 DOM）
+          meshPath.style.display = showMesh ? '' : 'none';
+          if (showMesh) {
+            let d = '';
+            for (let r = 0; r <= GRID_ROWS; r++) {
+              d += `M${pts[r][0].dx.toFixed(1)},${pts[r][0].dy.toFixed(1)}`;
+              for (let c = 1; c <= GRID_COLS; c++) {
+                d += ` L${pts[r][c].dx.toFixed(1)},${pts[r][c].dy.toFixed(1)}`;
+              }
+            }
+            for (let c = 0; c <= GRID_COLS; c++) {
+              d += ` M${pts[0][c].dx.toFixed(1)},${pts[0][c].dy.toFixed(1)}`;
+              for (let r = 1; r <= GRID_ROWS; r++) {
+                d += ` L${pts[r][c].dx.toFixed(1)},${pts[r][c].dy.toFixed(1)}`;
+              }
+            }
+            meshPath.setAttribute('d', d);
+          }
+
+          zoneGroup.style.display = showZones ? '' : 'none';
+          if (showZones) {
+            for (const [k, z] of Object.entries(ZONES)) {
+              const el = zoneEls[k];
+              el.setAttribute('cx', (ox + z.cx * drawSize).toFixed(1));
+              el.setAttribute('cy', (oy + z.cy * drawSize).toFixed(1));
+              el.setAttribute('rx', (z.rx * drawSize).toFixed(1));
+              el.setAttribute('ry', (z.ry * drawSize).toFixed(1));
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // UI 互動
+      document.getElementById('pose-btns').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-pose]');
+        if (!btn) return;
+        currentPose = Number(btn.dataset.pose);
+        document.querySelectorAll('button[data-pose]').forEach((b) => b.classList.toggle('active', b === btn));
+        bodySpring.impulse((Math.random() - 0.5) * 80, 60);
+        chestSpring.impulse(0, -180);
+      });
+
+      document.getElementById('btn-hit').addEventListener('click', () => {
+        const dir = Math.random() > 0.5 ? 1 : -1;
+        bodySpring.impulse(dir * 120, 90);
+        chestSpring.impulse(dir * 180, -280);
+        hairSpring.impulse(-dir * 220, -160);
+      });
+
+      document.getElementById('chk-mesh').addEventListener('change', (e) => (showMesh = e.target.checked));
+      document.getElementById('chk-zones').addEventListener('change', (e) => (showZones = e.target.checked));
+
+      // Prompt 與 JSON 規格文字
+      const AI_PROMPT = `2D anime game character sprite sheet, 3x2 grid (6 equal 1:1 square panels, total 1536x1024), clean solid #00FF00 chroma green background, consistent character design, full-body / knee-up standing portrait, cel-shaded illustration, NO text, NO UI, NO borders.
+
+Character Spec:
+- Name: Isolde (聖殿傲嬌女騎士)
+- Appearance: Blonde wavy side-swept long hair, sharp emerald-green eyes, fair skin, white & dark-green paladin armor with gold trim, holding a silver greatsword.
+
+6 Panels (Left-to-Right, Top-to-Bottom):
+1. Top-Left (idle): Confident standing combat pose, holding greatsword at side, slight smirk.
+2. Top-Center (attackWindup): Leaning back, raising greatsword behind shoulder to charge slash, fierce expression.
+3. Top-Right (attackSlash): Lunging forward with dynamic downward sword slash motion, intense shout.
+4. Bottom-Left (hurt): Flinching backward, blushing cheeks, "> <" pained expression, armor slightly shifted.
+5. Bottom-Center (chestBreak): Upper chest armor shattered/missing, revealing dark-green fitted corset underneath, flustered embarrassed blush.
+6. Bottom-Right (clear): Kneeling/sitting defeated on ground, exhausted breath, teary blush, weapon dropped.
+
+Alignment Rule: Keep character centered horizontally at 50% of each cell, bottom anchor at 95%, >=8% headroom at top.`;
+
+      const SPEC_JSON = {
+        format: 'pose-sheet-3x2',
+        sheetSize: { width: 1536, height: 1024, cols: 3, rows: 2, cellSize: 512 },
+        poses: ['idle', 'attackWindup', 'attackSlash', 'hurt', 'chestBreak', 'clear'],
+        character: {
+          id: 'isolde',
+          name: '伊索德',
+          title: '聖殿傲嬌女騎士',
+          appearance: '金色側波浪長髮、碧綠杏眼、白底墨綠滾金邊騎士鎧甲、雙手大劍',
+        },
+        deformZones: ZONES,
+      };
+
+      document.getElementById('prompt-text').textContent = AI_PROMPT;
+      document.getElementById('json-text').textContent = JSON.stringify(SPEC_JSON, null, 2);
+
+      document.getElementById('btn-copy-prompt').onclick = () => navigator.clipboard.writeText(AI_PROMPT);
+      document.getElementById('btn-copy-json').onclick = () =>
+        navigator.clipboard.writeText(JSON.stringify(SPEC_JSON, null, 2));
+    </script>
+  </body>
+</html>

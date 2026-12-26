@@ -39,6 +39,7 @@
             <button class="tab-btn active" data-tab="cg" type="button">🎭 敵人 2D CG 部位</button>
             <button class="tab-btn" data-tab="bg" type="button">🖼️ 背景場景貼圖</button>
             <button class="tab-btn" data-tab="dialogue" type="button">💬 對話台詞管理</button>
+            <button class="tab-btn" data-tab="style" type="button">🎨 畫風與故事主軸</button>
           </div>
 
           <!-- Tab 1: 敵人 CG 部位管理 -->
@@ -59,6 +60,39 @@
                   <input type="number" id="input-enemy-shields" min="1" max="10" />
                 </label>
               </div>
+            </div>
+
+            <div class="card" id="pose-sheet-card">
+              <h2>整張立繪 (5×4 合併一次繪出 × 局部變形)</h2>
+              <p class="hint">
+                上傳 5×4 合併立繪（20 格：破甲前/後待機、上中下段攻擊、揮斬、上中下段受擊、爆衣、戰敗）後，將自動取代下方 8 層分件並以局部網格變形驅動乳搖與晃動。
+              </p>
+              <div class="bg-upload-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+                <label class="btn btn-primary file-btn">
+                  匯入 5×4 合併立繪
+                  <input type="file" id="input-posesheet-file" accept="image/*" hidden />
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:13px;">
+                  <input type="checkbox" id="chk-posesheet-chroma" checked />
+                  自動綠幕去背 (#00FF00)
+                </label>
+                <button class="btn btn-secondary" id="btn-copy-sheet-prompt" type="button">📋 複製 AI 生圖 Prompt</button>
+              </div>
+              <div class="form-grid-3" id="posesheet-sliders">
+                <label class="field">
+                  <span>整體縮放 (<span id="val-ps-scale">1.00</span>)</span>
+                  <input type="range" id="input-ps-scale" min="0.5" max="1.6" step="0.05" value="1" />
+                </label>
+                <label class="field">
+                  <span>垂直偏移 (<span id="val-ps-oy">0</span>)</span>
+                  <input type="range" id="input-ps-oy" min="-150" max="150" step="2" value="0" />
+                </label>
+                <label class="field">
+                  <span>胸部熱區 Y (<span id="val-ps-chesty">0.52</span>)</span>
+                  <input type="range" id="input-ps-chesty" min="0.25" max="0.75" step="0.01" value="0.52" />
+                </label>
+              </div>
+              <div id="posesheet-status" class="hint" style="margin-top:8px;">尚未匯入 5×4 立繪（目前使用下方 8 層分件）</div>
             </div>
 
             <div class="cg-parts-grid" id="cg-parts-grid"></div>
@@ -88,6 +122,25 @@
               <h2>戰鬥情境台詞設定</h2>
               <p class="hint">每行輸入一句台詞，戰鬥中將依情境隨機抽取顯示於敵人對話氣泡。</p>
               <div class="dialogue-list" id="dialogue-list"></div>
+            </div>
+          </div>
+
+          <!-- Tab 4: 畫風與故事主軸 -->
+          <div class="tab-panel" id="panel-style">
+            <div class="card">
+              <h2>全局立繪畫風與故事背景主軸 Prompt</h2>
+              <p class="hint">
+                作為全遊戲所有角色 AI 生圖與故事背景的統一畫風主軸。點擊「📋 複製 AI 生圖 Prompt」時將自動帶入此提示詞、角色名稱、設定與對話台詞。
+              </p>
+              <label class="field" style="margin-bottom: 12px;">
+                <span>畫風與世界觀主軸提示詞</span>
+                <textarea id="input-style-prompt" rows="10" style="width:100%;font-family:monospace;font-size:12px;line-height:1.5;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:rgba(15,23,42,0.75);color:#f8fafc;resize:vertical;"></textarea>
+              </label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button class="btn btn-primary" id="btn-style-save" type="button">💾 儲存畫風提示詞</button>
+                <button class="btn btn-secondary" id="btn-style-reset" type="button">↺ 還原預設畫風</button>
+                <span class="hint-inline" id="style-prompt-status"></span>
+              </div>
             </div>
           </div>
         </section>

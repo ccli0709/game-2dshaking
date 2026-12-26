@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>2D Shaking - 後台管理系統</title>
-    <script type="module" crossorigin src="./assets/admin-eZtXqREl.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/StageCanvas-noQf0v_2.js">
+    <script type="module" crossorigin src="./assets/admin-FSEfmRqA.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/StageCanvas-fugcf_yH.js">
     <link rel="stylesheet" crossorigin href="./assets/admin-BD1gE4VH.css">
   </head>
   <body>
@@ -62,6 +62,40 @@
                   <input type="number" id="input-enemy-shields" min="1" max="10" />
                 </label>
               </div>
+            </div>
+
+            <div class="card" id="pose-sheet-card">
+              <h2>整張立繪 (3×2 合併一次繪出 × 局部變形)</h2>
+              <p class="hint">
+                上傳 3×2 合併立繪（順序：idle / attackWindup / attackSlash / hurt / chestBreak / clear）後，將自動取代下方 8 層分件並以局部網格變形驅動乳搖與晃動。
+              </p>
+              <div class="bg-upload-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+                <label class="btn btn-primary file-btn">
+                  匯入 3×2 合併立繪
+                  <input type="file" id="input-posesheet-file" accept="image/*" hidden />
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:13px;">
+                  <input type="checkbox" id="chk-posesheet-chroma" checked />
+                  自動綠幕去背 (#00FF00)
+                </label>
+                <button class="btn btn-secondary" id="btn-copy-sheet-prompt" type="button">📋 複製 AI 生圖 Prompt</button>
+                <button class="btn btn-danger" id="btn-posesheet-clear" type="button">停用並切回 8 層</button>
+              </div>
+              <div class="form-grid-3" id="posesheet-sliders">
+                <label class="field">
+                  <span>整體縮放 (<span id="val-ps-scale">1.00</span>)</span>
+                  <input type="range" id="input-ps-scale" min="0.5" max="1.6" step="0.05" value="1" />
+                </label>
+                <label class="field">
+                  <span>垂直偏移 (<span id="val-ps-oy">0</span>)</span>
+                  <input type="range" id="input-ps-oy" min="-150" max="150" step="2" value="0" />
+                </label>
+                <label class="field">
+                  <span>胸部熱區 Y (<span id="val-ps-chesty">0.52</span>)</span>
+                  <input type="range" id="input-ps-chesty" min="0.25" max="0.75" step="0.01" value="0.52" />
+                </label>
+              </div>
+              <div id="posesheet-status" class="hint" style="margin-top:8px;">尚未匯入 3×2 立繪（目前使用下方 8 層分件）</div>
             </div>
 
             <div class="cg-parts-grid" id="cg-parts-grid"></div>

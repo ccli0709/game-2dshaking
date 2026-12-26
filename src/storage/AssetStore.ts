@@ -8,6 +8,76 @@ export type CgPartKey =
   | 'frontHair'
   | 'weapon';
 
+export type PoseKey =
+  | 'idle'
+  | 'attackWindup'
+  | 'attackSlash'
+  | 'hurt'
+  | 'chestBreak'
+  | 'clear'
+  | 'attackTop'
+  | 'attackMiddle'
+  | 'attackBottom'
+  | 'hurtTop'
+  | 'hurtMiddle'
+  | 'hurtBottom'
+  | 'idle_broken'
+  | 'attackTop_broken'
+  | 'attackMiddle_broken'
+  | 'attackBottom_broken'
+  | 'attackSlash_broken'
+  | 'hurtTop_broken'
+  | 'hurtMiddle_broken'
+  | 'hurtBottom_broken'
+  | 'clear_broken';
+
+export const POSE_ORDER: PoseKey[] = [
+  'idle',
+  'attackTop',
+  'attackMiddle',
+  'attackBottom',
+  'attackSlash',
+  'hurtTop',
+  'hurtMiddle',
+  'hurtBottom',
+  'chestBreak',
+  'clear',
+  'idle_broken',
+  'attackTop_broken',
+  'attackMiddle_broken',
+  'attackBottom_broken',
+  'attackSlash_broken',
+  'hurtTop_broken',
+  'hurtMiddle_broken',
+  'hurtBottom_broken',
+  'chestBreak',
+  'clear_broken',
+];
+
+export interface DeformZone {
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+}
+
+export interface DeformZonesConfig {
+  chest: DeformZone;
+  hairL: DeformZone;
+  hairR: DeformZone;
+  skirt: DeformZone;
+}
+
+export interface PoseSheetConfig {
+  image: string | null;
+  cols: number;
+  rows: number;
+  scale: number;
+  offsetX: number;
+  offsetY: number;
+  deformZones: DeformZonesConfig;
+}
+
 export type DialogueCategory = 'idle' | 'perfect' | 'late' | 'miss' | 'fever' | 'clear';
 
 export interface CgPartConfig {
@@ -26,11 +96,85 @@ export interface EnemyProfile {
   maxShields: number;
   backgroundImage: string | null;
   cgParts: Record<CgPartKey, CgPartConfig>;
+  poseSheet?: PoseSheetConfig;
   dialogues: Record<DialogueCategory, string[]>;
+}
+
+export function createDefaultDeformZones(): DeformZonesConfig {
+  return {
+    chest: { cx: 0.5, cy: 0.52, rx: 0.14, ry: 0.09 },
+    hairL: { cx: 0.37, cy: 0.6, rx: 0.09, ry: 0.18 },
+    hairR: { cx: 0.63, cy: 0.6, rx: 0.09, ry: 0.18 },
+    skirt: { cx: 0.5, cy: 0.79, rx: 0.17, ry: 0.11 },
+  };
+}
+
+export function createDefaultPoseSheet(image: string | null = null): PoseSheetConfig {
+  return {
+    image,
+    cols: 5,
+    rows: 4,
+    scale: 1,
+    offsetX: 0,
+    offsetY: 0,
+    deformZones: createDefaultDeformZones(),
+  };
+}
+
+export const DEFAULT_STYLE_PROMPT = `Japanese bishoujo anime game illustration, crisp cel-shaded coloring, clean dark variable-weight lineart, luminous anime skin shading with soft rosy blush on cheeks/shoulders/knees, glossy volumetric hair highlights, expressive jewel-like anime eyes, ornate fantasy temple/battle attire with metallic gold trim and crisp fabric folds, voluptuous busty bishoujo proportions, dynamic combat & flustered armor-broken expressions, clean solid #00FF00 chroma key green background, NO text, NO UI, NO borders, NO background shadows. Story tone: high-fantasy sacred academy & heroic duelists.`;
+
+export function buildEnemySheetPrompt(enemy: EnemyProfile, stylePrompt: string = DEFAULT_STYLE_PROMPT): string {
+  const dialogueSummary = [
+    `idle: ${enemy.dialogues.idle.join(' / ')}`,
+    `perfect(受擊): ${enemy.dialogues.perfect.join(' / ')}`,
+    `late(格擋): ${enemy.dialogues.late.join(' / ')}`,
+    `miss(敵攻): ${enemy.dialogues.miss.join(' / ')}`,
+    `fever(連擊): ${enemy.dialogues.fever.join(' / ')}`,
+    `clear(戰敗): ${enemy.dialogues.clear.join(' / ')}`,
+  ].join('\n  ');
+
+  return `2D anime game character sprite sheet, 5x4 grid (20 equal 1:1 square panels, total 2560x2048), clean solid #00FF00 chroma green background, consistent character design, full-body standing/action portrait, NO text, NO UI, NO borders.
+
+Art Style & World Tone:
+${stylePrompt.trim()}
+
+Character Spec:
+- Name: ${enemy.name} (${enemy.title})
+- Personality & Setting: ${enemy.personality}
+- Voice & Dialogue Reference (match facial expressions & attitude):
+  ${dialogueSummary}
+
+5x4 Panels (Left-to-Right, Top-to-Bottom):
+Row 1 (Normal Armor):
+1. idle: Confident standing combat pose, holding signature weapon at side.
+2. attackTop: High-guard windup, raising weapon overhead for a downward cleave.
+3. attackMiddle: Mid-guard windup, holding weapon horizontally at chest height.
+4. attackBottom: Low-guard windup, crouching slightly with weapon angled low.
+5. attackSlash: Lunging forward with dynamic weapon slash motion, fierce expression.
+
+Row 2 (Normal Hurt / Break / Clear):
+6. hurtTop: Upper-body hit reaction, flinching backward shielding chest/head, blushing "> <" face.
+7. hurtMiddle: Mid-body hit reaction, hunching slightly clutching abdomen, blushing "> <" face.
+8. hurtBottom: Lower-body hit reaction, stumbling off-balance, panicked blushing "> <" face.
+9. chestBreak: Upper chest armor shattered/torn, revealing fitted inner lace corset/lingerie, flustered blush.
+10. clear: Kneeling/sitting defeated on ground, exhausted breath, teary blush, weapon dropped.
+
+Row 3 (Armor-Broken — shattered armor, more skin & inner lingerie exposed, shy blushing expressions):
+11. idle_broken | 12. attackTop_broken | 13. attackMiddle_broken | 14. attackBottom_broken | 15. attackSlash_broken
+
+Row 4 (Armor-Broken Hurt & Clear):
+16. hurtTop_broken | 17. hurtMiddle_broken | 18. hurtBottom_broken | 19. chestBreak | 20. clear_broken
+
+[Output & 5x4 Import Specification — Ready for Direct Game Import]:
+- Output a SINGLE merged PNG/JPG sprite sheet image in exact 5:4 aspect ratio (5 columns × 4 rows = 20 equal 1:1 square cells, recommended total 2560x2048, each cell 512x512).
+- Strictly NO grid lines, NO borders, NO panel dividers, NO text labels, NO numbers, NO UI elements, NO cast shadows on the background.
+- Background: 100% uniform solid #00FF00 chroma key green across all 20 cells (for one-click auto green-screen removal).
+- Alignment & Scale Consistency: Keep character horizontally centered at 50% of each 512x512 cell, bottom anchor (feet/knees) aligned at 95% from top, >=8% headroom at top, and maintain identical head-to-body scale across all 20 panels (kneeling/defeated poses stay proportionally smaller than standing poses).`;
 }
 
 export interface GameConfig {
   activeEnemyId: string;
+  stylePrompt: string;
   enemies: EnemyProfile[];
 }
 
@@ -675,6 +819,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
 export function createDefaultConfig(): GameConfig {
   return {
     activeEnemyId: 'isolde',
+    stylePrompt: DEFAULT_STYLE_PROMPT,
     enemies: createDefaultEnemies(),
   };
 }
@@ -729,6 +874,7 @@ export async function loadGameConfig(): Promise<GameConfig> {
         });
         resolve({
           activeEnemyId: saved.activeEnemyId ?? defaults.activeEnemyId,
+          stylePrompt: saved.stylePrompt ?? defaults.stylePrompt,
           enemies: mergedEnemies,
         });
       };

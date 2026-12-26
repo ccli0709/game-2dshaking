@@ -25,14 +25,14 @@ export interface QTETarget {
 
 const CHOICE_LAYOUTS: Array<Array<{ nx: number; ny: number }>> = [
   [
-    { nx: 0.2, ny: 0.72 },
-    { nx: 0.5, ny: 0.77 },
-    { nx: 0.8, ny: 0.72 },
+    { nx: 0.2, ny: 0.61 },
+    { nx: 0.5, ny: 0.66 },
+    { nx: 0.8, ny: 0.61 },
   ],
   [
-    { nx: 0.21, ny: 0.76 },
-    { nx: 0.5, ny: 0.69 },
-    { nx: 0.79, ny: 0.76 },
+    { nx: 0.21, ny: 0.65 },
+    { nx: 0.5, ny: 0.58 },
+    { nx: 0.79, ny: 0.65 },
   ],
 ];
 

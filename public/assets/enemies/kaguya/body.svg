@@ -4,24 +4,32 @@
       <stop offset="0%" stop-color="#ffffff"/>
       <stop offset="100%" stop-color="#dc2626"/>
     </linearGradient>
+    <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3c8be"/>
+      <stop offset="45%" stop-color="#fff1eb"/>
+      <stop offset="100%" stop-color="#fff1eb"/>
+    </linearGradient>
   </defs>
   <!-- 脖子與鎖骨 -->
-  <rect x="276" y="290" width="48" height="50" fill="#fff1eb" stroke="#231410" stroke-width="3"/>
-  <path d="M245 340 Q300 375 355 340 L375 390 L225 390 Z" fill="#fff1eb" stroke="#231410" stroke-width="3"/>
+  <path d="M278 286 L322 286 L326 344 L274 344 Z" fill="url(#skinG)" stroke="#2b1814" stroke-width="2.4"/>
+  <path d="M244 338 Q300 374 356 338 L374 392 L226 392 Z" fill="#fff1eb" stroke="#2b1814" stroke-width="2.4"/>
+  <path d="M262 352 Q284 362 296 355 M338 352 Q316 362 304 355" stroke="#f3c8be" stroke-width="2.2" fill="none" stroke-linecap="round"/>
   <!-- 頸圈/領飾 -->
-  <path d="M266 322 Q300 338 334 322 L330 338 Q300 352 270 338 Z" fill="#f59e0b" stroke="#231410" stroke-width="2.5"/>
+  <path d="M272 318 Q300 332 328 318 L325 330 Q300 344 275 330 Z" fill="#f59e0b" stroke="#2b1814" stroke-width="2"/>
+  <circle cx="300" cy="336" r="5" fill="#ef4444" stroke="#2b1814" stroke-width="1.6"/>
   <!-- 雙肩與手臂 -->
-  <path d="M242 342 Q175 350 158 422 L218 446 L252 382 Z" fill="url(#bodyG)" stroke="#231410" stroke-width="3.5"/>
-  <path d="M358 342 Q425 350 442 422 L382 446 L348 382 Z" fill="url(#bodyG)" stroke="#231410" stroke-width="3.5"/>
-  <path d="M412 435 Q455 510 478 592 L442 608 Q418 532 385 465 Z" fill="#fff1eb" stroke="#231410" stroke-width="3"/>
+  <path d="M244 340 Q176 348 162 422 L218 444 L252 382 Z" fill="url(#bodyG)" stroke="#2b1814" stroke-width="2.8"/>
+  <path d="M356 340 Q424 348 438 422 L382 444 L348 382 Z" fill="url(#bodyG)" stroke="#2b1814" stroke-width="2.8"/>
+  <path d="M408 435 Q452 510 475 590 L442 604 Q416 532 384 466 Z" fill="#fff1eb" stroke="#2b1814" stroke-width="2.6"/>
   <!-- 束腰 -->
-  <path d="M242 490 L358 490 L368 552 L232 552 Z" fill="#dc2626" stroke="#231410" stroke-width="3"/>
-  <circle cx="300" cy="542" r="10" fill="#f59e0b" stroke="#231410" stroke-width="2.5"/>
+  <path d="M245 488 L355 488 L364 548 L236 548 Z" fill="#dc2626" stroke="#2b1814" stroke-width="2.6"/>
+  <path d="M270 492 L262 544 M330 492 L338 544" stroke="#f59e0b" stroke-width="2" opacity="0.7"/>
+  <circle cx="300" cy="538" r="9" fill="#f59e0b" stroke="#2b1814" stroke-width="2"/>
   
-      <path d="M235 545 L365 545 L435 720 L165 720 Z" fill="#dc2626" stroke="#231410" stroke-width="3.5"/>
-      <path d="M255 550 L225 720 M285 550 L275 720 M315 550 L325 720 M345 550 L375 720" stroke="#09060e" stroke-width="2.5" opacity="0.45"/>
-      <path d="M165 720 Q200 704 235 720 Q270 704 300 720 Q330 704 365 720 Q400 704 435 720" fill="none" stroke="#f59e0b" stroke-width="4"/>
-      <path d="M235 525 L165 568 L155 660 L252 630 Z" fill="#ffffff" stroke="#231410" stroke-width="3.5"/>
-      <path d="M365 525 L435 568 L445 660 L348 630 Z" fill="#ffffff" stroke="#231410" stroke-width="3.5"/>
+      <path d="M240 542 L360 542 L438 725 L162 725 Z" fill="#dc2626" stroke="#2b1814" stroke-width="2.8"/>
+      <path d="M258 548 L228 722 M286 548 L276 722 M314 548 L324 722 M342 548 L372 722" stroke="#09060e" stroke-width="2" opacity="0.35"/>
+      <path d="M162 724 Q198 706 234 724 Q270 706 300 724 Q330 706 366 724 Q402 706 438 724" fill="none" stroke="#f59e0b" stroke-width="3.5"/>
+      <path d="M236 526 L168 566 L158 658 L250 628 Z" fill="#ffffff" stroke="#2b1814" stroke-width="2.8"/>
+      <path d="M364 526 L432 566 L442 658 L350 628 Z" fill="#ffffff" stroke="#2b1814" stroke-width="2.8"/>
     
 </svg>

@@ -1,9 +1,11 @@
 export type CgPartKey =
   | 'backHair'
   | 'body'
+  | 'bodyInner'
   | 'chest'
   | 'headNormal'
   | 'headHurt'
+  | 'frontHair'
   | 'weapon';
 
 export type DialogueCategory = 'idle' | 'perfect' | 'late' | 'miss' | 'fever' | 'clear';
@@ -33,11 +35,13 @@ export interface GameConfig {
 }
 
 export const CG_PART_META: { key: CgPartKey; label: string; hint: string }[] = [
-  { key: 'backHair', label: '後髮層 (Back Hair)', hint: '綁定 hair 彈簧，受擊時大幅擺動' },
-  { key: 'body', label: '身體 / 鎧甲層 (Body)', hint: '綁定 body 彈簧，角色主體底座' },
-  { key: 'chest', label: '胸部 / 胸甲層 (Chest)', hint: '綁定 chest 彈簧，含擠壓與彈性回彈' },
+  { key: 'frontHair', label: '前髮層 (Front Hair)', hint: '頭頂瀏海與頭飾，綁定 frontHair 彈簧' },
   { key: 'headNormal', label: '頭部正常表情 (Normal)', hint: '一般 / 攻擊狀態顯示' },
   { key: 'headHurt', label: '頭部受擊表情 (Hurt)', hint: '格擋反擊與 Fever 連點時切換' },
+  { key: 'backHair', label: '後髮層 (Back Hair)', hint: '頭部後方長髮，綁定 hair 彈簧大幅擺動' },
+  { key: 'chest', label: '胸部 / 胸甲層 (Chest)', hint: '綁定 chest 彈簧，位於內衣層上方，破甲時隱藏' },
+  { key: 'bodyInner', label: '身體 / 內衣層 (Inner)', hint: '位於身體/鎧甲層下方，貼身馬甲內衣層' },
+  { key: 'body', label: '身體 / 鎧甲層 (Body)', hint: '綁定 body 彈簧，角色主體鎧甲層' },
   { key: 'weapon', label: '武器層 (Weapon)', hint: '綁定 sword 彈簧，攻擊與揮砍動畫' },
 ];
 
@@ -55,9 +59,11 @@ function makeParts(id: string): Record<CgPartKey, CgPartConfig> {
   return {
     backHair: { image: `${base}/backHair.svg`, offsetX: 0, offsetY: 0, scale: 1 },
     body: { image: `${base}/body.svg`, offsetX: 0, offsetY: 0, scale: 1 },
+    bodyInner: { image: `${base}/bodyInner.svg`, offsetX: 0, offsetY: 0, scale: 1 },
     chest: { image: `${base}/chest.svg`, offsetX: 0, offsetY: 0, scale: 1 },
     headNormal: { image: `${base}/headNormal.svg`, offsetX: 0, offsetY: 0, scale: 1 },
     headHurt: { image: `${base}/headHurt.svg`, offsetX: 0, offsetY: 0, scale: 1 },
+    frontHair: { image: `${base}/frontHair.svg`, offsetX: 0, offsetY: 0, scale: 1 },
     weapon: { image: `${base}/weapon.svg`, offsetX: 0, offsetY: 0, scale: 1 },
   };
 }

@@ -2,13 +2,18 @@
   <defs>
     <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#fce7f3"/>
-      <stop offset="35%" stop-color="#f9a8d4"/>
+      <stop offset="32%" stop-color="#f9a8d4"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+    <linearGradient id="hgDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9a8d4"/>
       <stop offset="100%" stop-color="#be185d"/>
     </linearGradient>
   </defs>
   
-      <path d="M215 175 Q135 230 140 340 Q105 420 135 510 Q100 600 145 700 Q205 660 195 540 Q220 420 225 270 Z" fill="url(#hg)" stroke="#231410" stroke-width="4"/>
-      <path d="M385 175 Q465 230 460 340 Q495 420 465 510 Q500 600 455 700 Q395 660 405 540 Q380 420 375 270 Z" fill="url(#hg)" stroke="#231410" stroke-width="4"/>
+      <path d="M215 172 Q132 225 138 338 Q102 420 135 512 Q98 605 148 710 Q208 665 196 542 Q222 420 226 268 Z" fill="url(#hg)" stroke="#2b1814" stroke-width="2.8"/>
+      <path d="M385 172 Q468 225 462 338 Q498 420 465 512 Q502 605 452 710 Q392 665 404 542 Q378 420 374 268 Z" fill="url(#hg)" stroke="#2b1814" stroke-width="2.8"/>
+      <path d="M148 345 Q172 375 192 348 M140 495 Q168 525 195 495 M452 345 Q428 375 408 348 M460 495 Q432 525 405 495" stroke="#be185d" stroke-width="2.5" fill="none" opacity="0.6"/>
     
-  <path d="M165 340 Q145 480 155 620 M435 340 Q455 480 445 620" stroke="#fce7f3" stroke-width="3" fill="none" opacity="0.45"/>
+  <path d="M162 320 Q142 465 152 605 M438 320 Q458 465 448 605" stroke="#fce7f3" stroke-width="3.2" fill="none" opacity="0.42" stroke-linecap="round"/>
 </svg>

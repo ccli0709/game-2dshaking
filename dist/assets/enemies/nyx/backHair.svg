@@ -2,12 +2,17 @@
   <defs>
     <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#a5f3fc"/>
-      <stop offset="35%" stop-color="#06b6d4"/>
+      <stop offset="32%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#164e63"/>
+    </linearGradient>
+    <linearGradient id="hgDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06b6d4"/>
       <stop offset="100%" stop-color="#164e63"/>
     </linearGradient>
   </defs>
   
-      <path d="M205 160 Q145 250 155 375 Q225 405 300 390 Q375 405 445 375 Q455 250 395 160 Z" fill="url(#hg)" stroke="#231410" stroke-width="4"/>
+      <path d="M204 156 Q140 248 152 378 Q225 412 300 396 Q375 412 448 378 Q460 248 396 156 Z" fill="url(#hg)" stroke="#2b1814" stroke-width="2.8"/>
+      <path d="M168 320 Q186 385 215 388 M432 320 Q414 385 385 388" stroke="#164e63" stroke-width="2.4" fill="none" opacity="0.5"/>
     
-  <path d="M165 340 Q145 480 155 620 M435 340 Q455 480 445 620" stroke="#a5f3fc" stroke-width="3" fill="none" opacity="0.45"/>
+  <path d="M162 320 Q142 465 152 605 M438 320 Q458 465 448 605" stroke="#a5f3fc" stroke-width="3.2" fill="none" opacity="0.42" stroke-linecap="round"/>
 </svg>

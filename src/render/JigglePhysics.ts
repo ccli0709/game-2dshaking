@@ -39,10 +39,12 @@ export class Spring2D {
 
 export class JiggleRig {
   readonly body = new Spring2D(280, 18);
+  readonly head = new Spring2D(240, 12);
   readonly chest = new Spring2D(210, 9.5);
-  readonly hair = new Spring2D(150, 8.5);
-  readonly sword = new Spring2D(320, 16);
-  readonly swordSwing = new Spring2D(190, 9);
+  readonly hair = new Spring2D(120, 6.0);
+  readonly frontHair = new Spring2D(140, 5.8);
+  readonly sword = new Spring2D(280, 14);
+  readonly swordSwing = new Spring2D(150, 7.5);
 
   chestBroken = false;
 
@@ -50,33 +52,42 @@ export class JiggleRig {
   triggerHit(power = 1): void {
     const dirX = Math.random() > 0.5 ? 1 : -1;
     const chestMul = this.chestBroken ? 1.45 : 1;
+    const headAngle = Math.random() * Math.PI * 2;
     this.body.impulse(dirX * 220 * power, 140 * power);
+    this.head.impulse(Math.cos(headAngle) * 260 * power, Math.sin(headAngle) * 220 * power);
     this.chest.impulse(dirX * 360 * power * chestMul, -420 * power * chestMul);
-    this.hair.impulse(-dirX * 320 * power, -260 * power);
+    this.hair.impulse((Math.random() - 0.5) * 420 * power, -260 * power + (Math.random() - 0.5) * 200 * power);
+    this.frontHair.impulse((Math.random() - 0.5) * 360 * power, -220 * power + (Math.random() - 0.5) * 180 * power);
     this.sword.impulse(dirX * 180 * power, 160 * power);
   }
 
-  /** 敵人發動攻擊前搖 */
+  /** 敵人發動攻擊前搖（武器向後蓄力擺動） */
   triggerAttackLunge(): void {
     this.body.impulse(0, 180);
-    this.sword.impulse(280, 220);
-    this.swordSwing.impulse(-120, 0);
-    this.hair.impulse(0, -140);
+    this.head.impulse(0, 120);
+    this.sword.impulse(340, -180);
+    this.swordSwing.impulse(-480, 0);
+    this.hair.impulse((Math.random() - 0.5) * 220, -180);
+    this.frontHair.impulse((Math.random() - 0.5) * 190, -150);
   }
 
   /** 敵人成功攻擊（我方無效攻擊 / Miss）時，武器層大幅揮舞劈砍 */
   triggerEnemySlash(): void {
     this.body.impulse(-180, 320);
-    this.sword.impulse(-680, 620);
-    this.swordSwing.impulse(920, 0);
-    this.hair.impulse(240, -220);
+    this.head.impulse(-140, 210);
+    this.sword.impulse(-880, 740);
+    this.swordSwing.impulse(1650, 0);
+    this.hair.impulse((Math.random() - 0.5) * 360, -240);
+    this.frontHair.impulse((Math.random() - 0.5) * 300, -200);
     this.chest.impulse(-140, 220);
   }
 
   update(dt: number): void {
     this.body.update(dt);
+    this.head.update(dt);
     this.chest.update(dt);
     this.hair.update(dt);
+    this.frontHair.update(dt);
     this.sword.update(dt);
     this.swordSwing.update(dt);
   }
@@ -84,8 +95,10 @@ export class JiggleRig {
   reset(): void {
     this.chestBroken = false;
     this.body.reset();
+    this.head.reset();
     this.chest.reset();
     this.hair.reset();
+    this.frontHair.reset();
     this.sword.reset();
     this.swordSwing.reset();
   }

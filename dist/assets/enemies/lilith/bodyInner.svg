@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="corsetG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="55%" stop-color="#581c87"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </linearGradient>
+    <radialGradient id="bustSkin" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fbe8ef"/>
+      <stop offset="100%" stop-color="#e6b8cc"/>
+    </radialGradient>
+  </defs>
+  <!-- 破甲後露出的雙肩、鎖骨與上胸肌膚 -->
+  <path d="M236 356 Q300 374 364 356 Q388 395 376 440 L224 440 Q212 395 236 356 Z"
+        fill="url(#bustSkin)" stroke="#2b1814" stroke-width="2.4"/>
+  <!-- 立體胸型陰影與微紅暈 -->
+  <path d="M244 402 Q268 424 296 408 M356 402 Q332 424 304 408" stroke="#e6b8cc" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="268" cy="396" rx="18" ry="10" fill="#fb7185" opacity="0.24"/>
+  <ellipse cx="332" cy="396" rx="18" ry="10" fill="#fb7185" opacity="0.24"/>
+
+  <!-- 角色專屬配色馬甲（Corset / Bustier） -->
+  <path d="M234 408 Q266 386 296 414 Q300 418 304 414 Q334 386 366 408
+           Q380 456 358 548 L242 548 Q220 456 234 408 Z"
+        fill="url(#corsetG)" stroke="#2b1814" stroke-width="2.8"/>
+
+  <!-- 馬甲上緣蕾絲飾邊與立體高光 -->
+  <path d="M236 408 Q266 386 296 414 Q300 418 304 414 Q334 386 364 408"
+        stroke="#f43f5e" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="265" cy="428" rx="22" ry="12" fill="#ffffff" opacity="0.25" transform="rotate(-14 265 428)"/>
+  <ellipse cx="335" cy="428" rx="22" ry="12" fill="#ffffff" opacity="0.25" transform="rotate(14 335 428)"/>
+
+  <!-- 馬甲塑身魚骨線與中央交叉綁帶 -->
+  <path d="M262 436 L256 544 M338 436 L344 544" stroke="#f43f5e" stroke-width="2" opacity="0.72"/>
+  <path d="M286 432 L314 452 M314 432 L286 452 M286 458 L314 478 M314 458 L286 478 M286 484 L314 504 M314 484 L286 504"
+        stroke="#f43f5e" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- 中央小蝴蝶結 -->
+  <path d="M300 420 L289 414 L289 426 Z M300 420 L311 414 L311 426 Z" fill="#f43f5e" stroke="#2b1814" stroke-width="1.5"/>
+</svg>

@@ -1,31 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
   <defs>
-    <linearGradient id="fh" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#dbeafe"/>
+    <linearGradient id="eyeG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="52%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
     </linearGradient>
+    <linearGradient id="faceG" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#d8e2ef"/>
+      <stop offset="22%" stop-color="#f8fafc"/>
+      <stop offset="82%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#d8e2ef"/>
+    </linearGradient>
+    <radialGradient id="blushG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <ellipse cx="222" cy="248" rx="11" ry="18" fill="#f8fafc" stroke="#231410" stroke-width="3"/>
-  <ellipse cx="378" cy="248" rx="11" ry="18" fill="#f8fafc" stroke="#231410" stroke-width="3"/>
-  <path d="M226 155 Q300 120 374 155 Q386 245 362 286 Q300 322 238 286 Q214 245 226 155 Z"
-        fill="#f8fafc" stroke="#231410" stroke-width="3.5"/>
-  <ellipse cx="254" cy="258" rx="24" ry="12" fill="#f43f5e" opacity="0.58"/>
-  <ellipse cx="346" cy="258" rx="24" ry="12" fill="#f43f5e" opacity="0.58"/>
+  <!-- 圓潤小耳朵 -->
+  <ellipse cx="223" cy="245" rx="9" ry="15" fill="#f8fafc" stroke="#2b1814" stroke-width="2.4"/>
+  <ellipse cx="377" cy="245" rx="9" ry="15" fill="#f8fafc" stroke="#2b1814" stroke-width="2.4"/>
+  <!-- 經典日系圓潤臉頰與小巧下巴 -->
+  <path d="M226 160 Q300 124 374 160 Q382 236 360 274 Q332 304 300 308 Q268 304 240 274 Q218 236 226 160 Z"
+        fill="url(#faceG)" stroke="#2b1814" stroke-width="2.8"/>
+  <!-- 前髮下方柔和投陰影 -->
+  <path d="M229 178 Q300 198 371 178 Q350 156 300 154 Q250 156 229 178 Z" fill="#d8e2ef" opacity="0.55"/>
+  <!-- 臉頰紅暈與日系微陰影小鼻 -->
+  <ellipse cx="253" cy="259" rx="24" ry="12" fill="url(#blushG)"/>
+  <ellipse cx="347" cy="259" rx="24" ry="12" fill="url(#blushG)"/>
+  <path d="M298 256 Q295 262 300 264" stroke="#2b1814" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.72"/>
+  <path d="M300 256 Q304 261 301 264" fill="#d8e2ef" opacity="0.75"/>
   
-      <path d="M240 222 L278 236 L240 248" stroke="#1e293b" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M360 222 L322 236 L360 248" stroke="#1e293b" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M238 202 L282 216 M362 202 L318 216" stroke="#231410" stroke-width="3.5" stroke-linecap="round"/>
-      <rect x="276" y="270" width="48" height="16" rx="6" fill="#ffffff" stroke="#231410" stroke-width="3"/>
-      <line x1="292" y1="270" x2="292" y2="286" stroke="#231410" stroke-width="2"/>
-      <line x1="308" y1="270" x2="308" y2="286" stroke="#231410" stroke-width="2"/>
+      <!-- 受擊緊閉雙眼與雙眼皮 -->
+      <path d="M242 222 L279 237 L242 250" stroke="#2b1814" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M358 222 L321 237 L358 250" stroke="#2b1814" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M238 202 Q260 206 280 214 M362 202 Q340 206 320 214" stroke="#2b1814" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <!-- 可愛驚訝/微張小嘴 -->
+      <ellipse cx="300" cy="278" rx="8" ry="6.5" fill="#fb7185" stroke="#2b1814" stroke-width="2.2"/>
     
-  <!-- 兩側鬢髮與前髮 -->
-  <path d="M220 198 Q224 108 300 112 Q376 108 380 198 Q364 142 312 138 Q254 138 220 198 Z"
-        fill="url(#fh)" stroke="#231410" stroke-width="3.2"/>
-  <path d="M220 195 Q208 265 222 325 Q236 285 232 225 Z" fill="url(#fh)" stroke="#231410" stroke-width="2.5"/>
-  <path d="M380 195 Q392 265 378 325 Q364 285 368 225 Z" fill="url(#fh)" stroke="#231410" stroke-width="2.5"/>
-  
-        <path d="M218 220 L150 150 L185 200 L145 195 L205 235 Z" fill="#f8fafc" stroke="#231410" stroke-width="2.5"/>
-        <path d="M382 220 L450 150 L415 200 L455 195 L395 235 Z" fill="#f8fafc" stroke="#231410" stroke-width="2.5"/>
-      
 </svg>

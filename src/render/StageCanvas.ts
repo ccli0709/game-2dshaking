@@ -98,7 +98,16 @@ export class StageCanvas {
     this.activeEnemy = enemy;
     this.bgImage = enemy.backgroundImage ? await this.loadImg(enemy.backgroundImage) : null;
 
-    const keys: CgPartKey[] = ['backHair', 'body', 'chest', 'headNormal', 'headHurt', 'weapon'];
+    const keys: CgPartKey[] = [
+      'backHair',
+      'body',
+      'bodyInner',
+      'chest',
+      'headNormal',
+      'headHurt',
+      'frontHair',
+      'weapon',
+    ];
     const nextParts: Partial<Record<CgPartKey, HTMLImageElement>> = {};
     await Promise.all(
       keys.map(async (k) => {
@@ -431,6 +440,8 @@ export class StageCanvas {
     extraScaleX = 1,
     extraScaleY = 1,
     rotation = 0,
+    pivotNormX = 0,
+    pivotNormY = 0,
   ): boolean {
     const img = this.partImages[key];
     const cfg = this.activeEnemy?.cgParts[key];
@@ -439,12 +450,14 @@ export class StageCanvas {
     const ratio = baseSize / Math.max(img.width, img.height);
     const drawW = img.width * ratio * cfg.scale;
     const drawH = img.height * ratio * cfg.scale;
+    const px = pivotNormX * drawW;
+    const py = pivotNormY * drawH;
 
     ctx.save();
-    ctx.translate(cx + cfg.offsetX, cy + cfg.offsetY);
+    ctx.translate(cx + cfg.offsetX + px, cy + cfg.offsetY + py);
     if (rotation !== 0) ctx.rotate(rotation);
     ctx.scale(extraScaleX, extraScaleY);
-    ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+    ctx.drawImage(img, -drawW / 2 - px, -drawH / 2 - py, drawW, drawH);
     ctx.restore();
     return true;
   }
@@ -465,8 +478,15 @@ export class StageCanvas {
     const isHurt = this.forceHurtPreview || this.enemyHurtTimer > 0;
     const partBaseSize = h * 0.72 * this.moveDepth;
 
-    // 1. 後髮層
-    if (!this.drawCustomPart(ctx, 'backHair', bx + rig.hair.x * 0.85, by + rig.hair.y * 0.85, partBaseSize)) {
+    const headX = bx + rig.head.x;
+    const headY = by + rig.head.y;
+    const headRot = rig.head.x * 0.0018;
+
+    // 1. 後髮層（跟隨臉部晃動 + 強化獨立隨機擺動與旋轉）
+    const backHairX = bx + rig.head.x * 0.92 + rig.hair.x * 0.85;
+    const backHairY = by + rig.head.y * 0.92 + rig.hair.y * 0.85;
+    const backHairRot = headRot * 0.85 + rig.hair.x * 0.004;
+    if (!this.drawCustomPart(ctx, 'backHair', backHairX, backHairY, partBaseSize, 1, 1, backHairRot)) {
       ctx.save();
       ctx.translate(bx + rig.hair.x * 0.85, by + rig.hair.y * 0.85);
       ctx.fillStyle = isHurt ? '#fef08a' : '#f3c668';
@@ -480,7 +500,21 @@ export class StageCanvas {
       ctx.restore();
     }
 
-    // 2. 身體層
+    const stretchY = 1 + Math.max(-0.14, Math.min(0.14, rig.chest.y * 0.008));
+    const stretchX = 1 / stretchY;
+
+    // 2. 身體 / 內衣層（馬甲層，位於身體/鎧甲層下方，隨 chest 彈簧微幅晃動）
+    this.drawCustomPart(
+      ctx,
+      'bodyInner',
+      bx + rig.chest.x * 0.55,
+      by + rig.chest.y * 0.55,
+      partBaseSize,
+      1 + (stretchX - 1) * 0.55,
+      1 + (stretchY - 1) * 0.55,
+    );
+
+    // 3. 身體 / 鎧甲層
     if (!this.drawCustomPart(ctx, 'body', bx, by, partBaseSize)) {
       ctx.save();
       ctx.translate(bx, by);
@@ -503,9 +537,9 @@ export class StageCanvas {
       ctx.restore();
     }
 
-    // 3. 頭部與表情層
+    // 3. 頭部與表情層（受擊隨機方向晃動）
     const headKey: CgPartKey = isHurt && this.partImages.headHurt ? 'headHurt' : 'headNormal';
-    if (!this.drawCustomPart(ctx, headKey, bx, by, partBaseSize)) {
+    if (!this.drawCustomPart(ctx, headKey, headX, headY, partBaseSize, 1, 1, headRot)) {
       ctx.save();
       ctx.translate(bx, by);
       ctx.fillStyle = '#fde6d8';
@@ -560,37 +594,22 @@ export class StageCanvas {
       ctx.restore();
     }
 
-    // 4. 胸部層（獨立 chest 彈簧 + 擠壓變形；若胸甲被打碎則隱藏外甲並顯示破損內襯與紅暈）
-    const stretchY = 1 + Math.max(-0.14, Math.min(0.14, rig.chest.y * 0.008));
-    const stretchX = 1 / stretchY;
-    if (this.chestBroken) {
-      ctx.save();
-      ctx.translate(bx + rig.chest.x, by + 12 + rig.chest.y);
-      ctx.scale(stretchX, stretchY);
-      const scale = this.moveDepth;
-      ctx.scale(scale, scale);
-      // 貼身內襯輪廓 + 害羞紅暈
-      ctx.fillStyle = '#fde2d2';
-      ctx.strokeStyle = '#3a2718';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.ellipse(-22, 0, 26, 24, 0, 0, Math.PI * 2);
-      ctx.ellipse(22, 0, 26, 24, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+    // 5. 前髮層（跟隨臉部晃動 + 強化自身彈性擺動與旋轉）
+    const frontHairRot = headRot + rig.frontHair.x * 0.0045;
+    this.drawCustomPart(
+      ctx,
+      'frontHair',
+      bx + rig.head.x * 0.96 + rig.frontHair.x * 0.78,
+      by + rig.head.y * 0.96 + rig.frontHair.y * 0.78,
+      partBaseSize,
+      1,
+      1,
+      frontHairRot,
+    );
 
-      // 簡約殘留布料 / 繃帶交叉
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-      ctx.fillRect(-42, -6, 84, 15);
-      ctx.strokeRect(-42, -6, 84, 15);
-
-      ctx.fillStyle = 'rgba(244, 63, 94, 0.35)';
-      ctx.beginPath();
-      ctx.ellipse(-22, -4, 14, 9, -0.2, 0, Math.PI * 2);
-      ctx.ellipse(22, -4, 14, 9, 0.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    } else if (
+    // 6. 胸部 / 胸甲層（位於最上層胸甲，獨立 chest 彈簧 + 擠壓變形；破甲後隱藏）
+    if (
+      !this.chestBroken &&
       !this.drawCustomPart(
         ctx,
         'chest',
@@ -615,18 +634,20 @@ export class StageCanvas {
       ctx.restore();
     }
 
-    // 5. 武器層
-    const weaponRot = rig.sword.x * 0.005 + rig.swordSwing.x * 0.016;
+    // 7. 武器層（左側持握，以手肘 (-0.175, +0.10) 為支點順時針大幅度擺動）
+    const weaponRot = rig.sword.x * 0.006 + rig.swordSwing.x * 0.024;
     if (
       !this.drawCustomPart(
         ctx,
         'weapon',
-        bx + rig.sword.x,
-        by + rig.sword.y,
+        bx + rig.sword.x * 0.35,
+        by + rig.sword.y * 0.35,
         partBaseSize,
         1,
         1,
         weaponRot,
+        -0.175,
+        0.1,
       )
     ) {
       ctx.save();
@@ -662,70 +683,7 @@ export class StageCanvas {
     const isNearPerfect = !inPreview && Math.abs(qte.currentRadius - qte.innerRadius) <= 7;
     const isInside = !inPreview && qte.currentRadius < qte.innerRadius - 6;
 
-    // 1. 畫面中央上方題目卡
-    const cardW = Math.min(w - 28, 300);
-    const cardH = qte.question.isUltimateChance ? 78 : 66;
-    const cardX = (w - cardW) * 0.5;
-    const cardY = h * 0.34;
-
-    ctx.save();
-    ctx.fillStyle = qte.question.isUltimateChance
-      ? 'rgba(42, 20, 8, 0.88)'
-      : 'rgba(15, 10, 30, 0.84)';
-    ctx.strokeStyle = qte.question.isUltimateChance ? '#facc15' : '#8b5cf6';
-    ctx.lineWidth = qte.question.isUltimateChance ? 2.5 : 1.8;
-    ctx.beginPath();
-    ctx.roundRect(cardX, cardY, cardW, cardH, 14);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    if (qte.question.isUltimateChance) {
-      ctx.fillStyle = '#fde047';
-      ctx.font = '800 11px "Noto Sans TC", sans-serif';
-      ctx.fillText('⚡ 第 5 次答對發動大招！', w * 0.5, cardY + 13);
-    }
-
-    const wordLen = qte.question.promptText.length;
-    const promptFontSize = wordLen > 14 ? 17 : wordLen > 9 ? 20 : 23;
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `900 ${promptFontSize}px "Noto Sans TC", sans-serif`;
-    ctx.fillText(
-      qte.question.promptText,
-      w * 0.5,
-      cardY + (qte.question.isUltimateChance ? 36 : 26),
-      cardW - 20,
-    );
-
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '600 11px "Noto Sans TC", sans-serif';
-    ctx.fillText(
-      qte.question.promptSub,
-      w * 0.5,
-      cardY + (qte.question.isUltimateChance ? 58 : 48),
-      cardW - 20,
-    );
-
-    // 預讀 / 收縮進度條
-    const barW = cardW - 24;
-    const barX = cardX + 12;
-    const barY = cardY + cardH - 8;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-    ctx.fillRect(barX, barY, barW, 3);
-    if (inPreview) {
-      const p = 1 - Math.min(1, qte.elapsed / qte.previewDuration);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(barX, barY, barW * p, 3);
-    } else {
-      const p = 1 - Math.min(1, (qte.elapsed - qte.previewDuration) / qte.shrinkDuration);
-      ctx.fillStyle = isNearPerfect ? '#4ade80' : isInside ? '#f97316' : '#facc15';
-      ctx.fillRect(barX, barY, barW * p, 3);
-    }
-    ctx.restore();
-
-    // 2. 繪製 3 個答案選項圓環
+    // 繪製 3 個答案選項圓環（題目改由上方對話框顯示）
     for (const choice of qte.choices) {
       const cx = choice.nx * w;
       const cy = choice.ny * h;

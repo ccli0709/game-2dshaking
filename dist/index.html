@@ -7,9 +7,9 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>2D Shaking - 豎屏節奏格擋</title>
-    <script type="module" crossorigin src="./assets/main-RB0TOHVX.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/StageCanvas-ywaiMAYV.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-BrRP3S6n.css">
+    <script type="module" crossorigin src="./assets/main-BDkbyRrh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/StageCanvas-BmocvnP3.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-CKWrJhsw.css">
   </head>
   <body>
     <div id="app">
@@ -44,22 +44,6 @@
             <span class="shield active">🛡️</span>
             <span class="shield active">🛡️</span>
             <span class="shield active">🛡️</span>
-          </div>
-
-          <!-- 增益按鈕列 -->
-          <div class="buff-row">
-            <button class="buff-btn buff-purple" id="btn-buff-2x" type="button">
-              <span class="buff-title">💎 魔力2倍</span>
-              <span class="buff-sub" id="sub-buff-2x">點擊啟動 (15s)</span>
-            </button>
-            <button class="buff-btn buff-teal" id="btn-buff-auto" type="button">
-              <span class="buff-title">⚔️ 自動格擋</span>
-              <span class="buff-sub" id="sub-buff-auto">點擊啟動 (3次)</span>
-            </button>
-            <button class="buff-btn buff-gold" id="btn-buff-10x" type="button">
-              <span class="buff-title">⚡ 魔力10倍</span>
-              <span class="buff-sub" id="sub-buff-10x">點擊啟動 (5s)</span>
-            </button>
           </div>
 
           <!-- 敵人對話氣泡 -->
@@ -107,13 +91,23 @@
           </div>
         </div>
 
+        <!-- 勝利戰績與下一戰隨機預告彈窗 -->
+        <div class="start-modal hidden" id="victory-modal">
+          <div class="start-card vocab-card">
+            <h2 id="victory-title">🏆 擊敗敵人！</h2>
+            <div class="victory-stats" id="victory-stats"></div>
+            <div class="victory-next" id="victory-next-info"></div>
+            <button class="start-btn compact-btn" id="btn-victory-next" type="button">繼續挑戰下一位</button>
+          </div>
+        </div>
+
         <!-- 開始遮罩 (解鎖手機 AudioContext) -->
         <div class="start-modal" id="start-modal">
           <div class="start-card">
             <h1>2D SHAKING</h1>
             <p>
               TOEIC 5000 單字 × 節奏格擋反擊<br />
-              讀出中央題目，於收縮時點擊<strong>正確選項</strong><br />
+              讀出上方對話框題目，於收縮時點擊<strong>正確選項</strong><br />
               單字累計答對 <strong>5 次</strong> 發動大招並畢業！
             </p>
             <button class="start-btn" id="btn-start" type="button">點擊開始戰鬥</button>

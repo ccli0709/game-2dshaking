@@ -1,7 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="armSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1eb"/>
+      <stop offset="100%" stop-color="#f3c8be"/>
+    </linearGradient>
+  </defs>
+  <!-- 武器本體（左側持握） -->
   
-        <path d="M352 385 Q475 285 585 160 L592 170 Q482 300 368 402 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
-        <ellipse cx="352" cy="396" rx="18" ry="8" transform="rotate(-42 352 396)" fill="#f59e0b" stroke="#231410" stroke-width="2.5"/>
+        <path d="M254 388 Q135 288 22 160 L15 170 Q125 302 238 404 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.8"/>
+        <ellipse cx="254" cy="396" rx="18" ry="8" transform="rotate(42 254 396)" fill="#f59e0b" stroke="#2b1814" stroke-width="2.2"/>
       
-  <rect x="285" y="385" width="56" height="44" rx="14" transform="rotate(-38 314 408)" fill="#ffffff" stroke="#231410" stroke-width="3.5"/>
+  <!-- 左側手肘 (195, 480 為旋轉支點)、前臂與袖口 -->
+  <path d="M198 424 Q168 486 202 518 Q228 532 256 490 Q276 456 286 422 L252 404 Q236 442 218 468 Q206 478 212 454 Z"
+        fill="url(#armSkin)" stroke="#2b1814" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- 手肘關節陰影 -->
+  <path d="M212 500 Q200 496 194 482" stroke="#f3c8be" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <!-- 護腕 / 袖口 -->
+  <path d="M292 412 L248 392 L236 418 L280 438 Z" fill="#dc2626" stroke="#2b1814" stroke-width="2.4"/>
+  <path d="M288 416 L246 397" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- 握持武器的左手掌與手指 -->
+  <ellipse cx="268" cy="400" rx="18" ry="15" transform="rotate(32 268 400)" fill="#fff1eb" stroke="#2b1814" stroke-width="2.5"/>
+  <path d="M281 394 Q272 385 262 392 M277 401 Q268 392 258 399 M272 408 Q263 399 254 406"
+        stroke="#2b1814" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 </svg>

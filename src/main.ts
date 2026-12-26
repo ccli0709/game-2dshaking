@@ -53,9 +53,16 @@ class GameApp {
   private elapsedSec = 0;
   private nextSpawnDelay = 0;
   private paused = false;
+  private feverSinceChestBreak = 0;
+  private pendingNextEnemy: EnemyProfile | null = null;
+  private pendingNextDifficulty = 1;
 
   private startModal = document.getElementById('start-modal') as HTMLElement;
   private vocabModal = document.getElementById('vocab-modal') as HTMLElement;
+  private victoryModal = document.getElementById('victory-modal') as HTMLElement;
+  private victoryTitleEl = document.getElementById('victory-title') as HTMLElement;
+  private victoryStatsEl = document.getElementById('victory-stats') as HTMLElement;
+  private victoryNextEl = document.getElementById('victory-next-info') as HTMLElement;
   private navVocabBtn = document.getElementById('nav-vocab') as HTMLButtonElement;
   private vocabSummaryEl = document.getElementById('vocab-summary') as HTMLElement;
   private vocabLevelGridEl = document.getElementById('vocab-level-grid') as HTMLElement;
@@ -112,7 +119,6 @@ class GameApp {
 
     this.hud.updateHp(this.enemyHp, this.enemy.maxHpPerShield, this.shieldsLeft);
     this.hud.updateRounds(this.qte.results, this.qte.roundIndex);
-    this.hud.updateBuffs(this.buffs);
     this.hud.setDialogue(pickRandom(this.enemy.dialogues.idle));
   }
 
@@ -175,22 +181,6 @@ class GameApp {
       }
     });
 
-    document.getElementById('btn-buff-2x')?.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      this.buffs.activate2x();
-      this.hud.updateBuffs(this.buffs);
-    });
-    document.getElementById('btn-buff-auto')?.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      this.buffs.activateAutoGuard();
-      this.hud.updateBuffs(this.buffs);
-    });
-    document.getElementById('btn-buff-10x')?.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      this.buffs.activate10x();
-      this.hud.updateBuffs(this.buffs);
-    });
-
     document.getElementById('btn-open-admin')?.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       window.open(`${import.meta.env.BASE_URL}admin.html`, '_blank');
@@ -222,6 +212,10 @@ class GameApp {
       this.vocab.resetProgress();
       this.refreshVocabUI();
     });
+    document.getElementById('btn-victory-next')?.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      this.startPendingNextStage();
+    });
     document.getElementById('nav-stats')?.addEventListener('pointerdown', () => {
       const stats = this.vocab.getStats();
       this.hud.setDialogue(
@@ -242,11 +236,11 @@ class GameApp {
     this.enemyHp = this.enemy.maxHpPerShield;
     this.shieldsLeft = this.enemy.maxShields;
     this.totalScore = 0;
+    this.feverSinceChestBreak = 0;
     this.buffs.reset();
     this.rig.reset();
     this.stage.setChestBroken(false);
     this.hud.updateHp(this.enemyHp, this.enemy.maxHpPerShield, this.shieldsLeft);
-    this.hud.updateBuffs(this.buffs);
     this.hud.showFever(false);
     this.startGuardPhase();
   }
@@ -271,6 +265,8 @@ class GameApp {
     const question = this.vocab.drawQuestion();
     this.qte.spawnNext(question, speedFactor, previewSec);
     this.hud.updateRounds(this.qte.results, this.qte.roundIndex);
+    const ultPrefix = question.isUltimateChance ? '⚡大招題 ' : '';
+    this.hud.setDialogue(`${ultPrefix}${question.promptText}（${question.promptSub}）`);
   }
 
   private onJudgeResolved(res: JudgeResult): void {
@@ -361,6 +357,7 @@ class GameApp {
       const breakChance = allPerfect ? 0.85 : 0.55;
       if (Math.random() < breakChance) {
         this.rig.chestBroken = true;
+        this.feverSinceChestBreak = 0;
         this.rig.triggerHit(1.5);
         this.stage.triggerChestBreakEffect();
         this.audio.playPerfect();
@@ -395,23 +392,48 @@ class GameApp {
         this.hud.showFever(false);
         this.hud.setDialogue(pickRandom(this.enemy.dialogues.clear));
         this.stage.spawnFloatingText(0.5, 0.42, 'STAGE CLEAR!', '#fde047', 1.5);
-        // 擊敗後自動切換下一位敵人繼續挑戰
+
+        const pool =
+          this.config.enemies.length > 1
+            ? this.config.enemies.filter((e) => e.id !== this.enemy.id)
+            : this.config.enemies;
+        this.pendingNextEnemy = pool[Math.floor(Math.random() * pool.length)];
+        this.pendingNextDifficulty = Math.floor(Math.random() * 10) + 1;
+
+        const stats = this.vocab.getStats();
+        this.victoryTitleEl.textContent = `🏆 擊敗 ${this.enemy.name}！`;
+        this.victoryStatsEl.innerHTML = [
+          `<div>⚔️ 本場累計傷害：<strong>${this.totalScore.toLocaleString()}</strong></div>`,
+          `<div>📚 當前單字難度：<strong>Lv.${stats.currentLevel}</strong></div>`,
+          `<div>🎓 單字畢業進度：<strong>${stats.masteredTotal} / ${stats.totalWords}</strong></div>`,
+        ].join('');
+        this.victoryNextEl.textContent = `下一戰隨機挑戰：${this.pendingNextEnemy.name}（單字 Lv.${this.pendingNextDifficulty}）`;
+
         setTimeout(() => {
-          const idx = this.config.enemies.findIndex((e) => e.id === this.enemy.id);
-          const next = this.config.enemies[(idx + 1) % this.config.enemies.length];
-          this.config.activeEnemyId = next.id;
-          this.enemy = next;
-          void this.stage.applyEnemy(next).then(() => {
-            this.hud.setEnemyProfile(next.name, next.maxShields);
-            this.resetGame();
-          });
-        }, 2600);
+          if (this.state.phase === 'STAGE_CLEAR') {
+            this.victoryModal.classList.remove('hidden');
+          }
+        }, 900);
       } else {
         this.enemyHp = this.enemy.maxHpPerShield;
         this.stage.spawnFloatingText(0.5, 0.35, 'SHIELD BREAK!', '#f472b6', 1.35);
       }
     }
     this.hud.updateHp(this.enemyHp, this.enemy.maxHpPerShield, this.shieldsLeft);
+  }
+
+  private startPendingNextStage(): void {
+    this.victoryModal.classList.add('hidden');
+    const next = this.pendingNextEnemy ?? this.enemy;
+    this.vocab.setDifficulty(this.pendingNextDifficulty);
+    this.refreshVocabUI();
+
+    this.config.activeEnemyId = next.id;
+    this.enemy = next;
+    void this.stage.applyEnemy(next).then(() => {
+      this.hud.setEnemyProfile(next.name, next.maxShields);
+      this.resetGame();
+    });
   }
 
   private loop(nowMs: number): void {
@@ -422,7 +444,6 @@ class GameApp {
 
     if (!this.paused) {
       this.buffs.update(dt);
-      this.hud.updateBuffs(this.buffs);
       this.rig.update(dt);
       this.stage.update(dt, this.state.phase === 'GUARD_PHASE', this.rig);
 
@@ -441,7 +462,6 @@ class GameApp {
           if (tick) {
             if (tick.consumedAutoGuard) {
               this.buffs.consumeAutoGuard();
-              this.hud.updateBuffs(this.buffs);
             }
             this.onJudgeResolved(tick.result);
           }
@@ -451,6 +471,15 @@ class GameApp {
         this.hud.showFever(true, this.fever.timeLeft, this.fever.combo);
         if (ended) {
           this.hud.showFever(false);
+          if (this.rig.chestBroken) {
+            this.feverSinceChestBreak += 1;
+            if (this.feverSinceChestBreak >= 2) {
+              this.rig.chestBroken = false;
+              this.stage.setChestBroken(false);
+              this.feverSinceChestBreak = 0;
+              this.stage.spawnFloatingText(0.5, 0.45, '胸甲恢復！', '#38bdf8', 1.2);
+            }
+          }
           this.startGuardPhase();
         }
       }

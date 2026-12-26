@@ -1,5 +1,4 @@
 import type { JudgeGrade } from '../core/StateMachine';
-import type { BuffManager } from '../gameplay/BuffManager';
 
 export class HudController {
   private enemyNameEl = document.getElementById('enemy-name') as HTMLElement;
@@ -18,13 +17,6 @@ export class HudController {
   private feverBanner = document.getElementById('fever-banner') as HTMLElement;
   private feverTimeLeft = document.getElementById('fever-time-left') as HTMLElement;
   private feverComboCount = document.getElementById('fever-combo-count') as HTMLElement;
-
-  private btn2x = document.getElementById('btn-buff-2x') as HTMLButtonElement;
-  private sub2x = document.getElementById('sub-buff-2x') as HTMLElement;
-  private btnAuto = document.getElementById('btn-buff-auto') as HTMLButtonElement;
-  private subAuto = document.getElementById('sub-buff-auto') as HTMLElement;
-  private btn10x = document.getElementById('btn-buff-10x') as HTMLButtonElement;
-  private sub10x = document.getElementById('sub-buff-10x') as HTMLElement;
 
   constructor() {
     this.initRoundSlots();
@@ -90,20 +82,6 @@ export class HudController {
       }
     });
     this.roundProgressFill.style.width = `${(currentIndex / 10) * 100}%`;
-  }
-
-  updateBuffs(buffs: BuffManager): void {
-    this.btn2x.classList.toggle('is-active', buffs.x2TimeLeft > 0);
-    this.sub2x.textContent =
-      buffs.x2TimeLeft > 0 ? `生效中 ${buffs.x2TimeLeft.toFixed(1)}s` : '點擊啟動 (15s)';
-
-    this.btnAuto.classList.toggle('is-active', buffs.autoGuardCharges > 0);
-    this.subAuto.textContent =
-      buffs.autoGuardCharges > 0 ? `剩餘 ${buffs.autoGuardCharges} 次` : '點擊啟動 (3次)';
-
-    this.btn10x.classList.toggle('is-active', buffs.x10TimeLeft > 0);
-    this.sub10x.textContent =
-      buffs.x10TimeLeft > 0 ? `生效中 ${buffs.x10TimeLeft.toFixed(1)}s` : '點擊啟動 (5s)';
   }
 
   setDialogue(text: string): void {

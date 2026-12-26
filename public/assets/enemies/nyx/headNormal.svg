@@ -1,41 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
   <defs>
-    <linearGradient id="fh" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#a5f3fc"/>
-      <stop offset="100%" stop-color="#06b6d4"/>
+    <linearGradient id="eyeG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e7490"/>
+      <stop offset="52%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
     </linearGradient>
+    <linearGradient id="faceG" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#d8c2f0"/>
+      <stop offset="22%" stop-color="#f5ebff"/>
+      <stop offset="82%" stop-color="#f5ebff"/>
+      <stop offset="100%" stop-color="#d8c2f0"/>
+    </linearGradient>
+    <radialGradient id="blushG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <ellipse cx="222" cy="248" rx="11" ry="18" fill="#f3e8ff" stroke="#231410" stroke-width="3"/>
-  <ellipse cx="378" cy="248" rx="11" ry="18" fill="#f3e8ff" stroke="#231410" stroke-width="3"/>
-  <path d="M226 155 Q300 120 374 155 Q386 245 362 286 Q300 322 238 286 Q214 245 226 155 Z"
-        fill="#f3e8ff" stroke="#231410" stroke-width="3.5"/>
-  <ellipse cx="254" cy="258" rx="24" ry="12" fill="#f43f5e" opacity="0.36"/>
-  <ellipse cx="346" cy="258" rx="24" ry="12" fill="#f43f5e" opacity="0.36"/>
+  <!-- 圓潤小耳朵 -->
+  <ellipse cx="223" cy="245" rx="9" ry="15" fill="#f5ebff" stroke="#2b1814" stroke-width="2.4"/>
+  <ellipse cx="377" cy="245" rx="9" ry="15" fill="#f5ebff" stroke="#2b1814" stroke-width="2.4"/>
+  <!-- 經典日系圓潤臉頰與小巧下巴 -->
+  <path d="M226 160 Q300 124 374 160 Q382 236 360 274 Q332 304 300 308 Q268 304 240 274 Q218 236 226 160 Z"
+        fill="url(#faceG)" stroke="#2b1814" stroke-width="2.8"/>
+  <!-- 前髮下方柔和投陰影 -->
+  <path d="M229 178 Q300 198 371 178 Q350 156 300 154 Q250 156 229 178 Z" fill="#d8c2f0" opacity="0.55"/>
+  <!-- 臉頰紅暈與日系微陰影小鼻 -->
+  <ellipse cx="253" cy="259" rx="24" ry="12" fill="url(#blushG)"/>
+  <ellipse cx="347" cy="259" rx="24" ry="12" fill="url(#blushG)"/>
+  <path d="M298 256 Q295 262 300 264" stroke="#2b1814" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.72"/>
+  <path d="M300 256 Q304 261 301 264" fill="#d8c2f0" opacity="0.75"/>
   
-      <ellipse cx="262" cy="235" rx="22" ry="17" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
-      <ellipse cx="264" cy="236" rx="13" ry="14" fill="#22d3ee"/>
-      <ellipse cx="264" cy="236" rx="7" ry="8" fill="#0e7490"/>
-      <circle cx="257" cy="229" r="4" fill="#ffffff"/>
-      <circle cx="270" cy="242" r="2" fill="#ffffff"/>
-      <path d="M232 222 Q262 212 288 226" stroke="#0f172a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- 雙眼皮摺痕 (參考圖經典日系風格) -->
+      <path d="M241 209 Q262 199 282 211" stroke="#2b1814" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.72"/>
+      <path d="M359 209 Q338 199 318 211" stroke="#2b1814" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.72"/>
 
-      <ellipse cx="338" cy="235" rx="22" ry="17" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
-      <ellipse cx="336" cy="236" rx="13" ry="14" fill="#22d3ee"/>
-      <ellipse cx="336" cy="236" rx="7" ry="8" fill="#0e7490"/>
-      <circle cx="329" cy="229" r="4" fill="#ffffff"/>
-      <circle cx="342" cy="242" r="2" fill="#ffffff"/>
-      <path d="M368 222 Q338 212 312 226" stroke="#0f172a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- 左眼：圓潤大眼白 + 漸層大虹膜 + 雙高光 -->
+      <path d="M239 225 Q261 209 284 226 Q283 254 262 256 Q240 254 239 225 Z" fill="#ffffff" stroke="#2b1814" stroke-width="1.6"/>
+      <ellipse cx="262" cy="235" rx="13" ry="17" fill="url(#eyeG)"/>
+      <ellipse cx="262" cy="242" rx="10" ry="7" fill="#22d3ee" opacity="0.45"/>
+      <ellipse cx="262" cy="235" rx="5.5" ry="7" fill="#0e7490"/>
+      <circle cx="256" cy="227" r="4.8" fill="#ffffff"/>
+      <circle cx="269" cy="244" r="2.2" fill="#ffffff"/>
+      <path d="M237 224 Q261 207 286 226" stroke="#2b1814" stroke-width="4.8" fill="none" stroke-linecap="round"/>
+      <path d="M246 254 Q262 258 278 253" stroke="#2b1814" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>
 
-      <path d="M240 200 L282 212 M360 200 L318 212" stroke="#231410" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M284 275 Q300 284 316 272" stroke="#231410" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- 右眼：圓潤大眼白 + 漸層大虹膜 + 雙高光 -->
+      <path d="M361 225 Q339 209 316 226 Q317 254 338 256 Q360 254 361 225 Z" fill="#ffffff" stroke="#2b1814" stroke-width="1.6"/>
+      <ellipse cx="338" cy="235" rx="13" ry="17" fill="url(#eyeG)"/>
+      <ellipse cx="338" cy="242" rx="10" ry="7" fill="#22d3ee" opacity="0.45"/>
+      <ellipse cx="338" cy="235" rx="5.5" ry="7" fill="#0e7490"/>
+      <circle cx="332" cy="227" r="4.8" fill="#ffffff"/>
+      <circle cx="345" cy="244" r="2.2" fill="#ffffff"/>
+      <path d="M363 224 Q339 207 314 226" stroke="#2b1814" stroke-width="4.8" fill="none" stroke-linecap="round"/>
+      <path d="M354 254 Q338 258 322 253" stroke="#2b1814" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>
+
+      <!-- 細緻圓弧眉毛 -->
+      <path d="M239 198 Q261 190 282 201 M361 198 Q339 190 318 201" stroke="#2b1814" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <!-- 經典日系小巧微張櫻桃小嘴 -->
+      <ellipse cx="300" cy="280" rx="4.2" ry="3.2" fill="#e11d48" opacity="0.65"/>
+      <path d="M294 279 Q300 284 306 279" stroke="#2b1814" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     
-  <!-- 兩側鬢髮與前髮 -->
-  <path d="M220 198 Q224 108 300 112 Q376 108 380 198 Q364 142 312 138 Q254 138 220 198 Z"
-        fill="url(#fh)" stroke="#231410" stroke-width="3.2"/>
-  <path d="M220 195 Q208 265 222 325 Q236 285 232 225 Z" fill="url(#fh)" stroke="#231410" stroke-width="2.5"/>
-  <path d="M380 195 Q392 265 378 325 Q364 285 368 225 Z" fill="url(#fh)" stroke="#231410" stroke-width="2.5"/>
-  
-        <rect x="234" y="138" width="132" height="24" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="3"/>
-        <circle cx="260" cy="150" r="6" fill="#22d3ee"/><circle cx="340" cy="150" r="6" fill="#ec4899"/>
-      
 </svg>

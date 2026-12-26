@@ -1,20 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
   <defs>
-    <radialGradient id="cg" cx="38%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="45%" stop-color="#09090b"/>
+    <radialGradient id="cgL" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="42%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </radialGradient>
+    <radialGradient id="cgR" cx="62%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="42%" stop-color="#09090b"/>
       <stop offset="100%" stop-color="#0891b2"/>
     </radialGradient>
   </defs>
-  <path d="M222 365 Q300 342 378 365 Q440 426 418 504 Q375 548 300 538 Q225 548 182 504 Q160 426 222 365 Z"
-        fill="url(#cg)" stroke="#231410" stroke-width="3.5"/>
-  <!-- 胸部立體高光與陰影 -->
-  <ellipse cx="250" cy="430" rx="34" ry="22" fill="#ffffff" opacity="0.28" transform="rotate(-18 250 430)"/>
-  <ellipse cx="350" cy="430" rx="34" ry="22" fill="#ffffff" opacity="0.28" transform="rotate(18 350 430)"/>
-  <path d="M210 495 Q255 522 296 492 M390 495 Q345 522 304 492" stroke="#231410" stroke-width="2.5" fill="none" opacity="0.45"/>
-  <!-- 專屬胸甲徽章與蕾絲花紋 -->
-  <path d="M300 385 L310 405 L330 402 L315 416 L320 436 L300 425 L280 436 L285 416 L270 402 L290 405 Z"
-        fill="#ec4899" stroke="#231410" stroke-width="2"/>
-  <path d="M235 375 Q300 405 365 375" stroke="#ec4899" stroke-width="3.5" fill="none"/>
-  <path d="M286 445 Q248 470 226 512 M314 445 Q352 470 374 512" stroke="#ec4899" stroke-width="2.5" fill="none"/>
+  <!-- 雙側立體胸甲/服飾 -->
+  <path d="M226 364 Q300 344 374 364 Q436 424 414 502 Q370 546 300 534 Q230 546 186 502 Q164 424 226 364 Z"
+        fill="url(#cgL)" stroke="#2b1814" stroke-width="2.8"/>
+  <path d="M300 356 Q344 358 374 364 Q436 424 414 502 Q370 546 300 534 Z"
+        fill="url(#cgR)" opacity="0.7"/>
+  <!-- 立體高光與下緣陰影 -->
+  <ellipse cx="250" cy="425" rx="34" ry="20" fill="#ffffff" opacity="0.34" transform="rotate(-18 250 425)"/>
+  <ellipse cx="350" cy="425" rx="34" ry="20" fill="#ffffff" opacity="0.34" transform="rotate(18 350 425)"/>
+  <path d="M208 490 Q254 520 296 488 M392 490 Q346 520 304 488" stroke="#2b1814" stroke-width="2.2" fill="none" opacity="0.45" stroke-linecap="round"/>
+  <!-- 專屬徽章與蕾絲飾邊 -->
+  <path d="M236 374 Q300 406 364 374" stroke="#ec4899" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M300 388 L312 406 L300 428 L288 406 Z" fill="#22d3ee" stroke="#ec4899" stroke-width="2.2"/>
+  <path d="M286 444 Q248 470 226 510 M314 444 Q352 470 374 510" stroke="#ec4899" stroke-width="2.2" fill="none" opacity="0.85"/>
 </svg>

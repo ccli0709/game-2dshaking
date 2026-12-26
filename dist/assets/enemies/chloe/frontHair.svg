@@ -1,27 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="fh" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#d97706"/>
-      <stop offset="38%" stop-color="#78350f"/>
-      <stop offset="100%" stop-color="#451a03"/>
-    </linearGradient>
-  </defs>
-  <!-- 兩側輕盈垂落鬢髮（主要隨臉部晃動 + 微幅獨立擺動） -->
-  <path d="M223 176 Q198 256 212 348 Q228 310 236 238 Z" fill="url(#fh)" stroke="#2b1814" stroke-width="2.4"/>
-  <path d="M377 176 Q402 256 388 348 Q372 310 364 238 Z" fill="url(#fh)" stroke="#2b1814" stroke-width="2.4"/>
-  <!-- 經典柔順分束瀏海 -->
-  <path d="M214 196 Q222 108 300 108 Q378 108 386 196
-           Q366 158 348 212 Q336 164 316 208
-           Q304 156 290 218 Q276 162 256 212
-           Q238 162 214 196 Z"
-        fill="url(#fh)" stroke="#2b1814" stroke-width="2.6" stroke-linejoin="round"/>
-  <!-- 絲滑圓潤天使環高光 -->
-  <path d="M238 152 Q268 136 300 142 Q332 136 362 152" stroke="#d97706" stroke-width="6.5" fill="none" opacity="0.72" stroke-linecap="round"/>
-  <path d="M250 164 Q276 154 294 158" stroke="#ffffff" stroke-width="2.6" fill="none" opacity="0.55" stroke-linecap="round"/>
   
-        <path d="M214 152 Q300 112 386 152" stroke="#ffffff" stroke-width="13" fill="none" stroke-linecap="round"/>
-        <path d="M214 152 Q300 112 386 152" stroke="#f472b6" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
-        <path d="M232 140 L210 82 L265 124 Z" fill="#18181b" stroke="#2b1814" stroke-width="2.6"/>
-        <path d="M368 140 L390 82 L335 124 Z" fill="#18181b" stroke="#2b1814" stroke-width="2.6"/>
+      <path d="M214 218 Q210 112 304 110 Q388 112 384 216
+               Q362 172 326 154 Q292 192 238 214 Q224 218 214 218 Z"
+            fill="#71717a" stroke="#27272a" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M245 148 Q285 130 328 148" stroke="#a1a1aa" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/>
+      <path d="M225 182 Q212 246 220 302 M375 182 Q388 246 380 302" stroke="#27272a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    
+  
+        <path d="M220 156 Q300 118 380 156" stroke="#ffffff" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M220 156 Q300 118 380 156" stroke="#27272a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M236 144 L216 92 L266 128 Z" fill="#27272a" stroke="#27272a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M364 144 L384 92 L334 128 Z" fill="#27272a" stroke="#27272a" stroke-width="3" stroke-linejoin="round"/>
       
 </svg>

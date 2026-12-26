@@ -1,27 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <radialGradient id="cgL" cx="38%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="42%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#f8fafc"/>
-    </radialGradient>
-    <radialGradient id="cgR" cx="62%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="42%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#f8fafc"/>
-    </radialGradient>
-  </defs>
-  <!-- 雙側立體胸甲/服飾 -->
-  <path d="M226 364 Q300 344 374 364 Q436 424 414 502 Q370 546 300 534 Q230 546 186 502 Q164 424 226 364 Z"
-        fill="url(#cgL)" stroke="#2b1814" stroke-width="2.8"/>
-  <path d="M300 356 Q344 358 374 364 Q436 424 414 502 Q370 546 300 534 Z"
-        fill="url(#cgR)" opacity="0.7"/>
-  <!-- 立體高光與下緣陰影 -->
-  <ellipse cx="250" cy="425" rx="34" ry="20" fill="#ffffff" opacity="0.34" transform="rotate(-18 250 425)"/>
-  <ellipse cx="350" cy="425" rx="34" ry="20" fill="#ffffff" opacity="0.34" transform="rotate(18 350 425)"/>
-  <path d="M208 490 Q254 520 296 488 M392 490 Q346 520 304 488" stroke="#2b1814" stroke-width="2.2" fill="none" opacity="0.45" stroke-linecap="round"/>
-  <!-- 專屬徽章與蕾絲飾邊 -->
-  <path d="M236 374 Q300 406 364 374" stroke="#fbbf24" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-  <path d="M300 388 L312 406 L300 428 L288 406 Z" fill="#38bdf8" stroke="#fbbf24" stroke-width="2.2"/>
-  <path d="M286 444 Q248 470 226 510 M314 444 Q352 470 374 510" stroke="#fbbf24" stroke-width="2.2" fill="none" opacity="0.85"/>
+  <!-- 簡筆美型上胸服飾 / 胸甲 -->
+  <path d="M236 364 Q300 348 364 364 Q414 420 398 494 Q360 532 300 524 Q240 532 202 494 Q186 420 236 364 Z"
+        fill="#1e293b" stroke="#1e293b" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- 簡潔女性線條胸型輪廓與陰影 -->
+  <path d="M218 478 Q258 506 296 476 M382 478 Q342 506 304 476" stroke="#1e293b" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.55"/>
+  <path d="M244 376 Q300 402 356 376" stroke="#fbbf24" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <!-- 胸口簡約徽章 / 鈕扣 -->
+  <path d="M300 390 L310 406 L300 422 L290 406 Z" fill="#fbbf24" stroke="#1e293b" stroke-width="2.2"/>
+  <path d="M286 442 Q256 466 238 498 M314 442 Q344 466 362 498" stroke="#1e293b" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round"/>
 </svg>

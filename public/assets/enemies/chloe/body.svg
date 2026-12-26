@@ -1,35 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#18181b"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e6b89e"/>
-      <stop offset="45%" stop-color="#fde2d2"/>
-      <stop offset="100%" stop-color="#fde2d2"/>
-    </linearGradient>
-  </defs>
-  <!-- 脖子與鎖骨 -->
-  <path d="M278 286 L322 286 L326 344 L274 344 Z" fill="url(#skinG)" stroke="#2b1814" stroke-width="2.4"/>
-  <path d="M244 338 Q300 374 356 338 L374 392 L226 392 Z" fill="#fde2d2" stroke="#2b1814" stroke-width="2.4"/>
-  <path d="M262 352 Q284 362 296 355 M338 352 Q316 362 304 355" stroke="#e6b89e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <!-- 頸圈/領飾 -->
-  <path d="M272 318 Q300 332 328 318 L325 330 Q300 344 275 330 Z" fill="#f472b6" stroke="#2b1814" stroke-width="2"/>
-  <circle cx="300" cy="336" r="5" fill="#a855f7" stroke="#2b1814" stroke-width="1.6"/>
-  <!-- 雙肩與手臂 -->
-  <path d="M244 340 Q176 348 162 422 L218 444 L252 382 Z" fill="url(#bodyG)" stroke="#2b1814" stroke-width="2.8"/>
-  <path d="M356 340 Q424 348 438 422 L382 444 L348 382 Z" fill="url(#bodyG)" stroke="#2b1814" stroke-width="2.8"/>
-  <path d="M408 435 Q452 510 475 590 L442 604 Q416 532 384 466 Z" fill="#fde2d2" stroke="#2b1814" stroke-width="2.6"/>
-  <!-- 束腰 -->
-  <path d="M245 488 L355 488 L364 548 L236 548 Z" fill="#ffffff" stroke="#2b1814" stroke-width="2.6"/>
-  <path d="M270 492 L262 544 M330 492 L338 544" stroke="#f472b6" stroke-width="2" opacity="0.7"/>
-  <circle cx="300" cy="538" r="9" fill="#f472b6" stroke="#2b1814" stroke-width="2"/>
+  <!-- 纖細頸部與下顎投陰影 -->
+  <path d="M280 288 L320 288 L324 344 L276 344 Z" fill="#ffffff" stroke="#27272a" stroke-width="3"/>
+  <path d="M281 292 Q300 310 319 292 L319 306 Q300 322 281 306 Z" fill="#e4e4e7"/>
+  <!-- 柔美女性鎖骨與雙肩 -->
+  <path d="M246 340 Q300 368 354 340 L374 392 L226 392 Z" fill="#ffffff" stroke="#27272a" stroke-width="3"/>
+  <path d="M268 354 Q288 362 296 356 M332 354 Q312 362 304 356" stroke="#27272a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.45"/>
+  <!-- 兩側袖肩與右側自然垂臂 -->
+  <path d="M246 342 Q186 352 174 422 L224 440 L254 384 Z" fill="#27272a" stroke="#27272a" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M354 342 Q414 352 426 422 L376 440 L346 384 Z" fill="#27272a" stroke="#27272a" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M398 434 Q438 504 456 582 L428 594 Q408 524 378 462 Z" fill="#ffffff" stroke="#27272a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- 纖細腰身與腰帶 -->
+  <path d="M248 488 L352 488 L360 544 L240 544 Z" fill="#ffffff" stroke="#27272a" stroke-width="3.2" stroke-linejoin="round"/>
+  <rect x="286" y="528" width="28" height="16" rx="4" fill="#ef4444" stroke="#27272a" stroke-width="2.4"/>
   
-      <path d="M240 542 L360 542 L438 725 L162 725 Z" fill="#ffffff" stroke="#2b1814" stroke-width="2.8"/>
-      <path d="M258 548 L228 722 M286 548 L276 722 M314 548 L324 722 M342 548 L372 722" stroke="#09060e" stroke-width="2" opacity="0.35"/>
-      <path d="M162 724 Q198 706 234 724 Q270 706 300 724 Q330 706 366 724 Q402 706 438 724" fill="none" stroke="#f472b6" stroke-width="3.5"/>
-      <path d="M236 526 L168 566 L158 658 L250 628 Z" fill="#18181b" stroke="#2b1814" stroke-width="2.8"/>
-      <path d="M364 526 L432 566 L442 658 L350 628 Z" fill="#18181b" stroke="#2b1814" stroke-width="2.8"/>
+      <path d="M274 318 Q300 332 326 318" stroke="#ef4444" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <circle cx="300" cy="336" r="5" fill="#ef4444" stroke="#27272a" stroke-width="2"/>
+    
+  
+      <path d="M244 540 L356 540 L422 718 L178 718 Z" fill="#ffffff" stroke="#27272a" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M268 545 L242 714 M300 545 L300 714 M332 545 L358 714" stroke="#27272a" stroke-width="2" opacity="0.38" stroke-linecap="round"/>
+      <path d="M180 710 Q300 726 420 710" stroke="#ef4444" stroke-width="3.5" fill="none" stroke-linecap="round"/>
     
 </svg>

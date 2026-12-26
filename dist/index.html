@@ -7,9 +7,9 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>2D Shaking - 豎屏節奏格擋</title>
-    <script type="module" crossorigin src="./assets/main-BDkbyRrh.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/StageCanvas-BmocvnP3.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-CKWrJhsw.css">
+    <script type="module" crossorigin src="./assets/main-DRb7apJh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/StageCanvas-noQf0v_2.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-D9H3PQMX.css">
   </head>
   <body>
     <div id="app">
@@ -46,10 +46,11 @@
             <span class="shield active">🛡️</span>
           </div>
 
-          <!-- 敵人對話氣泡 -->
+          <!-- 題目對話框（上方）與敵人對白框（下方，下次出題時清除） -->
           <div class="dialogue-bubble" id="dialogue-bubble">
-            剛才微微抖了一下，我全都看見了喔。想掩飾也是沒用的呢。
+            點擊開始戰鬥後將在此出題！
           </div>
+          <div class="dialogue-bubble reply-bubble hidden" id="reply-bubble"></div>
         </header>
 
         <!-- 中央狀態提示 (Fever Time 倒數 / 連擊 / 結果) -->

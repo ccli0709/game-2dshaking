@@ -51,14 +51,14 @@ export class JiggleRig {
   /** 受擊時依強度對各部位施加不同方向的彈簧衝量 */
   triggerHit(power = 1): void {
     const dirX = Math.random() > 0.5 ? 1 : -1;
-    const chestMul = this.chestBroken ? 1.45 : 1;
+    const chestMul = this.chestBroken ? 1.35 : 1;
     const headAngle = Math.random() * Math.PI * 2;
-    this.body.impulse(dirX * 220 * power, 140 * power);
-    this.head.impulse(Math.cos(headAngle) * 260 * power, Math.sin(headAngle) * 220 * power);
-    this.chest.impulse(dirX * 360 * power * chestMul, -420 * power * chestMul);
-    this.hair.impulse((Math.random() - 0.5) * 420 * power, -260 * power + (Math.random() - 0.5) * 200 * power);
-    this.frontHair.impulse((Math.random() - 0.5) * 360 * power, -220 * power + (Math.random() - 0.5) * 180 * power);
-    this.sword.impulse(dirX * 180 * power, 160 * power);
+    this.body.impulse(dirX * 180 * power, 110 * power);
+    this.head.impulse(Math.cos(headAngle) * 160 * power, Math.sin(headAngle) * 130 * power);
+    this.chest.impulse(dirX * 290 * power * chestMul, -330 * power * chestMul);
+    this.hair.impulse((Math.random() - 0.5) * 320 * power, -200 * power + (Math.random() - 0.5) * 140 * power);
+    this.frontHair.impulse((Math.random() - 0.5) * 240 * power, -160 * power + (Math.random() - 0.5) * 120 * power);
+    this.sword.impulse(dirX * 150 * power, 130 * power);
   }
 
   /** 敵人發動攻擊前搖（武器向後蓄力擺動） */

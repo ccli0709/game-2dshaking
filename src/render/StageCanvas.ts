@@ -482,10 +482,10 @@ export class StageCanvas {
     const headY = by + rig.head.y;
     const headRot = rig.head.x * 0.0018;
 
-    // 1. 後髮層（跟隨臉部晃動 + 強化獨立隨機擺動與旋轉）
-    const backHairX = bx + rig.head.x * 0.92 + rig.hair.x * 0.85;
-    const backHairY = by + rig.head.y * 0.92 + rig.hair.y * 0.85;
-    const backHairRot = headRot * 0.85 + rig.hair.x * 0.004;
+    // 1. 後髮層（緊跟臉部 + 合理幅度的獨立彈性擺動）
+    const backHairX = bx + rig.head.x * 0.94 + rig.hair.x * 0.58;
+    const backHairY = by + rig.head.y * 0.94 + rig.hair.y * 0.58;
+    const backHairRot = headRot * 0.9 + rig.hair.x * 0.0032;
     if (!this.drawCustomPart(ctx, 'backHair', backHairX, backHairY, partBaseSize, 1, 1, backHairRot)) {
       ctx.save();
       ctx.translate(bx + rig.hair.x * 0.85, by + rig.hair.y * 0.85);
@@ -503,15 +503,15 @@ export class StageCanvas {
     const stretchY = 1 + Math.max(-0.14, Math.min(0.14, rig.chest.y * 0.008));
     const stretchX = 1 / stretchY;
 
-    // 2. 身體 / 內衣層（馬甲層，位於身體/鎧甲層下方，隨 chest 彈簧微幅晃動）
+    // 2. 身體 / 內衣層（緊貼軀幹並隨 chest 彈簧微幅彈性伸縮）
     this.drawCustomPart(
       ctx,
       'bodyInner',
-      bx + rig.chest.x * 0.55,
-      by + rig.chest.y * 0.55,
+      bx + rig.chest.x * 0.35,
+      by + rig.chest.y * 0.35,
       partBaseSize,
-      1 + (stretchX - 1) * 0.55,
-      1 + (stretchY - 1) * 0.55,
+      1 + (stretchX - 1) * 0.45,
+      1 + (stretchY - 1) * 0.45,
     );
 
     // 3. 身體 / 鎧甲層
@@ -594,13 +594,13 @@ export class StageCanvas {
       ctx.restore();
     }
 
-    // 5. 前髮層（跟隨臉部晃動 + 強化自身彈性擺動與旋轉）
-    const frontHairRot = headRot + rig.frontHair.x * 0.0045;
+    // 5. 前髮層（緊跟臉部 + 合理幅度的瀏海彈性擺動）
+    const frontHairRot = headRot + rig.frontHair.x * 0.0032;
     this.drawCustomPart(
       ctx,
       'frontHair',
-      bx + rig.head.x * 0.96 + rig.frontHair.x * 0.78,
-      by + rig.head.y * 0.96 + rig.frontHair.y * 0.78,
+      bx + rig.head.x * 0.96 + rig.frontHair.x * 0.48,
+      by + rig.head.y * 0.96 + rig.frontHair.y * 0.48,
       partBaseSize,
       1,
       1,

@@ -174,7 +174,7 @@ class GameApp {
           this.audio.playFeverTap(this.fever.combo);
           vibrate(8);
           if (this.fever.combo % 7 === 0) {
-            this.hud.setDialogue(pickRandom(this.enemy.dialogues.fever));
+            this.hud.setReplyDialogue(pickRandom(this.enemy.dialogues.fever));
           }
           this.hud.showFever(true, this.fever.timeLeft, this.fever.combo);
         }
@@ -241,6 +241,7 @@ class GameApp {
     this.rig.reset();
     this.stage.setChestBroken(false);
     this.hud.updateHp(this.enemyHp, this.enemy.maxHpPerShield, this.shieldsLeft);
+    this.hud.setReplyDialogue(null);
     this.hud.showFever(false);
     this.startGuardPhase();
   }
@@ -267,6 +268,7 @@ class GameApp {
     this.hud.updateRounds(this.qte.results, this.qte.roundIndex);
     const ultPrefix = question.isUltimateChance ? '⚡大招題 ' : '';
     this.hud.setDialogue(`${ultPrefix}${question.promptText}（${question.promptSub}）`);
+    this.hud.setReplyDialogue(null);
   }
 
   private onJudgeResolved(res: JudgeResult): void {
@@ -284,7 +286,7 @@ class GameApp {
         this.audio.playPerfect();
         this.rig.triggerHit(1.6);
         this.stage.triggerUltimateEffect(t.question.word.en, t.question.word.zh);
-        this.hud.setDialogue(
+        this.hud.setReplyDialogue(
           `「${t.question.word.en}（${t.question.word.zh}）」5次精熟大招！以後不會再出現了！`,
         );
         vibrate(45);
@@ -299,7 +301,7 @@ class GameApp {
           '#4ade80',
           1.15,
         );
-        this.hud.setDialogue(pickRandom(this.enemy.dialogues.perfect));
+        this.hud.setReplyDialogue(pickRandom(this.enemy.dialogues.perfect));
         vibrate(18);
       } else if (res.grade === 'good') {
         this.audio.playHit(res.effectRatio);
@@ -312,7 +314,7 @@ class GameApp {
           '#38bdf8',
           1.0,
         );
-        this.hud.setDialogue(pickRandom(this.enemy.dialogues.late));
+        this.hud.setReplyDialogue(pickRandom(this.enemy.dialogues.late));
       } else {
         this.audio.playHit(res.effectRatio);
         this.rig.triggerHit(0.6);
@@ -324,7 +326,7 @@ class GameApp {
           '#fb923c',
           0.95,
         );
-        this.hud.setDialogue(pickRandom(this.enemy.dialogues.late));
+        this.hud.setReplyDialogue(pickRandom(this.enemy.dialogues.late));
       }
     } else {
       this.audio.playMiss();
@@ -334,7 +336,7 @@ class GameApp {
       const answerHint = word ? `${word.en} = ${word.zh}` : '';
       const label = res.isWrongAnswer ? 'WRONG!' : 'MISS!';
       this.stage.spawnFloatingText(nx, ny, label, '#ef4444', 1.15);
-      this.hud.setDialogue(
+      this.hud.setReplyDialogue(
         answerHint ? `${res.isWrongAnswer ? '答錯了' : '超時了'}！正解：${answerHint}` : pickRandom(this.enemy.dialogues.miss),
       );
       vibrate(25);
@@ -370,13 +372,13 @@ class GameApp {
       this.fever.start(feverSec);
       this.audio.playFeverStart();
       this.hud.showFever(true, this.fever.timeLeft, 0);
-      this.hud.setDialogue(
+      this.hud.setReplyDialogue(
         this.rig.chestBroken
           ? '呀啊——！！胸、胸甲居然被打碎了…不許一直盯著看！！'
           : pickRandom(this.enemy.dialogues.fever),
       );
     } else {
-      this.hud.setDialogue('10 次攻擊全數失誤…直接進入下一輪！');
+      this.hud.setReplyDialogue('10 次攻擊全數失誤…直接進入下一輪！');
       this.nextSpawnDelay = 0.9;
     }
   }
@@ -390,7 +392,7 @@ class GameApp {
         this.enemyHp = 0;
         this.state.setPhase('STAGE_CLEAR');
         this.hud.showFever(false);
-        this.hud.setDialogue(pickRandom(this.enemy.dialogues.clear));
+        this.hud.setReplyDialogue(pickRandom(this.enemy.dialogues.clear));
         this.stage.spawnFloatingText(0.5, 0.42, 'STAGE CLEAR!', '#fde047', 1.5);
 
         const pool =

@@ -1,38 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="corsetG" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="55%" stop-color="#1b4d3e"/>
-      <stop offset="100%" stop-color="#1b4d3e"/>
-    </linearGradient>
-    <radialGradient id="bustSkin" cx="50%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#fde4d6"/>
-      <stop offset="100%" stop-color="#f2bfa8"/>
-    </radialGradient>
-  </defs>
-  <!-- 破甲後露出的雙肩、鎖骨與上胸肌膚 -->
-  <path d="M236 356 Q300 374 364 356 Q388 395 376 440 L224 440 Q212 395 236 356 Z"
-        fill="url(#bustSkin)" stroke="#2b1814" stroke-width="2.4"/>
-  <!-- 立體胸型陰影與微紅暈 -->
-  <path d="M244 402 Q268 424 296 408 M356 402 Q332 424 304 408" stroke="#f2bfa8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <ellipse cx="268" cy="396" rx="18" ry="10" fill="#fb7185" opacity="0.24"/>
-  <ellipse cx="332" cy="396" rx="18" ry="10" fill="#fb7185" opacity="0.24"/>
+  <!-- 簡筆美型貼身馬甲內衣層（位於 Body 下方，破甲時露出） -->
+  <path d="M244 352 Q300 370 356 352 Q378 394 366 438 L234 438 Q222 394 244 352 Z"
+        fill="#fde8dc" stroke="#1e2430" stroke-width="3"/>
+  <path d="M252 398 Q274 416 296 402 M348 398 Q326 416 304 402" stroke="#efc5b1" stroke-width="2.4" fill="none" stroke-linecap="round"/>
 
-  <!-- 角色專屬配色馬甲（Corset / Bustier） -->
-  <path d="M234 408 Q266 386 296 414 Q300 418 304 414 Q334 386 366 408
-           Q380 456 358 548 L242 548 Q220 456 234 408 Z"
-        fill="url(#corsetG)" stroke="#2b1814" stroke-width="2.8"/>
-
-  <!-- 馬甲上緣蕾絲飾邊與立體高光 -->
-  <path d="M236 408 Q266 386 296 414 Q300 418 304 414 Q334 386 364 408"
-        stroke="#eab308" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-  <ellipse cx="265" cy="428" rx="22" ry="12" fill="#ffffff" opacity="0.25" transform="rotate(-14 265 428)"/>
-  <ellipse cx="335" cy="428" rx="22" ry="12" fill="#ffffff" opacity="0.25" transform="rotate(14 335 428)"/>
-
-  <!-- 馬甲塑身魚骨線與中央交叉綁帶 -->
-  <path d="M262 436 L256 544 M338 436 L344 544" stroke="#eab308" stroke-width="2" opacity="0.72"/>
-  <path d="M286 432 L314 452 M314 432 L286 452 M286 458 L314 478 M314 458 L286 478 M286 484 L314 504 M314 484 L286 504"
+  <!-- 角色特色上色馬甲 -->
+  <path d="M242 406 Q270 388 296 412 Q300 416 304 412 Q330 388 358 406
+           Q370 456 352 544 L248 544 Q230 456 242 406 Z"
+        fill="#1f4e43" stroke="#1e2430" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M244 406 Q270 388 296 412 Q300 416 304 412 Q330 388 356 406"
+        stroke="#eab308" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <!-- 簡潔馬甲魚骨與綁帶線條 -->
+  <path d="M268 432 L262 540 M332 432 L338 540" stroke="#eab308" stroke-width="2" fill="none" opacity="0.75"/>
+  <path d="M288 434 L312 452 M312 434 L288 452 M288 462 L312 480 M312 462 L288 480 M288 490 L312 508 M312 490 L288 508"
         stroke="#eab308" stroke-width="2.4" stroke-linecap="round"/>
-  <!-- 中央小蝴蝶結 -->
-  <path d="M300 420 L289 414 L289 426 Z M300 420 L311 414 L311 426 Z" fill="#eab308" stroke="#2b1814" stroke-width="1.5"/>
 </svg>

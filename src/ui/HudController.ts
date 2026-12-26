@@ -9,6 +9,7 @@ export class HudController {
   private shieldsContainer = document.getElementById('phase-shields') as HTMLElement;
   private shields: HTMLElement[] = [];
   private dialogue = document.getElementById('dialogue-bubble') as HTMLElement;
+  private replyBubble = document.getElementById('reply-bubble') as HTMLElement;
 
   private roundSlotsContainer = document.getElementById('round-slots') as HTMLElement;
   private roundProgressFill = document.getElementById('round-progress-fill') as HTMLElement;
@@ -86,6 +87,16 @@ export class HudController {
 
   setDialogue(text: string): void {
     this.dialogue.textContent = text;
+  }
+
+  setReplyDialogue(text: string | null): void {
+    if (!text) {
+      this.replyBubble.textContent = '';
+      this.replyBubble.classList.add('hidden');
+      return;
+    }
+    this.replyBubble.textContent = text;
+    this.replyBubble.classList.remove('hidden');
   }
 
   showFever(active: boolean, timeLeft = 0, combo = 0): void {

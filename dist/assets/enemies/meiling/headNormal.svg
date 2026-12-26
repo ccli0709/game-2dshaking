@@ -1,63 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="eyeG" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#92400e"/>
-      <stop offset="52%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#e0f2fe"/>
-    </linearGradient>
-    <linearGradient id="faceG" x1="0" y1="0" x2="1" y2="0.4">
-      <stop offset="0%" stop-color="#e8bea8"/>
-      <stop offset="22%" stop-color="#fde6d8"/>
-      <stop offset="82%" stop-color="#fde6d8"/>
-      <stop offset="100%" stop-color="#e8bea8"/>
-    </linearGradient>
-    <radialGradient id="blushG" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <!-- 圓潤小耳朵 -->
-  <ellipse cx="223" cy="245" rx="9" ry="15" fill="#fde6d8" stroke="#2b1814" stroke-width="2.4"/>
-  <ellipse cx="377" cy="245" rx="9" ry="15" fill="#fde6d8" stroke="#2b1814" stroke-width="2.4"/>
-  <!-- 經典日系圓潤臉頰與小巧下巴 -->
-  <path d="M226 160 Q300 124 374 160 Q382 236 360 274 Q332 304 300 308 Q268 304 240 274 Q218 236 226 160 Z"
-        fill="url(#faceG)" stroke="#2b1814" stroke-width="2.8"/>
-  <!-- 前髮下方柔和投陰影 -->
-  <path d="M229 178 Q300 198 371 178 Q350 156 300 154 Q250 156 229 178 Z" fill="#e8bea8" opacity="0.55"/>
-  <!-- 臉頰紅暈與日系微陰影小鼻 -->
-  <ellipse cx="253" cy="259" rx="24" ry="12" fill="url(#blushG)"/>
-  <ellipse cx="347" cy="259" rx="24" ry="12" fill="url(#blushG)"/>
-  <path d="M298 256 Q295 262 300 264" stroke="#2b1814" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.72"/>
-  <path d="M300 256 Q304 261 301 264" fill="#e8bea8" opacity="0.75"/>
+  <!-- 簡潔女性耳廓 -->
+  <path d="M230 232 Q216 234 218 250 Q220 264 234 260" fill="#fde9dc" stroke="#1c1917" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M370 232 Q384 234 382 250 Q380 264 366 260" fill="#fde9dc" stroke="#1c1917" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- 乾淨柔美鵝蛋臉輪廓 -->
+  <path d="M230 162 Q300 130 370 162 Q376 238 354 274 Q326 302 300 306 Q274 302 246 274 Q224 238 230 162 Z"
+        fill="#fde9dc" stroke="#1c1917" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- 扁平簡潔腮紅圓點（參考圖三） -->
+  <circle cx="254" cy="257" r="13" fill="#fda4af" opacity="0.42"/>
+  <circle cx="346" cy="257" r="13" fill="#fda4af" opacity="0.42"/>
+  <!-- 極簡鼻尖線條 -->
+  <path d="M295 256 Q300 261 305 256" stroke="#1c1917" stroke-width="2.4" fill="none" stroke-linecap="round"/>
   
-      <!-- 雙眼皮摺痕 (參考圖經典日系風格) -->
-      <path d="M241 209 Q262 199 282 211" stroke="#2b1814" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.72"/>
-      <path d="M359 209 Q338 199 318 211" stroke="#2b1814" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.72"/>
+      <path d="M240 232 Q264 222 286 236 Q266 247 240 232 Z" fill="#ffffff" stroke="#1c1917" stroke-width="2.4"/>
+      <circle cx="264" cy="235" r="8.5" fill="#b45309"/>
+      <circle cx="260" cy="231" r="2.8" fill="#ffffff"/>
+      <path d="M236 229 Q264 218 289 235" stroke="#1c1917" stroke-width="4.2" fill="none" stroke-linecap="round"/>
 
-      <!-- 左眼：圓潤大眼白 + 漸層大虹膜 + 雙高光 -->
-      <path d="M239 225 Q261 209 284 226 Q283 254 262 256 Q240 254 239 225 Z" fill="#ffffff" stroke="#2b1814" stroke-width="1.6"/>
-      <ellipse cx="262" cy="235" rx="13" ry="17" fill="url(#eyeG)"/>
-      <ellipse cx="262" cy="242" rx="10" ry="7" fill="#f59e0b" opacity="0.45"/>
-      <ellipse cx="262" cy="235" rx="5.5" ry="7" fill="#92400e"/>
-      <circle cx="256" cy="227" r="4.8" fill="#ffffff"/>
-      <circle cx="269" cy="244" r="2.2" fill="#ffffff"/>
-      <path d="M237 224 Q261 207 286 226" stroke="#2b1814" stroke-width="4.8" fill="none" stroke-linecap="round"/>
-      <path d="M246 254 Q262 258 278 253" stroke="#2b1814" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>
+      <path d="M360 232 Q336 222 314 236 Q334 247 360 232 Z" fill="#ffffff" stroke="#1c1917" stroke-width="2.4"/>
+      <circle cx="336" cy="235" r="8.5" fill="#b45309"/>
+      <circle cx="332" cy="231" r="2.8" fill="#ffffff"/>
+      <path d="M364 229 Q336 218 311 235" stroke="#1c1917" stroke-width="4.2" fill="none" stroke-linecap="round"/>
 
-      <!-- 右眼：圓潤大眼白 + 漸層大虹膜 + 雙高光 -->
-      <path d="M361 225 Q339 209 316 226 Q317 254 338 256 Q360 254 361 225 Z" fill="#ffffff" stroke="#2b1814" stroke-width="1.6"/>
-      <ellipse cx="338" cy="235" rx="13" ry="17" fill="url(#eyeG)"/>
-      <ellipse cx="338" cy="242" rx="10" ry="7" fill="#f59e0b" opacity="0.45"/>
-      <ellipse cx="338" cy="235" rx="5.5" ry="7" fill="#92400e"/>
-      <circle cx="332" cy="227" r="4.8" fill="#ffffff"/>
-      <circle cx="345" cy="244" r="2.2" fill="#ffffff"/>
-      <path d="M363 224 Q339 207 314 226" stroke="#2b1814" stroke-width="4.8" fill="none" stroke-linecap="round"/>
-      <path d="M354 254 Q338 258 322 253" stroke="#2b1814" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>
-
-      <!-- 細緻圓弧眉毛 -->
-      <path d="M239 198 Q261 190 282 201 M361 198 Q339 190 318 201" stroke="#2b1814" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <!-- 經典日系小巧微張櫻桃小嘴 -->
-      <ellipse cx="300" cy="280" rx="4.2" ry="3.2" fill="#e11d48" opacity="0.65"/>
-      <path d="M294 279 Q300 284 306 279" stroke="#2b1814" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M240 206 L284 214 M360 206 L316 214" stroke="#1c1917" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M290 276 Q300 282 310 276" stroke="#dc2626" stroke-width="3.2" fill="none" stroke-linecap="round"/>
     
 </svg>

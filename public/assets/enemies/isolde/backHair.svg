@@ -1,18 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fff3c4"/>
-      <stop offset="32%" stop-color="#f5cc66"/>
-      <stop offset="100%" stop-color="#b97d22"/>
-    </linearGradient>
-    <linearGradient id="hgDark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f5cc66"/>
-      <stop offset="100%" stop-color="#b97d22"/>
-    </linearGradient>
-  </defs>
   
-      <path d="M205 148 Q128 245 112 435 Q82 605 118 752 Q192 770 255 718 L345 718 Q408 770 482 752 Q518 605 488 435 Q472 245 395 148 Z" fill="url(#hg)" stroke="#2b1814" stroke-width="2.8"/>
-      <path d="M148 380 Q135 530 148 690 M452 380 Q465 530 452 690" stroke="#b97d22" stroke-width="2.6" fill="none" opacity="0.45"/>
+      <path d="M215 152 Q132 235 130 375 Q100 485 142 585 Q185 655 236 670 L358 635 Q435 580 446 435 Q460 250 385 152 Z" fill="#f3c969" stroke="#1e2430" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M168 310 Q135 415 162 520 M415 290 Q435 390 405 495" stroke="#fff3cc" stroke-width="3.2" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M185 450 Q170 535 205 605" stroke="#1e2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     
-  <path d="M162 320 Q142 465 152 605 M438 320 Q458 465 448 605" stroke="#fff3c4" stroke-width="3.2" fill="none" opacity="0.42" stroke-linecap="round"/>
 </svg>

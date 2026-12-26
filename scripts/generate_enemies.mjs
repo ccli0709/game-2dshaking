@@ -7,624 +7,605 @@ const ENEMIES = [
   {
     id: 'isolde',
     name: '伊索德',
-    hairMain: '#f5cc66',
-    hairDark: '#b97d22',
-    hairLight: '#fff3c4',
-    skin: '#fde4d6',
-    skinShadow: '#f2bfa8',
-    eye: '#22c55e',
-    eyeDark: '#14532d',
+    line: '#1e2430',
+    hairMain: '#f3c969',
+    hairDark: '#d9a441',
+    hairLight: '#fff3cc',
+    skin: '#fde8dc',
+    skinShadow: '#efc5b1',
+    eye: '#2f855a',
+    lip: '#e07a5f',
     outfitMain: '#f8fafc',
-    outfitSub: '#1b4d3e',
+    outfitSub: '#1f4e43',
     accent: '#eab308',
-    hairStyle: 'longWave',
+    faceStyle: 'chic', // 修長美型杏眼 + 紅唇
+    hairStyle: 'sideWave',
     headgear: 'earrings',
-    outfitStyle: 'knight',
+    outfitStyle: 'collared',
     weaponStyle: 'greatsword',
-    bgTheme: ['#3b2654', '#6b4c7a', '#2c354d'],
+    bgTheme: ['#f5f0ea', '#e6ddd3', '#2c354d'],
   },
   {
     id: 'kaguya',
     name: '輝夜',
+    line: '#231924',
     hairMain: '#e2e8f0',
-    hairDark: '#94a3b8',
+    hairDark: '#cbd5e1',
     hairLight: '#ffffff',
-    skin: '#fff1eb',
-    skinShadow: '#f3c8be',
-    eye: '#ef4444',
-    eyeDark: '#7f1d1d',
+    skin: '#fff3ee',
+    skinShadow: '#f0cec4',
+    eye: '#dc2626',
+    lip: '#e11d48',
     outfitMain: '#ffffff',
     outfitSub: '#dc2626',
     accent: '#f59e0b',
+    faceStyle: 'almond', // 日式冷豔鳳眼
     hairStyle: 'himeCut',
     headgear: 'foxEars',
     outfitStyle: 'miko',
     weaponStyle: 'katana',
-    bgTheme: ['#2a0a18', '#7f1d1d', '#1e1b4b'],
+    bgTheme: ['#fdf2f2', '#fee2e2', '#450a0a'],
   },
   {
     id: 'lilith',
     name: '莉莉絲',
+    line: '#2e1065',
     hairMain: '#3b0764',
-    hairDark: '#17032b',
-    hairLight: '#c084fc',
-    skin: '#fbe8ef',
-    skinShadow: '#e6b8cc',
-    eye: '#d946ef',
-    eyeDark: '#701a75',
-    outfitMain: '#18181b',
-    outfitSub: '#581c87',
+    hairDark: '#1e0536',
+    hairLight: '#a855f7',
+    skin: '#fceef5',
+    skinShadow: '#e6c3d6',
+    eye: '#c026d3',
+    lip: '#be185d',
+    outfitMain: '#1e1b2e',
+    outfitSub: '#6b21a8',
     accent: '#f43f5e',
+    faceStyle: 'chic',
     hairStyle: 'twintails',
     headgear: 'demonHorns',
     outfitStyle: 'gothic',
     weaponStyle: 'scythe',
-    bgTheme: ['#1a0626', '#4c1d95', '#09090b'],
+    bgTheme: ['#faf5ff', '#f3e8ff', '#2e1065'],
   },
   {
     id: 'seraphina',
     name: '塞拉菲娜',
+    line: '#1e293b',
     hairMain: '#cbd5e1',
-    hairDark: '#64748b',
+    hairDark: '#94a3b8',
     hairLight: '#f8fafc',
-    skin: '#fef2f2',
-    skinShadow: '#ecc6c6',
-    eye: '#38bdf8',
-    eyeDark: '#0369a1',
+    skin: '#fef4f4',
+    skinShadow: '#ead0d0',
+    eye: '#0284c7',
+    lip: '#f472b6',
     outfitMain: '#1e293b',
     outfitSub: '#f8fafc',
     accent: '#fbbf24',
+    faceStyle: 'gentle', // 溫柔圓潤眼 + 微笑
     hairStyle: 'longStraight',
     headgear: 'nunVeil',
     outfitStyle: 'nun',
     weaponStyle: 'staff',
-    bgTheme: ['#0f172a', '#1e3a8a', '#312e81'],
+    bgTheme: ['#f1f5f9', '#e2e8f0', '#0f172a'],
   },
   {
     id: 'akane',
     name: '茜',
-    hairMain: '#f97316',
-    hairDark: '#9a3412',
-    hairLight: '#fed7aa',
-    skin: '#f6c8ad',
-    skinShadow: '#df9d7a',
-    eye: '#facc15',
-    eyeDark: '#a16207',
-    outfitMain: '#dc2626',
-    outfitSub: '#18181b',
+    line: '#2b1814',
+    hairMain: '#fb923c',
+    hairDark: '#ea580c',
+    hairLight: '#ffedd5',
+    skin: '#fbd6bf',
+    skinShadow: '#e3ac8e',
+    eye: '#d97706',
+    lip: '#ef4444',
+    outfitMain: '#ef4444',
+    outfitSub: '#1e293b',
     accent: '#facc15',
+    faceStyle: 'minimal', // 簡筆日系俐落大眼
     hairStyle: 'highPonytail',
     headgear: 'headband',
     outfitStyle: 'fighter',
     weaponStyle: 'gauntlets',
-    bgTheme: ['#431407', '#9a3412', '#1c1917'],
+    bgTheme: ['#fff7ed', '#ffedd5', '#7c2d12'],
   },
   {
     id: 'nyx',
     name: '妮克斯',
-    hairMain: '#06b6d4',
-    hairDark: '#164e63',
-    hairLight: '#a5f3fc',
-    skin: '#f5ebff',
-    skinShadow: '#d8c2f0',
-    eye: '#22d3ee',
-    eyeDark: '#0e7490',
-    outfitMain: '#09090b',
-    outfitSub: '#0891b2',
-    accent: '#ec4899',
+    line: '#0f172a',
+    hairMain: '#2dd4bf',
+    hairDark: '#0d9488',
+    hairLight: '#ccfbf1',
+    skin: '#f8f2ff',
+    skinShadow: '#dfd0f2',
+    eye: '#0891b2',
+    lip: '#f97316',
+    outfitMain: '#0f172a',
+    outfitSub: '#0d9488',
+    accent: '#f97316',
+    faceStyle: 'chic',
     hairStyle: 'cyberBob',
     headgear: 'visor',
-    outfitStyle: 'cyber',
+    outfitStyle: 'collared',
     weaponStyle: 'plasmaBlade',
-    bgTheme: ['#042f2e', '#115e59', '#09090b'],
+    bgTheme: ['#f0fdfa', '#ccfbf1', '#134e4a'],
   },
   {
     id: 'meiling',
     name: '美鈴',
-    hairMain: '#1e293b',
-    hairDark: '#020617',
-    hairLight: '#64748b',
-    skin: '#fde6d8',
-    skinShadow: '#e8bea8',
-    eye: '#f59e0b',
-    eyeDark: '#92400e',
-    outfitMain: '#b91c1c',
-    outfitSub: '#fbbf24',
-    accent: '#fde047',
+    line: '#1c1917',
+    hairMain: '#1c1917',
+    hairDark: '#09090b',
+    hairLight: '#57534e',
+    skin: '#fde9dc',
+    skinShadow: '#e8c4b0',
+    eye: '#b45309',
+    lip: '#dc2626',
+    outfitMain: '#dc2626',
+    outfitSub: '#fde047',
+    accent: '#f59e0b',
+    faceStyle: 'almond',
     hairStyle: 'odango',
     headgear: 'tassels',
     outfitStyle: 'qipao',
     weaponStyle: 'fan',
-    bgTheme: ['#450a0a', '#7f1d1d', '#292524'],
+    bgTheme: ['#fef2f2', '#fee2e2', '#7f1d1d'],
   },
   {
     id: 'camille',
     name: '卡蜜兒',
-    hairMain: '#f9a8d4',
-    hairDark: '#be185d',
-    hairLight: '#fce7f3',
-    skin: '#fff0f5',
-    skinShadow: '#ecc0d2',
-    eye: '#f43f5e',
-    eyeDark: '#881337',
+    line: '#581c87', // 紫色線稿（參考圖三粉紫插畫風）
+    hairMain: '#fbcfe8',
+    hairDark: '#f472b6',
+    hairLight: '#fdf2f8',
+    skin: '#fff5f8',
+    skinShadow: '#f0cad9',
+    eye: '#9333ea',
+    lip: '#ec4899',
     outfitMain: '#fdf2f8',
-    outfitSub: '#db2777',
+    outfitSub: '#a7f3d0',
     accent: '#f59e0b',
+    faceStyle: 'gentle',
     hairStyle: 'drillCurls',
     headgear: 'roseCrown',
     outfitStyle: 'rococo',
     weaponStyle: 'rapier',
-    bgTheme: ['#500724', '#831843', '#3b0764'],
+    bgTheme: ['#fdf4ff', '#fae8ff', '#701a75'],
   },
   {
     id: 'freya',
     name: '芙蕾雅',
+    line: '#1e3a8a',
     hairMain: '#dbeafe',
-    hairDark: '#60a5fa',
+    hairDark: '#93c5fd',
     hairLight: '#ffffff',
     skin: '#f8fafc',
-    skinShadow: '#d8e2ef',
-    eye: '#60a5fa',
-    eyeDark: '#1d4ed8',
-    outfitMain: '#1e3a8a',
+    skinShadow: '#d9e3f0',
+    eye: '#2563eb',
+    lip: '#f43f5e',
+    outfitMain: '#1e40af',
     outfitSub: '#e2e8f0',
     accent: '#38bdf8',
+    faceStyle: 'chic',
     hairStyle: 'braids',
     headgear: 'valkyrieWings',
-    outfitStyle: 'valkyrie',
+    outfitStyle: 'collared',
     weaponStyle: 'spear',
-    bgTheme: ['#0c4a6e', '#1e40af', '#0f172a'],
+    bgTheme: ['#eff6ff', '#dbeafe', '#1e3a8a'],
   },
   {
     id: 'chloe',
     name: '克洛伊',
-    hairMain: '#78350f',
-    hairDark: '#451a03',
-    hairLight: '#d97706',
-    skin: '#fde2d2',
-    skinShadow: '#e6b89e',
-    eye: '#a855f7',
-    eyeDark: '#581c87',
-    outfitMain: '#18181b',
+    line: '#27272a', // 簡筆插畫風（參考圖二）
+    hairMain: '#71717a',
+    hairDark: '#52525b',
+    hairLight: '#a1a1aa',
+    skin: '#ffffff',
+    skinShadow: '#e4e4e7',
+    eye: '#27272a',
+    lip: '#e11d48',
+    outfitMain: '#27272a',
     outfitSub: '#ffffff',
-    accent: '#f472b6',
+    accent: '#ef4444',
+    faceStyle: 'minimal',
     hairStyle: 'fluffyBob',
     headgear: 'maidCat',
     outfitStyle: 'maid',
     weaponStyle: 'daggers',
-    bgTheme: ['#27272a', '#3f3f46', '#18181b'],
+    bgTheme: ['#fafafa', '#f4f4f5', '#27272a'],
   },
 ];
-
-const LINE = '#2b1814';
 
 function makeBg(e) {
   const [c1, c2, c3] = e.bgTheme;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1066">
   <defs>
     <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${c1}"/>
-      <stop offset="55%" stop-color="${c2}"/>
-      <stop offset="100%" stop-color="${c3}"/>
+      <stop offset="0%" stop-color="${c3}" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="${c2}" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="${c3}" stop-opacity="0.96"/>
     </linearGradient>
-    <radialGradient id="halo" cx="50%" cy="42%" r="52%">
-      <stop offset="0%" stop-color="${e.accent}" stop-opacity="0.38"/>
-      <stop offset="65%" stop-color="${e.hairLight}" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="${c2}" stop-opacity="0"/>
-    </radialGradient>
   </defs>
+  <rect width="600" height="1066" fill="${c3}"/>
   <rect width="600" height="1066" fill="url(#bgSky)"/>
-  <circle cx="300" cy="440" r="310" fill="url(#halo)"/>
-  <g stroke="${e.accent}" stroke-opacity="0.22" fill="none" stroke-width="1.8">
-    <circle cx="300" cy="440" r="230" stroke-dasharray="14 8"/>
-    <circle cx="300" cy="440" r="185"/>
-    <polygon points="300,210 495,555 105,555"/>
-    <polygon points="300,665 495,320 105,320" stroke-opacity="0.12"/>
+  <circle cx="300" cy="430" r="245" fill="${c1}" opacity="0.16"/>
+  <g stroke="${e.accent}" stroke-opacity="0.28" fill="none" stroke-width="2">
+    <circle cx="300" cy="430" r="215" stroke-dasharray="12 10"/>
+    <circle cx="300" cy="430" r="170"/>
   </g>
-  <path d="M0 800 L160 640 L340 750 L490 610 L600 720 L600 1066 L0 1066 Z" fill="${c3}" opacity="0.72"/>
-  <path d="M0 880 L230 740 L430 840 L600 720 L600 1066 L0 1066 Z" fill="#09060e" opacity="0.58"/>
-  <g fill="${e.hairLight}" opacity="0.45">
-    <circle cx="85" cy="180" r="3.5"/><circle cx="515" cy="210" r="4.5"/>
-    <circle cx="140" cy="340" r="2.8"/><circle cx="470" cy="360" r="3.5"/>
-    <circle cx="95" cy="610" r="3.5"/><circle cx="520" cy="590" r="2.8"/>
+  <g stroke="${e.hairLight}" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round">
+    <line x1="80" y1="360" x2="120" y2="360"/>
+    <line x1="480" y1="360" x2="520" y2="360"/>
+    <path d="M110 240 Q135 215 155 190" fill="none"/>
+    <path d="M490 240 Q465 215 445 190" fill="none"/>
   </g>
 </svg>`;
 }
 
 function makeBackHair(e) {
+  const L = e.line;
   let shape = '';
   if (e.hairStyle === 'twintails') {
     shape = `
-      <path d="M214 172 Q115 208 78 430 Q52 595 96 742 Q152 722 174 590 Q186 420 226 250 Z" fill="url(#hg)" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M386 172 Q485 208 522 430 Q548 595 504 742 Q448 722 426 590 Q414 420 374 250 Z" fill="url(#hg)" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M215 162 Q170 250 185 370 L415 370 Q430 250 385 162 Z" fill="url(#hgDark)"/>
+      <path d="M225 182 Q132 215 102 420 Q85 565 122 695 Q172 675 188 550 Q196 390 232 248 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M375 182 Q468 215 498 420 Q515 565 478 695 Q428 675 412 550 Q404 390 368 248 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M142 350 Q125 480 142 610 M458 350 Q475 480 458 610" stroke="${L}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     `;
   } else if (e.hairStyle === 'drillCurls') {
     shape = `
-      <path d="M215 172 Q132 225 138 338 Q102 420 135 512 Q98 605 148 710 Q208 665 196 542 Q222 420 226 268 Z" fill="url(#hg)" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M385 172 Q468 225 462 338 Q498 420 465 512 Q502 605 452 710 Q392 665 404 542 Q378 420 374 268 Z" fill="url(#hg)" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M148 345 Q172 375 192 348 M140 495 Q168 525 195 495 M452 345 Q428 375 408 348 M460 495 Q432 525 405 495" stroke="${e.hairDark}" stroke-width="2.5" fill="none" opacity="0.6"/>
+      <path d="M222 180 Q145 230 155 325 Q120 405 152 485 Q122 575 162 665 Q214 630 202 520 Q222 410 228 260 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M378 180 Q455 230 445 325 Q480 405 448 485 Q478 575 438 665 Q386 630 398 520 Q378 410 372 260 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M156 330 Q182 355 202 325 M152 485 Q178 510 200 485 M444 330 Q418 355 398 325 M448 485 Q422 510 400 485" stroke="${L}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     `;
   } else if (e.hairStyle === 'highPonytail') {
     shape = `
-      <path d="M322 108 Q472 115 518 312 Q552 485 486 642 Q418 575 424 432 Q414 268 338 175 Z" fill="url(#hg)" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M212 162 Q178 245 192 345 L408 345 Q422 245 388 162 Z" fill="url(#hgDark)"/>
+      <path d="M318 115 Q455 125 492 315 Q518 465 458 595 Q405 535 415 405 Q408 260 335 175 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M432 230 Q462 350 448 510" stroke="${L}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     `;
   } else if (e.hairStyle === 'cyberBob' || e.hairStyle === 'fluffyBob') {
     shape = `
-      <path d="M204 156 Q140 248 152 378 Q225 412 300 396 Q375 412 448 378 Q460 248 396 156 Z" fill="url(#hg)" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M168 320 Q186 385 215 388 M432 320 Q414 385 385 388" stroke="${e.hairDark}" stroke-width="2.4" fill="none" opacity="0.5"/>
+      <path d="M212 162 Q152 248 164 366 Q228 395 300 382 Q372 395 436 366 Q448 248 388 162 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M180 305 Q194 358 225 368 M420 305 Q406 358 375 368" stroke="${L}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    `;
+  } else if (e.hairStyle === 'sideWave') {
+    shape = `
+      <path d="M215 152 Q132 235 130 375 Q100 485 142 585 Q185 655 236 670 L358 635 Q435 580 446 435 Q460 250 385 152 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M168 310 Q135 415 162 520 M415 290 Q435 390 405 495" stroke="${e.hairLight}" stroke-width="3.2" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M185 450 Q170 535 205 605" stroke="${L}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     `;
   } else {
     shape = `
-      <path d="M205 148 Q128 245 112 435 Q82 605 118 752 Q192 770 255 718 L345 718 Q408 770 482 752 Q518 605 488 435 Q472 245 395 148 Z" fill="url(#hg)" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M148 380 Q135 530 148 690 M452 380 Q465 530 452 690" stroke="${e.hairDark}" stroke-width="2.6" fill="none" opacity="0.45"/>
+      <path d="M214 152 Q142 240 132 425 Q110 575 142 695 Q205 712 260 675 L340 675 Q395 712 458 695 Q490 575 468 425 Q458 240 386 152 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M172 340 Q158 490 172 630 M428 340 Q442 490 428 630" stroke="${L}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.65"/>
     `;
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${e.hairLight}"/>
-      <stop offset="32%" stop-color="${e.hairMain}"/>
-      <stop offset="100%" stop-color="${e.hairDark}"/>
-    </linearGradient>
-    <linearGradient id="hgDark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${e.hairMain}"/>
-      <stop offset="100%" stop-color="${e.hairDark}"/>
-    </linearGradient>
-  </defs>
   ${shape}
-  <path d="M162 320 Q142 465 152 605 M438 320 Q458 465 448 605" stroke="${e.hairLight}" stroke-width="3.2" fill="none" opacity="0.42" stroke-linecap="round"/>
-</svg>`;
-}
-
-function makeBody(e) {
-  let skirt = '';
-  if (e.outfitStyle === 'qipao') {
-    skirt = `
-      <path d="M240 518 L360 518 L398 725 L318 725 L300 612 L282 725 L202 725 Z" fill="${e.outfitMain}" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M242 522 L212 720 M358 522 L388 720" stroke="${e.accent}" stroke-width="3.5"/>
-    `;
-  } else if (e.outfitStyle === 'fighter') {
-    skirt = `
-      <path d="M240 532 L360 532 L384 655 L312 655 L300 602 L288 655 L216 655 Z" fill="${e.outfitSub}" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M232 528 Q300 554 368 528 L364 552 Q300 578 236 552 Z" fill="${e.accent}" stroke="${LINE}" stroke-width="2.2"/>
-    `;
-  } else {
-    skirt = `
-      <path d="M240 542 L360 542 L438 725 L162 725 Z" fill="${e.outfitSub}" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M258 548 L228 722 M286 548 L276 722 M314 548 L324 722 M342 548 L372 722" stroke="#09060e" stroke-width="2" opacity="0.35"/>
-      <path d="M162 724 Q198 706 234 724 Q270 706 300 724 Q330 706 366 724 Q402 706 438 724" fill="none" stroke="${e.accent}" stroke-width="3.5"/>
-      <path d="M236 526 L168 566 L158 658 L250 628 Z" fill="${e.outfitMain}" stroke="${LINE}" stroke-width="2.8"/>
-      <path d="M364 526 L432 566 L442 658 L350 628 Z" fill="${e.outfitMain}" stroke="${LINE}" stroke-width="2.8"/>
-    `;
-  }
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${e.outfitMain}"/>
-      <stop offset="100%" stop-color="${e.outfitSub}"/>
-    </linearGradient>
-    <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${e.skinShadow}"/>
-      <stop offset="45%" stop-color="${e.skin}"/>
-      <stop offset="100%" stop-color="${e.skin}"/>
-    </linearGradient>
-  </defs>
-  <!-- 脖子與鎖骨 -->
-  <path d="M278 286 L322 286 L326 344 L274 344 Z" fill="url(#skinG)" stroke="${LINE}" stroke-width="2.4"/>
-  <path d="M244 338 Q300 374 356 338 L374 392 L226 392 Z" fill="${e.skin}" stroke="${LINE}" stroke-width="2.4"/>
-  <path d="M262 352 Q284 362 296 355 M338 352 Q316 362 304 355" stroke="${e.skinShadow}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <!-- 頸圈/領飾 -->
-  <path d="M272 318 Q300 332 328 318 L325 330 Q300 344 275 330 Z" fill="${e.accent}" stroke="${LINE}" stroke-width="2"/>
-  <circle cx="300" cy="336" r="5" fill="${e.eye}" stroke="${LINE}" stroke-width="1.6"/>
-  <!-- 雙肩與手臂 -->
-  <path d="M244 340 Q176 348 162 422 L218 444 L252 382 Z" fill="url(#bodyG)" stroke="${LINE}" stroke-width="2.8"/>
-  <path d="M356 340 Q424 348 438 422 L382 444 L348 382 Z" fill="url(#bodyG)" stroke="${LINE}" stroke-width="2.8"/>
-  <path d="M408 435 Q452 510 475 590 L442 604 Q416 532 384 466 Z" fill="${e.skin}" stroke="${LINE}" stroke-width="2.6"/>
-  <!-- 束腰 -->
-  <path d="M245 488 L355 488 L364 548 L236 548 Z" fill="${e.outfitSub}" stroke="${LINE}" stroke-width="2.6"/>
-  <path d="M270 492 L262 544 M330 492 L338 544" stroke="${e.accent}" stroke-width="2" opacity="0.7"/>
-  <circle cx="300" cy="538" r="9" fill="${e.accent}" stroke="${LINE}" stroke-width="2"/>
-  ${skirt}
 </svg>`;
 }
 
 function makeBodyInner(e) {
+  const L = e.line;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="corsetG" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${e.outfitMain}"/>
-      <stop offset="55%" stop-color="${e.outfitSub}"/>
-      <stop offset="100%" stop-color="${e.outfitSub}"/>
-    </linearGradient>
-    <radialGradient id="bustSkin" cx="50%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="${e.skin}"/>
-      <stop offset="100%" stop-color="${e.skinShadow}"/>
-    </radialGradient>
-  </defs>
-  <!-- 破甲後露出的雙肩、鎖骨與上胸肌膚 -->
-  <path d="M236 356 Q300 374 364 356 Q388 395 376 440 L224 440 Q212 395 236 356 Z"
-        fill="url(#bustSkin)" stroke="${LINE}" stroke-width="2.4"/>
-  <!-- 立體胸型陰影與微紅暈 -->
-  <path d="M244 402 Q268 424 296 408 M356 402 Q332 424 304 408" stroke="${e.skinShadow}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <ellipse cx="268" cy="396" rx="18" ry="10" fill="#fb7185" opacity="0.24"/>
-  <ellipse cx="332" cy="396" rx="18" ry="10" fill="#fb7185" opacity="0.24"/>
+  <!-- 簡筆美型貼身馬甲內衣層（位於 Body 下方，破甲時露出） -->
+  <path d="M244 352 Q300 370 356 352 Q378 394 366 438 L234 438 Q222 394 244 352 Z"
+        fill="${e.skin}" stroke="${L}" stroke-width="3"/>
+  <path d="M252 398 Q274 416 296 402 M348 398 Q326 416 304 402" stroke="${e.skinShadow}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
 
-  <!-- 角色專屬配色馬甲（Corset / Bustier） -->
-  <path d="M234 408 Q266 386 296 414 Q300 418 304 414 Q334 386 366 408
-           Q380 456 358 548 L242 548 Q220 456 234 408 Z"
-        fill="url(#corsetG)" stroke="${LINE}" stroke-width="2.8"/>
-
-  <!-- 馬甲上緣蕾絲飾邊與立體高光 -->
-  <path d="M236 408 Q266 386 296 414 Q300 418 304 414 Q334 386 364 408"
-        stroke="${e.accent}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-  <ellipse cx="265" cy="428" rx="22" ry="12" fill="#ffffff" opacity="0.25" transform="rotate(-14 265 428)"/>
-  <ellipse cx="335" cy="428" rx="22" ry="12" fill="#ffffff" opacity="0.25" transform="rotate(14 335 428)"/>
-
-  <!-- 馬甲塑身魚骨線與中央交叉綁帶 -->
-  <path d="M262 436 L256 544 M338 436 L344 544" stroke="${e.accent}" stroke-width="2" opacity="0.72"/>
-  <path d="M286 432 L314 452 M314 432 L286 452 M286 458 L314 478 M314 458 L286 478 M286 484 L314 504 M314 484 L286 504"
+  <!-- 角色特色上色馬甲 -->
+  <path d="M242 406 Q270 388 296 412 Q300 416 304 412 Q330 388 358 406
+           Q370 456 352 544 L248 544 Q230 456 242 406 Z"
+        fill="${e.outfitSub}" stroke="${L}" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M244 406 Q270 388 296 412 Q300 416 304 412 Q330 388 356 406"
+        stroke="${e.accent}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <!-- 簡潔馬甲魚骨與綁帶線條 -->
+  <path d="M268 432 L262 540 M332 432 L338 540" stroke="${e.accent}" stroke-width="2" fill="none" opacity="0.75"/>
+  <path d="M288 434 L312 452 M312 434 L288 452 M288 462 L312 480 M312 462 L288 480 M288 490 L312 508 M312 490 L288 508"
         stroke="${e.accent}" stroke-width="2.4" stroke-linecap="round"/>
-  <!-- 中央小蝴蝶結 -->
-  <path d="M300 420 L289 414 L289 426 Z M300 420 L311 414 L311 426 Z" fill="${e.accent}" stroke="${LINE}" stroke-width="1.5"/>
+</svg>`;
+}
+
+function makeBody(e) {
+  const L = e.line;
+  let collar = '';
+  if (e.outfitStyle === 'collared') {
+    collar = `
+      <path d="M270 336 L246 378 L286 382 L300 356 L314 382 L354 378 L330 336 Z" fill="${e.outfitMain}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+    `;
+  } else {
+    collar = `
+      <path d="M274 318 Q300 332 326 318" stroke="${e.accent}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <circle cx="300" cy="336" r="5" fill="${e.accent}" stroke="${L}" stroke-width="2"/>
+    `;
+  }
+
+  let skirt = '';
+  if (e.outfitStyle === 'qipao') {
+    skirt = `
+      <path d="M246 520 L354 520 L388 718 L314 718 L300 612 L286 718 L212 718 Z" fill="${e.outfitMain}" stroke="${L}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M248 524 L220 712 M352 524 L380 712" stroke="${e.accent}" stroke-width="3" stroke-linecap="round"/>
+    `;
+  } else if (e.outfitStyle === 'fighter') {
+    skirt = `
+      <path d="M244 532 L356 532 L378 652 L310 652 L300 604 L290 652 L222 652 Z" fill="${e.outfitSub}" stroke="${L}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M240 530 Q300 548 360 530" stroke="${e.accent}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    `;
+  } else {
+    skirt = `
+      <path d="M244 540 L356 540 L422 718 L178 718 Z" fill="${e.outfitSub}" stroke="${L}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M268 545 L242 714 M300 545 L300 714 M332 545 L358 714" stroke="${L}" stroke-width="2" opacity="0.38" stroke-linecap="round"/>
+      <path d="M180 710 Q300 726 420 710" stroke="${e.accent}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    `;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <!-- 纖細頸部與下顎投陰影 -->
+  <path d="M280 288 L320 288 L324 344 L276 344 Z" fill="${e.skin}" stroke="${L}" stroke-width="3"/>
+  <path d="M281 292 Q300 310 319 292 L319 306 Q300 322 281 306 Z" fill="${e.skinShadow}"/>
+  <!-- 柔美女性鎖骨與雙肩 -->
+  <path d="M246 340 Q300 368 354 340 L374 392 L226 392 Z" fill="${e.skin}" stroke="${L}" stroke-width="3"/>
+  <path d="M268 354 Q288 362 296 356 M332 354 Q312 362 304 356" stroke="${L}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.45"/>
+  <!-- 兩側袖肩與右側自然垂臂 -->
+  <path d="M246 342 Q186 352 174 422 L224 440 L254 384 Z" fill="${e.outfitMain}" stroke="${L}" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M354 342 Q414 352 426 422 L376 440 L346 384 Z" fill="${e.outfitMain}" stroke="${L}" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M398 434 Q438 504 456 582 L428 594 Q408 524 378 462 Z" fill="${e.skin}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+  <!-- 纖細腰身與腰帶 -->
+  <path d="M248 488 L352 488 L360 544 L240 544 Z" fill="${e.outfitSub}" stroke="${L}" stroke-width="3.2" stroke-linejoin="round"/>
+  <rect x="286" y="528" width="28" height="16" rx="4" fill="${e.accent}" stroke="${L}" stroke-width="2.4"/>
+  ${collar}
+  ${skirt}
 </svg>`;
 }
 
 function makeChest(e) {
+  const L = e.line;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <radialGradient id="cgL" cx="38%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="42%" stop-color="${e.outfitMain}"/>
-      <stop offset="100%" stop-color="${e.outfitSub}"/>
-    </radialGradient>
-    <radialGradient id="cgR" cx="62%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="42%" stop-color="${e.outfitMain}"/>
-      <stop offset="100%" stop-color="${e.outfitSub}"/>
-    </radialGradient>
-  </defs>
-  <!-- 雙側立體胸甲/服飾 -->
-  <path d="M226 364 Q300 344 374 364 Q436 424 414 502 Q370 546 300 534 Q230 546 186 502 Q164 424 226 364 Z"
-        fill="url(#cgL)" stroke="${LINE}" stroke-width="2.8"/>
-  <path d="M300 356 Q344 358 374 364 Q436 424 414 502 Q370 546 300 534 Z"
-        fill="url(#cgR)" opacity="0.7"/>
-  <!-- 立體高光與下緣陰影 -->
-  <ellipse cx="250" cy="425" rx="34" ry="20" fill="#ffffff" opacity="0.34" transform="rotate(-18 250 425)"/>
-  <ellipse cx="350" cy="425" rx="34" ry="20" fill="#ffffff" opacity="0.34" transform="rotate(18 350 425)"/>
-  <path d="M208 490 Q254 520 296 488 M392 490 Q346 520 304 488" stroke="${LINE}" stroke-width="2.2" fill="none" opacity="0.45" stroke-linecap="round"/>
-  <!-- 專屬徽章與蕾絲飾邊 -->
-  <path d="M236 374 Q300 406 364 374" stroke="${e.accent}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-  <path d="M300 388 L312 406 L300 428 L288 406 Z" fill="${e.eye}" stroke="${e.accent}" stroke-width="2.2"/>
-  <path d="M286 444 Q248 470 226 510 M314 444 Q352 470 374 510" stroke="${e.accent}" stroke-width="2.2" fill="none" opacity="0.85"/>
+  <!-- 簡筆美型上胸服飾 / 胸甲 -->
+  <path d="M236 364 Q300 348 364 364 Q414 420 398 494 Q360 532 300 524 Q240 532 202 494 Q186 420 236 364 Z"
+        fill="${e.outfitMain}" stroke="${L}" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- 簡潔女性線條胸型輪廓與陰影 -->
+  <path d="M218 478 Q258 506 296 476 M382 478 Q342 506 304 476" stroke="${L}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.55"/>
+  <path d="M244 376 Q300 402 356 376" stroke="${e.accent}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <!-- 胸口簡約徽章 / 鈕扣 -->
+  <path d="M300 390 L310 406 L300 422 L290 406 Z" fill="${e.accent}" stroke="${L}" stroke-width="2.2"/>
+  <path d="M286 442 Q256 466 238 498 M314 442 Q344 466 362 498" stroke="${L}" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round"/>
 </svg>`;
 }
 
 function makeHeadgear(e) {
+  const L = e.line;
   switch (e.headgear) {
     case 'foxEars':
       return `
-        <path d="M225 162 L192 72 L268 128 Z" fill="${e.hairMain}" stroke="${LINE}" stroke-width="2.8"/>
-        <path d="M224 148 L205 94 L252 128 Z" fill="#fda4af"/>
-        <path d="M375 162 L408 72 L332 128 Z" fill="${e.hairMain}" stroke="${LINE}" stroke-width="2.8"/>
-        <path d="M376 148 L395 94 L348 128 Z" fill="#fda4af"/>
+        <path d="M230 166 L202 84 L268 134 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M230 150 L214 102 L254 134 Z" fill="#fda4af"/>
+        <path d="M370 166 L398 84 L332 134 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M370 150 L386 102 L346 134 Z" fill="#fda4af"/>
       `;
     case 'demonHorns':
       return `
-        <path d="M238 142 Q198 92 222 52 Q244 88 258 132 Z" fill="#7f1d1d" stroke="${LINE}" stroke-width="2.6"/>
-        <path d="M362 142 Q402 92 378 52 Q356 88 342 132 Z" fill="#7f1d1d" stroke="${LINE}" stroke-width="2.6"/>
+        <path d="M240 146 Q204 98 226 62 Q246 94 258 136 Z" fill="${e.accent}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M360 146 Q396 98 374 62 Q354 94 342 136 Z" fill="${e.accent}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
       `;
     case 'nunVeil':
       return `
-        <path d="M204 166 Q234 88 300 88 Q366 88 396 166 L416 262 L378 262 L368 150 Q300 124 232 150 L222 262 L184 262 Z" fill="${e.outfitMain}" stroke="${LINE}" stroke-width="2.6"/>
-        <path d="M300 98 L300 126 M290 110 L310 110" stroke="${e.accent}" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M210 168 Q238 98 300 98 Q362 98 390 168 L408 258 L374 258 L366 154 Q300 130 234 154 L226 258 L192 258 Z" fill="${e.outfitMain}" stroke="${L}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M300 106 L300 130 M291 116 L309 116" stroke="${e.accent}" stroke-width="3.5" stroke-linecap="round"/>
       `;
     case 'maidCat':
       return `
-        <path d="M214 152 Q300 112 386 152" stroke="#ffffff" stroke-width="13" fill="none" stroke-linecap="round"/>
-        <path d="M214 152 Q300 112 386 152" stroke="${e.accent}" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
-        <path d="M232 140 L210 82 L265 124 Z" fill="#18181b" stroke="${LINE}" stroke-width="2.6"/>
-        <path d="M368 140 L390 82 L335 124 Z" fill="#18181b" stroke="${LINE}" stroke-width="2.6"/>
+        <path d="M220 156 Q300 118 380 156" stroke="${e.outfitSub}" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M220 156 Q300 118 380 156" stroke="${L}" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M236 144 L216 92 L266 128 Z" fill="${e.outfitMain}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M364 144 L384 92 L334 128 Z" fill="${e.outfitMain}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
       `;
     case 'roseCrown':
       return `
-        <circle cx="240" cy="134" r="15" fill="#e11d48" stroke="${LINE}" stroke-width="2.2"/>
-        <circle cx="268" cy="122" r="13" fill="#fb7185" stroke="${LINE}" stroke-width="2.2"/>
-        <circle cx="360" cy="134" r="15" fill="#e11d48" stroke="${LINE}" stroke-width="2.2"/>
+        <circle cx="242" cy="140" r="14" fill="#fb7185" stroke="${L}" stroke-width="2.6"/>
+        <circle cx="270" cy="128" r="12" fill="#f43f5e" stroke="${L}" stroke-width="2.6"/>
+        <circle cx="358" cy="140" r="14" fill="#fb7185" stroke="${L}" stroke-width="2.6"/>
       `;
     case 'valkyrieWings':
       return `
-        <path d="M218 218 L148 146 L184 198 L144 194 L205 234 Z" fill="#f8fafc" stroke="${LINE}" stroke-width="2.4"/>
-        <path d="M382 218 L452 146 L416 198 L456 194 L395 234 Z" fill="#f8fafc" stroke="${LINE}" stroke-width="2.4"/>
+        <path d="M222 216 L156 150 L188 198 L150 194 L208 232 Z" fill="#f8fafc" stroke="${L}" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M378 216 L444 150 L412 198 L450 194 L392 232 Z" fill="#f8fafc" stroke="${L}" stroke-width="2.8" stroke-linejoin="round"/>
       `;
     case 'visor':
       return `
-        <rect x="234" y="136" width="132" height="22" rx="8" fill="#0f172a" stroke="${e.accent}" stroke-width="2.6"/>
-        <circle cx="260" cy="147" r="5.5" fill="#22d3ee"/><circle cx="340" cy="147" r="5.5" fill="#ec4899"/>
+        <rect x="238" y="140" width="124" height="20" rx="8" fill="${e.outfitMain}" stroke="${e.accent}" stroke-width="2.8"/>
+        <circle cx="262" cy="150" r="4.5" fill="#2dd4bf"/><circle cx="338" cy="150" r="4.5" fill="${e.accent}"/>
       `;
     case 'odango':
       return `
-        <circle cx="215" cy="130" r="27" fill="${e.hairMain}" stroke="${LINE}" stroke-width="2.8"/>
-        <circle cx="385" cy="130" r="27" fill="${e.hairMain}" stroke="${LINE}" stroke-width="2.8"/>
-        <path d="M202 154 L196 194 M398 154 L404 194" stroke="${e.accent}" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="218" cy="136" r="24" fill="${e.hairMain}" stroke="${L}" stroke-width="3.2"/>
+        <circle cx="382" cy="136" r="24" fill="${e.hairMain}" stroke="${L}" stroke-width="3.2"/>
+        <path d="M204 160 L198 196 M396 160 L402 196" stroke="${e.accent}" stroke-width="3.5" stroke-linecap="round"/>
       `;
     default:
       return `
-        <path d="M222 268 L216 288 L222 298 L228 288 Z" fill="${e.eye}" stroke="${LINE}" stroke-width="1.8"/>
-        <path d="M378 268 L372 288 L378 298 L384 288 Z" fill="${e.eye}" stroke="${LINE}" stroke-width="1.8"/>
+        <circle cx="223" cy="272" r="6.5" fill="${e.accent}" stroke="${L}" stroke-width="2.2"/>
+        <circle cx="377" cy="272" r="6.5" fill="${e.accent}" stroke="${L}" stroke-width="2.2"/>
       `;
   }
 }
 
 function makeHead(e, isHurt) {
-  const eyes = isHurt
-    ? `
-      <!-- 受擊緊閉雙眼與雙眼皮 -->
-      <path d="M242 222 L279 237 L242 250" stroke="${LINE}" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M358 222 L321 237 L358 250" stroke="${LINE}" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M238 202 Q260 206 280 214 M362 202 Q340 206 320 214" stroke="${LINE}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-      <!-- 可愛驚訝/微張小嘴 -->
-      <ellipse cx="300" cy="278" rx="8" ry="6.5" fill="#fb7185" stroke="${LINE}" stroke-width="2.2"/>
-    `
-    : `
-      <!-- 雙眼皮摺痕 (參考圖經典日系風格) -->
-      <path d="M241 209 Q262 199 282 211" stroke="${LINE}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.72"/>
-      <path d="M359 209 Q338 199 318 211" stroke="${LINE}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.72"/>
+  const L = e.line;
+  let eyes = '';
 
-      <!-- 左眼：圓潤大眼白 + 漸層大虹膜 + 雙高光 -->
-      <path d="M239 225 Q261 209 284 226 Q283 254 262 256 Q240 254 239 225 Z" fill="#ffffff" stroke="${LINE}" stroke-width="1.6"/>
-      <ellipse cx="262" cy="235" rx="13" ry="17" fill="url(#eyeG)"/>
-      <ellipse cx="262" cy="242" rx="10" ry="7" fill="${e.eye}" opacity="0.45"/>
-      <ellipse cx="262" cy="235" rx="5.5" ry="7" fill="${e.eyeDark}"/>
-      <circle cx="256" cy="227" r="4.8" fill="#ffffff"/>
-      <circle cx="269" cy="244" r="2.2" fill="#ffffff"/>
-      <path d="M237 224 Q261 207 286 226" stroke="${LINE}" stroke-width="4.8" fill="none" stroke-linecap="round"/>
-      <path d="M246 254 Q262 258 278 253" stroke="${LINE}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>
-
-      <!-- 右眼：圓潤大眼白 + 漸層大虹膜 + 雙高光 -->
-      <path d="M361 225 Q339 209 316 226 Q317 254 338 256 Q360 254 361 225 Z" fill="#ffffff" stroke="${LINE}" stroke-width="1.6"/>
-      <ellipse cx="338" cy="235" rx="13" ry="17" fill="url(#eyeG)"/>
-      <ellipse cx="338" cy="242" rx="10" ry="7" fill="${e.eye}" opacity="0.45"/>
-      <ellipse cx="338" cy="235" rx="5.5" ry="7" fill="${e.eyeDark}"/>
-      <circle cx="332" cy="227" r="4.8" fill="#ffffff"/>
-      <circle cx="345" cy="244" r="2.2" fill="#ffffff"/>
-      <path d="M363 224 Q339 207 314 226" stroke="${LINE}" stroke-width="4.8" fill="none" stroke-linecap="round"/>
-      <path d="M354 254 Q338 258 322 253" stroke="${LINE}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>
-
-      <!-- 細緻圓弧眉毛 -->
-      <path d="M239 198 Q261 190 282 201 M361 198 Q339 190 318 201" stroke="${LINE}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <!-- 經典日系小巧微張櫻桃小嘴 -->
-      <ellipse cx="300" cy="280" rx="4.2" ry="3.2" fill="#e11d48" opacity="0.65"/>
-      <path d="M294 279 Q300 284 306 279" stroke="${LINE}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  if (isHurt) {
+    eyes = `
+      <path d="M244 224 L276 236 L244 248" stroke="${L}" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M356 224 L324 236 L356 248" stroke="${L}" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M242 204 Q262 210 278 216 M358 204 Q338 210 322 216" stroke="${L}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="300" cy="276" rx="7.5" ry="5.5" fill="${e.lip}" stroke="${L}" stroke-width="2.2"/>
     `;
+  } else if (e.faceStyle === 'minimal') {
+    // 簡筆日系（參考圖二）：乾淨橢圓黑瞳 + 簡潔小鼻 + 紅唇微笑
+    eyes = `
+      <ellipse cx="264" cy="234" rx="7.5" ry="11.5" fill="${L}"/>
+      <circle cx="261" cy="229" r="2.6" fill="#ffffff"/>
+      <ellipse cx="336" cy="234" rx="7.5" ry="11.5" fill="${L}"/>
+      <circle cx="333" cy="229" r="2.6" fill="#ffffff"/>
+      <path d="M246 208 Q264 198 282 209 M354 208 Q336 198 318 209" stroke="${L}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <path d="M286 276 Q300 286 314 276" stroke="${e.lip}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+    `;
+  } else if (e.faceStyle === 'chic') {
+    // 都會美型線條（參考圖一 / 圖三右）：纖長眼線 + 俐落眉 + 優雅紅唇
+    eyes = `
+      <path d="M240 233 Q262 220 284 233 Q262 246 240 233 Z" fill="#ffffff" stroke="${L}" stroke-width="2.4"/>
+      <circle cx="262" cy="233" r="8" fill="${e.eye}"/>
+      <circle cx="262" cy="233" r="4" fill="${L}"/>
+      <circle cx="259" cy="230" r="2.4" fill="#ffffff"/>
+      <path d="M236 232 Q262 217 288 232" stroke="${L}" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+      <path d="M360 233 Q338 220 316 233 Q338 246 360 233 Z" fill="#ffffff" stroke="${L}" stroke-width="2.4"/>
+      <circle cx="338" cy="233" r="8" fill="${e.eye}"/>
+      <circle cx="338" cy="233" r="4" fill="${L}"/>
+      <circle cx="335" cy="230" r="2.4" fill="#ffffff"/>
+      <path d="M364 232 Q338 217 312 232" stroke="${L}" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+      <path d="M242 208 Q264 200 284 208 M358 208 Q336 200 316 208" stroke="${L}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <path d="M286 276 Q300 283 314 276 Q300 287 286 276 Z" fill="${e.lip}" stroke="${L}" stroke-width="1.6"/>
+    `;
+  } else if (e.faceStyle === 'almond') {
+    // 日式冷豔鳳眼
+    eyes = `
+      <path d="M240 232 Q264 222 286 236 Q266 247 240 232 Z" fill="#ffffff" stroke="${L}" stroke-width="2.4"/>
+      <circle cx="264" cy="235" r="8.5" fill="${e.eye}"/>
+      <circle cx="260" cy="231" r="2.8" fill="#ffffff"/>
+      <path d="M236 229 Q264 218 289 235" stroke="${L}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+
+      <path d="M360 232 Q336 222 314 236 Q334 247 360 232 Z" fill="#ffffff" stroke="${L}" stroke-width="2.4"/>
+      <circle cx="336" cy="235" r="8.5" fill="${e.eye}"/>
+      <circle cx="332" cy="231" r="2.8" fill="#ffffff"/>
+      <path d="M364 229 Q336 218 311 235" stroke="${L}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+
+      <path d="M240 206 L284 214 M360 206 L316 214" stroke="${L}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M290 276 Q300 282 310 276" stroke="${e.lip}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    `;
+  } else {
+    // 粉彩溫柔圓眼（參考圖三左）
+    eyes = `
+      <ellipse cx="263" cy="234" rx="10" ry="12" fill="${e.eye}" stroke="${L}" stroke-width="2.2"/>
+      <circle cx="260" cy="229" r="3.2" fill="#ffffff"/>
+      <path d="M244 224 Q263 214 282 225" stroke="${L}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+
+      <ellipse cx="337" cy="234" rx="10" ry="12" fill="${e.eye}" stroke="${L}" stroke-width="2.2"/>
+      <circle cx="334" cy="229" r="3.2" fill="#ffffff"/>
+      <path d="M356 224 Q337 214 318 225" stroke="${L}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+
+      <path d="M246 206 Q263 199 280 207 M354 206 Q337 199 320 207" stroke="${L}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M290 276 Q300 283 310 276" stroke="${e.lip}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    `;
+  }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="eyeG" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${e.eyeDark}"/>
-      <stop offset="52%" stop-color="${e.eye}"/>
-      <stop offset="100%" stop-color="#e0f2fe"/>
-    </linearGradient>
-    <linearGradient id="faceG" x1="0" y1="0" x2="1" y2="0.4">
-      <stop offset="0%" stop-color="${e.skinShadow}"/>
-      <stop offset="22%" stop-color="${e.skin}"/>
-      <stop offset="82%" stop-color="${e.skin}"/>
-      <stop offset="100%" stop-color="${e.skinShadow}"/>
-    </linearGradient>
-    <radialGradient id="blushG" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fb7185" stop-opacity="${isHurt ? 0.58 : 0.34}"/>
-      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <!-- 圓潤小耳朵 -->
-  <ellipse cx="223" cy="245" rx="9" ry="15" fill="${e.skin}" stroke="${LINE}" stroke-width="2.4"/>
-  <ellipse cx="377" cy="245" rx="9" ry="15" fill="${e.skin}" stroke="${LINE}" stroke-width="2.4"/>
-  <!-- 經典日系圓潤臉頰與小巧下巴 -->
-  <path d="M226 160 Q300 124 374 160 Q382 236 360 274 Q332 304 300 308 Q268 304 240 274 Q218 236 226 160 Z"
-        fill="url(#faceG)" stroke="${LINE}" stroke-width="2.8"/>
-  <!-- 前髮下方柔和投陰影 -->
-  <path d="M229 178 Q300 198 371 178 Q350 156 300 154 Q250 156 229 178 Z" fill="${e.skinShadow}" opacity="0.55"/>
-  <!-- 臉頰紅暈與日系微陰影小鼻 -->
-  <ellipse cx="253" cy="259" rx="24" ry="12" fill="url(#blushG)"/>
-  <ellipse cx="347" cy="259" rx="24" ry="12" fill="url(#blushG)"/>
-  <path d="M298 256 Q295 262 300 264" stroke="${LINE}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.72"/>
-  <path d="M300 256 Q304 261 301 264" fill="${e.skinShadow}" opacity="0.75"/>
+  <!-- 簡潔女性耳廓 -->
+  <path d="M230 232 Q216 234 218 250 Q220 264 234 260" fill="${e.skin}" stroke="${L}" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M370 232 Q384 234 382 250 Q380 264 366 260" fill="${e.skin}" stroke="${L}" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- 乾淨柔美鵝蛋臉輪廓 -->
+  <path d="M230 162 Q300 130 370 162 Q376 238 354 274 Q326 302 300 306 Q274 302 246 274 Q224 238 230 162 Z"
+        fill="${e.skin}" stroke="${L}" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- 扁平簡潔腮紅圓點（參考圖三） -->
+  <circle cx="254" cy="257" r="13" fill="#fda4af" opacity="${isHurt ? 0.65 : 0.42}"/>
+  <circle cx="346" cy="257" r="13" fill="#fda4af" opacity="${isHurt ? 0.65 : 0.42}"/>
+  <!-- 極簡鼻尖線條 -->
+  <path d="M295 256 Q300 261 305 256" stroke="${L}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
   ${eyes}
 </svg>`;
 }
 
 function makeFrontHair(e) {
+  const L = e.line;
+  let bangs = '';
+
+  if (e.hairStyle === 'sideWave' || e.hairStyle === 'fluffyBob' || e.hairStyle === 'cyberBob') {
+    // 優雅斜分大波浪瀏海（參考圖一 / 圖二）
+    bangs = `
+      <path d="M214 218 Q210 112 304 110 Q388 112 384 216
+               Q362 172 326 154 Q292 192 238 214 Q224 218 214 218 Z"
+            fill="${e.hairMain}" stroke="${L}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M245 148 Q285 130 328 148" stroke="${e.hairLight}" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/>
+      <path d="M225 182 Q212 246 220 302 M375 182 Q388 246 380 302" stroke="${L}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    `;
+  } else if (e.hairStyle === 'himeCut' || e.hairStyle === 'longStraight') {
+    // 齊瀏海 + 公主切鬢髮
+    bangs = `
+      <path d="M220 198 Q224 112 300 112 Q376 112 380 198
+               Q350 184 318 192 Q300 170 282 192 Q250 184 220 198 Z"
+            fill="${e.hairMain}" stroke="${L}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M222 186 L216 320 L236 305 L236 196 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M378 186 L384 320 L364 305 L364 196 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+    `;
+  } else {
+    // 輕盈中分 / 八字自然捲鬢髮（參考圖三）
+    bangs = `
+      <path d="M216 206 Q218 112 300 112 Q382 112 384 206
+               Q354 176 318 164 Q306 184 300 198 Q294 184 282 164 Q246 176 216 206 Z"
+            fill="${e.hairMain}" stroke="${L}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M222 184 Q202 252 216 332 Q232 294 236 226 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M378 184 Q398 252 384 332 Q368 294 364 226 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+    `;
+  }
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="fh" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${e.hairLight}"/>
-      <stop offset="38%" stop-color="${e.hairMain}"/>
-      <stop offset="100%" stop-color="${e.hairDark}"/>
-    </linearGradient>
-  </defs>
-  <!-- 兩側輕盈垂落鬢髮（主要隨臉部晃動 + 微幅獨立擺動） -->
-  <path d="M223 176 Q198 256 212 348 Q228 310 236 238 Z" fill="url(#fh)" stroke="${LINE}" stroke-width="2.4"/>
-  <path d="M377 176 Q402 256 388 348 Q372 310 364 238 Z" fill="url(#fh)" stroke="${LINE}" stroke-width="2.4"/>
-  <!-- 經典柔順分束瀏海 -->
-  <path d="M214 196 Q222 108 300 108 Q378 108 386 196
-           Q366 158 348 212 Q336 164 316 208
-           Q304 156 290 218 Q276 162 256 212
-           Q238 162 214 196 Z"
-        fill="url(#fh)" stroke="${LINE}" stroke-width="2.6" stroke-linejoin="round"/>
-  <!-- 絲滑圓潤天使環高光 -->
-  <path d="M238 152 Q268 136 300 142 Q332 136 362 152" stroke="${e.hairLight}" stroke-width="6.5" fill="none" opacity="0.72" stroke-linecap="round"/>
-  <path d="M250 164 Q276 154 294 158" stroke="#ffffff" stroke-width="2.6" fill="none" opacity="0.55" stroke-linecap="round"/>
+  ${bangs}
   ${makeHeadgear(e)}
 </svg>`;
 }
 
 function makeWeapon(e) {
+  const L = e.line;
   let wShape = '';
   switch (e.weaponStyle) {
     case 'katana':
       wShape = `
-        <path d="M254 388 Q135 288 22 160 L15 170 Q125 302 238 404 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.8"/>
-        <ellipse cx="254" cy="396" rx="18" ry="8" transform="rotate(42 254 396)" fill="${e.accent}" stroke="${LINE}" stroke-width="2.2"/>
+        <path d="M254 388 Q135 288 22 160 L15 170 Q125 302 238 404 Z" fill="#f8fafc" stroke="${L}" stroke-width="3"/>
+        <ellipse cx="254" cy="396" rx="18" ry="8" transform="rotate(42 254 396)" fill="${e.accent}" stroke="${L}" stroke-width="2.4"/>
       `;
       break;
     case 'scythe':
       wShape = `
-        <line x1="350" y1="538" x2="90" y2="160" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
-        <path d="M105 170 Q185 95 305 175 Q205 170 132 225 Z" fill="#a855f7" stroke="#09090b" stroke-width="3"/>
+        <line x1="350" y1="538" x2="90" y2="160" stroke="${L}" stroke-width="9" stroke-linecap="round"/>
+        <path d="M105 170 Q185 95 305 175 Q205 170 132 225 Z" fill="${e.accent}" stroke="${L}" stroke-width="3"/>
       `;
       break;
     case 'staff':
       wShape = `
-        <line x1="278" y1="538" x2="115" y2="165" stroke="#eab308" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="108" cy="150" r="24" fill="none" stroke="${e.accent}" stroke-width="4.5"/>
-        <circle cx="108" cy="150" r="10" fill="#38bdf8"/>
+        <line x1="278" y1="538" x2="115" y2="165" stroke="${e.accent}" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="108" cy="150" r="22" fill="none" stroke="${L}" stroke-width="3.6"/>
+        <circle cx="108" cy="150" r="9" fill="${e.eye}"/>
       `;
       break;
     case 'fan':
       wShape = `
-        <path d="M262 398 L168 218 Q68 255 56 365 Z" fill="${e.outfitMain}" stroke="${e.accent}" stroke-width="3.5"/>
-        <line x1="262" y1="398" x2="128" y2="254" stroke="${e.accent}" stroke-width="2.2"/>
-        <line x1="262" y1="398" x2="88" y2="305" stroke="${e.accent}" stroke-width="2.2"/>
+        <path d="M262 398 L168 218 Q68 255 56 365 Z" fill="${e.outfitMain}" stroke="${L}" stroke-width="3.2" stroke-linejoin="round"/>
+        <line x1="262" y1="398" x2="128" y2="254" stroke="${e.accent}" stroke-width="2.4"/>
+        <line x1="262" y1="398" x2="88" y2="305" stroke="${e.accent}" stroke-width="2.4"/>
       `;
       break;
     case 'plasmaBlade':
       wShape = `
-        <path d="M254 388 L28 180 L10 200 L232 414 Z" fill="${e.eye}" stroke="#ffffff" stroke-width="2.8"/>
-        <path d="M242 400 L24 192" stroke="#ffffff" stroke-width="3.5"/>
+        <path d="M254 388 L28 180 L12 200 L232 414 Z" fill="${e.hairMain}" stroke="${L}" stroke-width="3"/>
+        <path d="M242 400 L24 192" stroke="#ffffff" stroke-width="3"/>
       `;
       break;
     default:
       wShape = `
-        <path d="M254 388 L28 180 L12 198 L232 412 Z" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
-        <line x1="242" y1="400" x2="20" y2="189" stroke="#ffffff" stroke-width="2.2"/>
-        <path d="M292 342 Q258 378 215 426 L228 438 Q268 394 304 354 Z" fill="${e.accent}" stroke="${LINE}" stroke-width="2.6"/>
+        <path d="M254 388 L28 180 L14 198 L232 412 Z" fill="#f1f5f9" stroke="${L}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M292 342 Q258 378 215 426 L228 438 Q268 394 304 354 Z" fill="${e.accent}" stroke="${L}" stroke-width="2.8"/>
       `;
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <defs>
-    <linearGradient id="armSkin" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${e.skin}"/>
-      <stop offset="100%" stop-color="${e.skinShadow}"/>
-    </linearGradient>
-  </defs>
-  <!-- 武器本體（左側持握） -->
   ${wShape}
   <!-- 左側手肘 (195, 480 為旋轉支點)、前臂與袖口 -->
   <path d="M198 424 Q168 486 202 518 Q228 532 256 490 Q276 456 286 422 L252 404 Q236 442 218 468 Q206 478 212 454 Z"
-        fill="url(#armSkin)" stroke="${LINE}" stroke-width="2.6" stroke-linejoin="round"/>
-  <!-- 手肘關節陰影 -->
-  <path d="M212 500 Q200 496 194 482" stroke="${e.skinShadow}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-  <!-- 護腕 / 袖口 -->
-  <path d="M292 412 L248 392 L236 418 L280 438 Z" fill="${e.outfitSub}" stroke="${LINE}" stroke-width="2.4"/>
-  <path d="M288 416 L246 397" stroke="${e.accent}" stroke-width="2.8" stroke-linecap="round"/>
-  <!-- 握持武器的左手掌與手指 -->
-  <ellipse cx="268" cy="400" rx="18" ry="15" transform="rotate(32 268 400)" fill="${e.skin}" stroke="${LINE}" stroke-width="2.5"/>
-  <path d="M281 394 Q272 385 262 392 M277 401 Q268 392 258 399 M272 408 Q263 399 254 406"
-        stroke="${LINE}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        fill="${e.skin}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M292 412 L248 392 L236 418 L280 438 Z" fill="${e.outfitSub}" stroke="${L}" stroke-width="2.8"/>
+  <ellipse cx="268" cy="400" rx="17" ry="14" transform="rotate(32 268 400)" fill="${e.skin}" stroke="${L}" stroke-width="2.8"/>
 </svg>`;
 }
 

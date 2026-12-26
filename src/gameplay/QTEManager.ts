@@ -1,17 +1,40 @@
 import type { JudgeResult } from '../core/StateMachine';
+import type { VocabQuestion } from './VocabManager';
 
-export interface QTETarget {
+export interface QTEChoiceNode {
+  index: number;
   /** 畫布相對座標 0~1 */
   nx: number;
   ny: number;
+  label: string;
+  isCorrect: boolean;
+}
+
+export interface QTETarget {
+  choices: QTEChoiceNode[];
+  question: VocabQuestion;
   innerRadius: number;
   outerStartRadius: number;
   currentRadius: number;
+  previewDuration: number;
   shrinkDuration: number;
   elapsed: number;
   isSpecial: boolean;
   resolved: boolean;
 }
+
+const CHOICE_LAYOUTS: Array<Array<{ nx: number; ny: number }>> = [
+  [
+    { nx: 0.2, ny: 0.72 },
+    { nx: 0.5, ny: 0.77 },
+    { nx: 0.8, ny: 0.72 },
+  ],
+  [
+    { nx: 0.21, ny: 0.76 },
+    { nx: 0.5, ny: 0.69 },
+    { nx: 0.79, ny: 0.76 },
+  ],
+];
 
 export class QTEManager {
   activeTarget: QTETarget | null = null;
@@ -19,8 +42,8 @@ export class QTEManager {
   results: (JudgeResult['grade'] | null)[] = Array(10).fill(null);
   accumulatedFeverSeconds = 0;
 
-  private readonly perfectTolerance = 5.5;
-  private readonly baseCounterDamage = 180;
+  private readonly perfectTolerance = 6;
+  private readonly baseCounterDamage = 200;
 
   resetRound(): void {
     this.roundIndex = 0;
@@ -29,17 +52,27 @@ export class QTEManager {
     this.activeTarget = null;
   }
 
-  spawnNext(shrinkDuration = 1.15): QTETarget {
-    const isSpecial = this.roundIndex === 3; // 第 4 格為特殊大招節點
-    const innerRadius = 44;
-    const outerStartRadius = 118;
+  spawnNext(question: VocabQuestion, shrinkDuration = 1.25, previewDuration = 0.95): QTETarget {
+    const isSpecial = this.roundIndex === 3 || question.isUltimateChance;
+    const innerRadius = 42;
+    const outerStartRadius = 72;
+    const layout = CHOICE_LAYOUTS[this.roundIndex % CHOICE_LAYOUTS.length];
+
+    const choices: QTEChoiceNode[] = question.options.map((label, idx) => ({
+      index: idx,
+      nx: layout[idx].nx,
+      ny: layout[idx].ny,
+      label,
+      isCorrect: idx === question.correctIndex,
+    }));
 
     this.activeTarget = {
-      nx: 0.22 + Math.random() * 0.56,
-      ny: 0.36 + Math.random() * 0.32,
+      choices,
+      question,
       innerRadius,
       outerStartRadius,
       currentRadius: outerStartRadius,
+      previewDuration,
       shrinkDuration,
       elapsed: 0,
       isSpecial,
@@ -48,28 +81,46 @@ export class QTEManager {
     return this.activeTarget;
   }
 
+  isInPreview(t: QTETarget): boolean {
+    return t.elapsed < t.previewDuration;
+  }
+
+  getPreviewProgress(t: QTETarget): number {
+    if (t.previewDuration <= 0) return 1;
+    return Math.min(1, t.elapsed / t.previewDuration);
+  }
+
   /**
-   * 更新收縮狀態；若超過時間回傳 miss 結果，若觸發自動格擋回傳 perfect 結果
+   * 更新預讀與收縮狀態；超過時間回傳 miss，觸發自動格擋回傳 perfect
    */
-  update(dt: number, autoGuardActive: boolean): { result: JudgeResult; consumedAutoGuard: boolean } | null {
+  update(
+    dt: number,
+    autoGuardActive: boolean,
+  ): { result: JudgeResult; consumedAutoGuard: boolean } | null {
     const t = this.activeTarget;
     if (!t || t.resolved) return null;
 
     t.elapsed += dt;
-    const progress = Math.min(1, t.elapsed / t.shrinkDuration);
+
+    if (t.elapsed < t.previewDuration) {
+      t.currentRadius = t.outerStartRadius;
+      return null;
+    }
+
+    const shrinkElapsed = t.elapsed - t.previewDuration;
+    const progress = Math.min(1, shrinkElapsed / t.shrinkDuration);
     t.currentRadius = t.outerStartRadius * (1 - progress);
 
-    // 自動格擋：外圓接近內圓時自動觸發 Perfect
-    if (autoGuardActive && Math.abs(t.currentRadius - t.innerRadius) <= 3.5) {
+    if (autoGuardActive && Math.abs(t.currentRadius - t.innerRadius) <= 4) {
       return {
-        result: this.resolveHit(1, true),
+        result: this.resolveCorrectHit(1, true, t.question.correctIndex),
         consumedAutoGuard: true,
       };
     }
 
     if (progress >= 1) {
       return {
-        result: this.markMiss(),
+        result: this.markMiss(false, undefined),
         consumedAutoGuard: false,
       };
     }
@@ -78,29 +129,71 @@ export class QTEManager {
   }
 
   /**
-   * 玩家點擊畫布座標 (px, py)，檢查是否擊中當前圓環
+   * 玩家點擊畫布座標 (px, py)，檢查是否擊中 3 個選項之一
    */
-  handleTap(px: number, py: number, canvasWidth: number, canvasHeight: number, multiplier: number): JudgeResult | null {
+  handleTap(
+    px: number,
+    py: number,
+    canvasWidth: number,
+    canvasHeight: number,
+    multiplier: number,
+  ): JudgeResult | null {
     const t = this.activeTarget;
     if (!t || t.resolved) return null;
 
-    const cx = t.nx * canvasWidth;
-    const cy = t.ny * canvasHeight;
-    const dist = Math.hypot(px - cx, py - cy);
-    const hitLimit = Math.max(t.currentRadius, t.innerRadius) + 28;
+    const hitLimit = Math.max(t.currentRadius, t.innerRadius) + 16;
+    let bestChoice: QTEChoiceNode | null = null;
+    let bestDist = Infinity;
 
-    if (dist > hitLimit) return null;
+    for (const c of t.choices) {
+      const cx = c.nx * canvasWidth;
+      const cy = c.ny * canvasHeight;
+      const dist = Math.hypot(px - cx, py - cy);
+      if (dist <= hitLimit && dist < bestDist) {
+        bestDist = dist;
+        bestChoice = c;
+      }
+    }
 
-    return this.resolveHit(multiplier, false);
+    if (!bestChoice) return null;
+
+    if (!bestChoice.isCorrect) {
+      return this.markMiss(true, bestChoice.index);
+    }
+
+    return this.resolveCorrectHit(multiplier, false, bestChoice.index);
   }
 
-  private resolveHit(multiplier: number, forcePerfect: boolean): JudgeResult {
+  private resolveCorrectHit(
+    multiplier: number,
+    forcePerfect: boolean,
+    tappedIndex: number,
+  ): JudgeResult {
     const t = this.activeTarget!;
     t.resolved = true;
 
+    const isUltimate = t.question.isUltimateChance;
+    const ultDamageMult = isUltimate ? 2.5 : t.isSpecial ? 1.8 : 1;
+    const ultFeverBonus = isUltimate ? 2 : t.isSpecial ? 2 : 1;
+
+    // 預讀期搶答：直接算 Good (85%)
+    if (!forcePerfect && this.isInPreview(t)) {
+      const ratio = 0.85;
+      const res: JudgeResult = {
+        grade: 'good',
+        effectRatio: ratio,
+        isValidAttack: true,
+        feverSeconds: ultFeverBonus,
+        counterDamage: Math.round(this.baseCounterDamage * ratio * ultDamageMult * multiplier),
+        isUltimate,
+        tappedIndex,
+      };
+      this.recordResult(res);
+      return res;
+    }
+
     const r = forcePerfect ? t.innerRadius : t.currentRadius;
     const diff = Math.abs(r - t.innerRadius);
-    const bonusSec = t.isSpecial ? 2 : 1;
 
     // 1. 完美重合
     if (diff <= this.perfectTolerance) {
@@ -108,8 +201,10 @@ export class QTEManager {
         grade: 'perfect',
         effectRatio: 1,
         isValidAttack: true,
-        feverSeconds: bonusSec,
-        counterDamage: Math.round(this.baseCounterDamage * (t.isSpecial ? 2 : 1) * multiplier),
+        feverSeconds: ultFeverBonus,
+        counterDamage: Math.round(this.baseCounterDamage * ultDamageMult * multiplier),
+        isUltimate,
+        tappedIndex,
       };
       this.recordResult(res);
       return res;
@@ -117,37 +212,36 @@ export class QTEManager {
 
     // 2. 外圓仍在內圓之外 (Early)
     if (r > t.innerRadius + this.perfectTolerance) {
-      const ratio = Math.max(0, 1 - (r - t.innerRadius) / (t.outerStartRadius - t.innerRadius));
-      if (ratio >= 0.7) {
-        const res: JudgeResult = {
-          grade: 'good',
-          effectRatio: ratio,
-          isValidAttack: true,
-          feverSeconds: 1,
-          counterDamage: Math.round(this.baseCounterDamage * ratio * multiplier),
-        };
-        this.recordResult(res);
-        return res;
-      }
-
-      // 太早點視為失誤
-      return this.markMiss();
+      const ratio = Math.max(0.45, 1 - (r - t.innerRadius) / (t.outerStartRadius - t.innerRadius));
+      const res: JudgeResult = {
+        grade: 'good',
+        effectRatio: ratio,
+        isValidAttack: true,
+        feverSeconds: isUltimate ? 2 : 1,
+        counterDamage: Math.round(this.baseCounterDamage * ratio * ultDamageMult * multiplier),
+        isUltimate,
+        tappedIndex,
+      };
+      this.recordResult(res);
+      return res;
     }
 
-    // 3. 外圓在內圓裡面點擊 (Late / Inside)：算一次有效攻擊，依比例降低效果
-    const ratio = Math.max(0.1, r / t.innerRadius);
+    // 3. 外圓在內圓裡面點擊 (Late / Inside)：保底有效攻擊
+    const ratio = Math.max(0.2, r / t.innerRadius);
     const res: JudgeResult = {
       grade: 'late',
       effectRatio: ratio,
       isValidAttack: true,
-      feverSeconds: 1,
-      counterDamage: Math.round(this.baseCounterDamage * ratio * multiplier),
+      feverSeconds: isUltimate ? 2 : 1,
+      counterDamage: Math.round(this.baseCounterDamage * ratio * ultDamageMult * multiplier),
+      isUltimate,
+      tappedIndex,
     };
     this.recordResult(res);
     return res;
   }
 
-  private markMiss(): JudgeResult {
+  private markMiss(isWrongAnswer: boolean, tappedIndex?: number): JudgeResult {
     const t = this.activeTarget!;
     t.resolved = true;
     const res: JudgeResult = {
@@ -156,6 +250,8 @@ export class QTEManager {
       isValidAttack: false,
       feverSeconds: 0,
       counterDamage: 0,
+      isWrongAnswer,
+      tappedIndex,
     };
     this.recordResult(res);
     return res;

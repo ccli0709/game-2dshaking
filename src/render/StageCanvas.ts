@@ -194,6 +194,28 @@ export class StageCanvas {
     });
   }
 
+  /** 單字累積答對第 5 次觸發終極大招特效 */
+  triggerUltimateEffect(wordEn: string, wordZh: string): void {
+    this.hitFlash = 1;
+    this.screenShake = 15;
+    this.enemyHurtTimer = 0.85;
+
+    const cx = this.width * 0.5;
+    const cy = this.height * 0.5;
+    const colors = ['#fde047', '#f59e0b', '#f472b6', '#38bdf8'];
+    for (let i = 0; i < 6; i++) {
+      this.slashes.push({
+        x: cx + (Math.random() - 0.5) * 90,
+        y: cy + (Math.random() - 0.5) * 90,
+        angle: (Math.PI / 3) * i + (Math.random() - 0.5) * 0.3,
+        life: 0.34,
+        maxLife: 0.34,
+        color: colors[i % colors.length],
+      });
+    }
+    this.spawnFloatingText(0.5, 0.38, `⚡ ULTIMATE! ${wordEn} = ${wordZh}`, '#fde047', 1.25);
+  }
+
   spawnSlashAt(px: number, py: number, color = '#fde047'): void {
     this.slashes.push({
       x: px,
@@ -636,36 +658,144 @@ export class StageCanvas {
   }
 
   private drawQTETarget(ctx: CanvasRenderingContext2D, w: number, h: number, qte: QTETarget): void {
-    const cx = qte.nx * w;
-    const cy = qte.ny * h;
-    const isInside = qte.currentRadius < qte.innerRadius - 5.5;
-    const isNearPerfect = Math.abs(qte.currentRadius - qte.innerRadius) <= 7;
+    const inPreview = qte.elapsed < qte.previewDuration;
+    const isNearPerfect = !inPreview && Math.abs(qte.currentRadius - qte.innerRadius) <= 7;
+    const isInside = !inPreview && qte.currentRadius < qte.innerRadius - 6;
+
+    // 1. 畫面中央上方題目卡
+    const cardW = Math.min(w - 28, 300);
+    const cardH = qte.question.isUltimateChance ? 78 : 66;
+    const cardX = (w - cardW) * 0.5;
+    const cardY = h * 0.34;
 
     ctx.save();
+    ctx.fillStyle = qte.question.isUltimateChance
+      ? 'rgba(42, 20, 8, 0.88)'
+      : 'rgba(15, 10, 30, 0.84)';
+    ctx.strokeStyle = qte.question.isUltimateChance ? '#facc15' : '#8b5cf6';
+    ctx.lineWidth = qte.question.isUltimateChance ? 2.5 : 1.8;
     ctx.beginPath();
-    ctx.arc(cx, cy, qte.innerRadius, 0, Math.PI * 2);
-    ctx.fillStyle = isInside ? 'rgba(239, 68, 68, 0.22)' : 'rgba(255, 255, 255, 0.14)';
+    ctx.roundRect(cardX, cardY, cardW, cardH, 14);
     ctx.fill();
-    ctx.lineWidth = 3.5;
-    ctx.strokeStyle = qte.isSpecial ? '#facc15' : '#ffffff';
     ctx.stroke();
 
-    ctx.beginPath();
-    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-    ctx.fillStyle = qte.isSpecial ? '#facc15' : '#38bdf8';
-    ctx.fill();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
 
-    ctx.beginPath();
-    ctx.arc(cx, cy, Math.max(1, qte.currentRadius), 0, Math.PI * 2);
-    ctx.lineWidth = isNearPerfect ? 5 : 3.5;
-    if (isNearPerfect) {
-      ctx.strokeStyle = '#4ade80';
-    } else if (isInside) {
-      ctx.strokeStyle = '#f97316';
-    } else {
-      ctx.strokeStyle = qte.isSpecial ? '#fde047' : '#38bdf8';
+    if (qte.question.isUltimateChance) {
+      ctx.fillStyle = '#fde047';
+      ctx.font = '800 11px "Noto Sans TC", sans-serif';
+      ctx.fillText('⚡ 第 5 次答對發動大招！', w * 0.5, cardY + 13);
     }
-    ctx.stroke();
+
+    const wordLen = qte.question.promptText.length;
+    const promptFontSize = wordLen > 14 ? 17 : wordLen > 9 ? 20 : 23;
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 ${promptFontSize}px "Noto Sans TC", sans-serif`;
+    ctx.fillText(
+      qte.question.promptText,
+      w * 0.5,
+      cardY + (qte.question.isUltimateChance ? 36 : 26),
+      cardW - 20,
+    );
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '600 11px "Noto Sans TC", sans-serif';
+    ctx.fillText(
+      qte.question.promptSub,
+      w * 0.5,
+      cardY + (qte.question.isUltimateChance ? 58 : 48),
+      cardW - 20,
+    );
+
+    // 預讀 / 收縮進度條
+    const barW = cardW - 24;
+    const barX = cardX + 12;
+    const barY = cardY + cardH - 8;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.fillRect(barX, barY, barW, 3);
+    if (inPreview) {
+      const p = 1 - Math.min(1, qte.elapsed / qte.previewDuration);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(barX, barY, barW * p, 3);
+    } else {
+      const p = 1 - Math.min(1, (qte.elapsed - qte.previewDuration) / qte.shrinkDuration);
+      ctx.fillStyle = isNearPerfect ? '#4ade80' : isInside ? '#f97316' : '#facc15';
+      ctx.fillRect(barX, barY, barW * p, 3);
+    }
     ctx.restore();
+
+    // 2. 繪製 3 個答案選項圓環
+    for (const choice of qte.choices) {
+      const cx = choice.nx * w;
+      const cy = choice.ny * h;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, qte.innerRadius, 0, Math.PI * 2);
+      ctx.fillStyle = isInside ? 'rgba(69, 10, 10, 0.84)' : 'rgba(15, 23, 42, 0.84)';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = qte.question.isUltimateChance
+        ? '#facc15'
+        : qte.isSpecial
+          ? '#fde047'
+          : '#e2e8f0';
+      ctx.stroke();
+
+      // 收縮外環
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(1, qte.currentRadius), 0, Math.PI * 2);
+      if (inPreview) {
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+      } else {
+        ctx.lineWidth = isNearPerfect ? 4.5 : 3.2;
+        if (isNearPerfect) {
+          ctx.strokeStyle = '#4ade80';
+        } else if (isInside) {
+          ctx.strokeStyle = '#f97316';
+        } else {
+          ctx.strokeStyle = qte.question.isUltimateChance ? '#fde047' : '#38bdf8';
+        }
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 選項文字置中（自動微調字級與兩行換行）
+      this.drawChoiceLabel(ctx, choice.label, cx, cy, qte.innerRadius * 1.82);
+      ctx.restore();
+    }
+  }
+
+  private drawChoiceLabel(
+    ctx: CanvasRenderingContext2D,
+    text: string,
+    cx: number,
+    cy: number,
+    maxWidth: number,
+  ): void {
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    const len = text.length;
+    const fontSize = len > 11 ? 16 : len > 7 ? 17.5 : 19.5;
+    ctx.font = `700 ${fontSize}px "Noto Sans TC", sans-serif`;
+
+    if (ctx.measureText(text).width <= maxWidth || len <= 5) {
+      ctx.fillText(text, cx, cy, maxWidth);
+      return;
+    }
+
+    // 過長時嘗試拆成兩行
+    const mid = Math.ceil(len / 2);
+    const spaceIdx = text.indexOf(' ');
+    const splitAt = spaceIdx > 1 && spaceIdx < len - 1 ? spaceIdx : mid;
+    const line1 = text.slice(0, splitAt).trim();
+    const line2 = text.slice(splitAt).trim();
+    ctx.fillText(line1, cx, cy - 10.5, maxWidth);
+    ctx.fillText(line2, cx, cy + 10.5, maxWidth);
   }
 }

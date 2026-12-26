@@ -51,7 +51,7 @@ export const DIALOGUE_META: { key: DialogueCategory; label: string }[] = [
 ];
 
 function makeParts(id: string): Record<CgPartKey, CgPartConfig> {
-  const base = `/assets/enemies/${id}`;
+  const base = `${import.meta.env.BASE_URL}assets/enemies/${id}`;
   return {
     backHair: { image: `${base}/backHair.svg`, offsetX: 0, offsetY: 0, scale: 1 },
     body: { image: `${base}/body.svg`, offsetX: 0, offsetY: 0, scale: 1 },
@@ -100,7 +100,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       personality: '高傲強氣、嘴硬心軟',
       maxHpPerShield: 10000,
       maxShields: 3,
-      backgroundImage: '/assets/enemies/isolde/bg.svg',
+      backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/isolde/bg.svg`,
       cgParts: makeParts('isolde'),
       dialogues: makeDialogues('伊索德', {
         idle: [
@@ -184,7 +184,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       personality: '嫵媚挑逗、慵懶勾人',
       maxHpPerShield: 12000,
       maxShields: 3,
-      backgroundImage: '/assets/enemies/kaguya/bg.svg',
+      backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/kaguya/bg.svg`,
       cgParts: makeParts('kaguya'),
       dialogues: makeDialogues('輝夜', {
         idle: [
@@ -238,7 +238,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       personality: '病嬌壞笑、愛捉弄人',
       maxHpPerShield: 11500,
       maxShields: 3,
-      backgroundImage: '/assets/enemies/lilith/bg.svg',
+      backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/lilith/bg.svg`,
       cgParts: makeParts('lilith'),
       dialogues: makeDialogues('莉莉絲', {
         idle: [
@@ -292,7 +292,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       personality: '表面聖潔、內心極度容易動搖',
       maxHpPerShield: 13000,
       maxShields: 3,
-      backgroundImage: '/assets/enemies/seraphina/bg.svg',
+      backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/seraphina/bg.svg`,
       cgParts: makeParts('seraphina'),
       dialogues: makeDialogues('塞拉菲娜', {
         idle: [
@@ -346,7 +346,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       personality: '直率火辣、活力滿點',
       maxHpPerShield: 10500,
       maxShields: 3,
-      backgroundImage: '/assets/enemies/akane/bg.svg',
+      backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/akane/bg.svg`,
       cgParts: makeParts('akane'),
       dialogues: makeDialogues('茜', {
         idle: [
@@ -400,7 +400,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       personality: '三無微醺、賽博挑逗',
       maxHpPerShield: 11000,
       maxShields: 3,
-      backgroundImage: '/assets/enemies/nyx/bg.svg',
+      backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/nyx/bg.svg`,
       cgParts: makeParts('nyx'),
       dialogues: makeDialogues('妮克斯', {
         idle: [
@@ -454,7 +454,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       personality: '笑裡藏刀、旗袍魅惑',
       maxHpPerShield: 11500,
       maxShields: 3,
-      backgroundImage: '/assets/enemies/meiling/bg.svg',
+      backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/meiling/bg.svg`,
       cgParts: makeParts('meiling'),
       dialogues: makeDialogues('美鈴', {
         idle: [
@@ -508,7 +508,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       personality: '優雅病嬌、佔有慾強',
       maxHpPerShield: 12500,
       maxShields: 3,
-      backgroundImage: '/assets/enemies/camille/bg.svg',
+      backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/camille/bg.svg`,
       cgParts: makeParts('camille'),
       dialogues: makeDialogues('卡蜜兒', {
         idle: [
@@ -562,7 +562,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       personality: '冷豔威嚴、反差極大',
       maxHpPerShield: 14000,
       maxShields: 3,
-      backgroundImage: '/assets/enemies/freya/bg.svg',
+      backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/freya/bg.svg`,
       cgParts: makeParts('freya'),
       dialogues: makeDialogues('芙蕾雅', {
         idle: [
@@ -616,7 +616,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       personality: '表面恭敬、暗中超毒舌挑逗',
       maxHpPerShield: 10000,
       maxShields: 3,
-      backgroundImage: '/assets/enemies/chloe/bg.svg',
+      backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/chloe/bg.svg`,
       cgParts: makeParts('chloe'),
       dialogues: makeDialogues('克洛伊', {
         idle: [

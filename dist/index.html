@@ -7,9 +7,9 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>2D Shaking - 豎屏節奏格擋</title>
-    <script type="module" crossorigin src="/assets/main-GoBgOQQV.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/StageCanvas-CWlq5ACG.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-DaPwaap9.css">
+    <script type="module" crossorigin src="./assets/main-RB0TOHVX.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/StageCanvas-ywaiMAYV.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-BrRP3S6n.css">
   </head>
   <body>
     <div id="app">
@@ -87,20 +87,34 @@
           </div>
 
           <nav class="bottom-nav">
+            <button class="nav-btn" id="nav-vocab" type="button" title="單字難度">📚 Lv.1 (0/5000)</button>
             <button class="nav-btn" id="nav-stats" type="button" title="戰績">📊 戰績</button>
             <button class="nav-btn" id="nav-reset" type="button" title="重置">🔄 重置</button>
             <button class="nav-btn" id="nav-sound" type="button" title="音效">🔊 音效</button>
           </nav>
         </footer>
 
+        <!-- 單字難度與進度彈窗 -->
+        <div class="start-modal hidden" id="vocab-modal">
+          <div class="start-card vocab-card">
+            <h2>TOEIC 5000 題庫設定</h2>
+            <p class="vocab-summary" id="vocab-summary">已精熟 0 / 5000 字</p>
+            <div class="vocab-level-grid" id="vocab-level-grid"></div>
+            <div class="vocab-actions">
+              <button class="nav-btn danger-btn" id="btn-vocab-reset" type="button">清除單字進度</button>
+              <button class="start-btn compact-btn" id="btn-vocab-close" type="button">返回戰鬥</button>
+            </div>
+          </div>
+        </div>
+
         <!-- 開始遮罩 (解鎖手機 AudioContext) -->
         <div class="start-modal" id="start-modal">
           <div class="start-card">
             <h1>2D SHAKING</h1>
             <p>
-              點擊重合雙圓進行格擋反擊<br />
-              每 10 次攻擊進入 <strong>Fever Time</strong><br />
-              每次有效攻擊 <strong>+1 秒</strong> 狂熱連點
+              TOEIC 5000 單字 × 節奏格擋反擊<br />
+              讀出中央題目，於收縮時點擊<strong>正確選項</strong><br />
+              單字累計答對 <strong>5 次</strong> 發動大招並畢業！
             </p>
             <button class="start-btn" id="btn-start" type="button">點擊開始戰鬥</button>
           </div>

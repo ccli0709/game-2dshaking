@@ -4,6 +4,7 @@ import { StateMachine, type JudgeResult } from './core/StateMachine';
 import { QTEManager } from './gameplay/QTEManager';
 import { FeverManager } from './gameplay/FeverManager';
 import { BuffManager } from './gameplay/BuffManager';
+import { VocabManager } from './gameplay/VocabManager';
 import { JiggleRig } from './render/JigglePhysics';
 import { StageCanvas } from './render/StageCanvas';
 import { HudController } from './ui/HudController';
@@ -37,6 +38,7 @@ class GameApp {
   private qte = new QTEManager();
   private fever = new FeverManager();
   private buffs = new BuffManager();
+  private vocab = new VocabManager();
   private rig = new JiggleRig();
   private stage: StageCanvas;
   private hud = new HudController();
@@ -53,16 +55,45 @@ class GameApp {
   private paused = false;
 
   private startModal = document.getElementById('start-modal') as HTMLElement;
+  private vocabModal = document.getElementById('vocab-modal') as HTMLElement;
+  private navVocabBtn = document.getElementById('nav-vocab') as HTMLButtonElement;
+  private vocabSummaryEl = document.getElementById('vocab-summary') as HTMLElement;
+  private vocabLevelGridEl = document.getElementById('vocab-level-grid') as HTMLElement;
   private canvasEl = document.getElementById('stage-canvas') as HTMLCanvasElement;
 
   constructor() {
     this.stage = new StageCanvas(this.canvasEl);
     this.bindEvents();
-    void this.loadAndApplyConfig(true);
+    void this.initAll();
     subscribeConfigUpdates(() => {
       void this.loadAndApplyConfig(true);
     });
     requestAnimationFrame((t) => this.loop(t));
+  }
+
+  private async initAll(): Promise<void> {
+    await Promise.all([this.vocab.init(), this.loadAndApplyConfig(true)]);
+    this.refreshVocabUI();
+  }
+
+  private refreshVocabUI(): void {
+    const stats = this.vocab.getStats();
+    this.navVocabBtn.textContent = `📚 Lv.${stats.currentLevel} (${stats.masteredTotal}/${stats.totalWords})`;
+    this.vocabSummaryEl.textContent = `總精熟：${stats.masteredTotal} / ${stats.totalWords} 字｜Lv.${stats.currentLevel} 進度：${stats.levelMastered}/${stats.levelTotal}`;
+
+    this.vocabLevelGridEl.innerHTML = '';
+    for (let lv = 1; lv <= 10; lv++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vocab-lv-btn' + (lv === stats.currentLevel ? ' is-active' : '');
+      btn.textContent = `Lv.${lv}`;
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        this.vocab.setDifficulty(lv);
+        this.refreshVocabUI();
+      });
+      this.vocabLevelGridEl.appendChild(btn);
+    }
   }
 
   private async loadAndApplyConfig(resetHp: boolean): Promise<void> {
@@ -162,7 +193,7 @@ class GameApp {
 
     document.getElementById('btn-open-admin')?.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      window.open('/admin.html', '_blank');
+      window.open(`${import.meta.env.BASE_URL}admin.html`, '_blank');
     });
 
     document.getElementById('btn-fullscreen')?.addEventListener('pointerdown', (e) => {
@@ -174,9 +205,27 @@ class GameApp {
       }
     });
 
+    document.getElementById('nav-vocab')?.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      this.paused = true;
+      this.refreshVocabUI();
+      this.vocabModal.classList.remove('hidden');
+    });
+    document.getElementById('btn-vocab-close')?.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      this.vocabModal.classList.add('hidden');
+      this.paused = false;
+      this.lastTimeMs = performance.now();
+    });
+    document.getElementById('btn-vocab-reset')?.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      this.vocab.resetProgress();
+      this.refreshVocabUI();
+    });
     document.getElementById('nav-stats')?.addEventListener('pointerdown', () => {
+      const stats = this.vocab.getStats();
       this.hud.setDialogue(
-        `[${this.enemy.name}] 累計總傷害：${this.totalScore.toLocaleString()}！`,
+        `[${this.enemy.name}] 總傷害：${this.totalScore.toLocaleString()}｜單字畢業：${stats.masteredTotal}/${stats.totalWords}`,
       );
     });
     document.getElementById('nav-reset')?.addEventListener('pointerdown', () => {
@@ -217,53 +266,81 @@ class GameApp {
       return;
     }
     this.rig.triggerAttackLunge();
-    const speedFactor = Math.max(0.75, 1.18 - (this.enemy.maxShields - this.shieldsLeft) * 0.12);
-    this.qte.spawnNext(speedFactor);
+    const speedFactor = Math.max(0.85, 1.3 - (this.enemy.maxShields - this.shieldsLeft) * 0.12);
+    const previewSec = Math.max(0.75, 1.0 - (this.enemy.maxShields - this.shieldsLeft) * 0.08);
+    const question = this.vocab.drawQuestion();
+    this.qte.spawnNext(question, speedFactor, previewSec);
     this.hud.updateRounds(this.qte.results, this.qte.roundIndex);
   }
 
   private onJudgeResolved(res: JudgeResult): void {
     const t = this.qte.activeTarget;
-    const nx = t ? t.nx : 0.5;
-    const ny = t ? t.ny : 0.5;
+    const tappedChoice =
+      t && res.tappedIndex !== undefined ? t.choices[res.tappedIndex] : t?.choices[t.question.correctIndex];
+    const nx = tappedChoice ? tappedChoice.nx : 0.5;
+    const ny = tappedChoice ? tappedChoice.ny : 0.65;
 
-    if (res.grade === 'perfect') {
-      this.audio.playPerfect();
-      this.rig.triggerHit(1.2);
-      this.stage.triggerHitFeedback(1.1, '#4ade80');
-      this.stage.spawnFloatingText(nx, ny, `PERFECT! -${res.counterDamage}`, '#4ade80', 1.2);
-      this.hud.setDialogue(pickRandom(this.enemy.dialogues.perfect));
-      vibrate(18);
-    } else if (res.grade === 'good') {
-      this.audio.playHit(res.effectRatio);
-      this.rig.triggerHit(0.8);
-      this.stage.triggerHitFeedback(0.75, '#38bdf8');
-      this.stage.spawnFloatingText(
-        nx,
-        ny,
-        `GOOD ${Math.round(res.effectRatio * 100)}% -${res.counterDamage}`,
-        '#38bdf8',
-        1.0,
-      );
-      this.hud.setDialogue(pickRandom(this.enemy.dialogues.late));
-    } else if (res.grade === 'late') {
-      this.audio.playHit(res.effectRatio);
-      this.rig.triggerHit(0.6);
-      this.stage.triggerHitFeedback(0.55, '#fb923c');
-      this.stage.spawnFloatingText(
-        nx,
-        ny,
-        `INSIDE ${Math.round(res.effectRatio * 100)}% +1s`,
-        '#fb923c',
-        0.95,
-      );
-      this.hud.setDialogue(pickRandom(this.enemy.dialogues.late));
+    if (res.isValidAttack && t) {
+      const mastery = this.vocab.recordCorrect(t.question.word.id);
+      this.refreshVocabUI();
+
+      if (mastery.isUltimate) {
+        this.audio.playPerfect();
+        this.rig.triggerHit(1.6);
+        this.stage.triggerUltimateEffect(t.question.word.en, t.question.word.zh);
+        this.hud.setDialogue(
+          `「${t.question.word.en}（${t.question.word.zh}）」5次精熟大招！以後不會再出現了！`,
+        );
+        vibrate(45);
+      } else if (res.grade === 'perfect') {
+        this.audio.playPerfect();
+        this.rig.triggerHit(1.2);
+        this.stage.triggerHitFeedback(1.1, '#4ade80');
+        this.stage.spawnFloatingText(
+          nx,
+          ny,
+          `PERFECT! -${res.counterDamage} (${mastery.newCount}/5)`,
+          '#4ade80',
+          1.15,
+        );
+        this.hud.setDialogue(pickRandom(this.enemy.dialogues.perfect));
+        vibrate(18);
+      } else if (res.grade === 'good') {
+        this.audio.playHit(res.effectRatio);
+        this.rig.triggerHit(0.8);
+        this.stage.triggerHitFeedback(0.75, '#38bdf8');
+        this.stage.spawnFloatingText(
+          nx,
+          ny,
+          `GOOD -${res.counterDamage} (${mastery.newCount}/5)`,
+          '#38bdf8',
+          1.0,
+        );
+        this.hud.setDialogue(pickRandom(this.enemy.dialogues.late));
+      } else {
+        this.audio.playHit(res.effectRatio);
+        this.rig.triggerHit(0.6);
+        this.stage.triggerHitFeedback(0.55, '#fb923c');
+        this.stage.spawnFloatingText(
+          nx,
+          ny,
+          `INSIDE +1s (${mastery.newCount}/5)`,
+          '#fb923c',
+          0.95,
+        );
+        this.hud.setDialogue(pickRandom(this.enemy.dialogues.late));
+      }
     } else {
       this.audio.playMiss();
       this.rig.triggerEnemySlash();
       this.stage.triggerEnemyAttackFeedback();
-      this.stage.spawnFloatingText(nx, ny, 'MISS!', '#ef4444', 1.15);
-      this.hud.setDialogue(pickRandom(this.enemy.dialogues.miss));
+      const word = t?.question.word;
+      const answerHint = word ? `${word.en} = ${word.zh}` : '';
+      const label = res.isWrongAnswer ? 'WRONG!' : 'MISS!';
+      this.stage.spawnFloatingText(nx, ny, label, '#ef4444', 1.15);
+      this.hud.setDialogue(
+        answerHint ? `${res.isWrongAnswer ? '答錯了' : '超時了'}！正解：${answerHint}` : pickRandom(this.enemy.dialogues.miss),
+      );
       vibrate(25);
     }
 

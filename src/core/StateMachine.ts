@@ -12,6 +12,12 @@ export interface JudgeResult {
   feverSeconds: number;
   /** 反擊傷害 */
   counterDamage: number;
+  /** 是否為答錯選項導致的失誤 */
+  isWrongAnswer?: boolean;
+  /** 是否為單字第 5 次答對觸發的大招 */
+  isUltimate?: boolean;
+  /** 玩家點擊的選項索引 (0~2) */
+  tappedIndex?: number;
 }
 
 export class StateMachine {

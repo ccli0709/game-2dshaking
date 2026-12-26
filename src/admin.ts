@@ -73,7 +73,7 @@ class AdminApp {
     window.addEventListener('resize', () => this.previewStage.resize());
 
     document.getElementById('btn-open-front')?.addEventListener('click', () => {
-      window.open('/index.html', '_blank');
+      window.open(`${import.meta.env.BASE_URL}index.html`, '_blank');
     });
 
     document.getElementById('btn-reset-all')?.addEventListener('click', async () => {

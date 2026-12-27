@@ -256,6 +256,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       maxShields: 3,
       backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/isolde/bg.svg`,
       cgParts: makeParts('isolde'),
+      poseSheet: makePoseSheet('isolde'),
       dialogues: makeDialogues('伊索德', {
         idle: [
           '剛才微微抖了一下，我全都看見了喔。想掩飾也是沒用的呢。',

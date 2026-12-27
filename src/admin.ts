@@ -6,8 +6,10 @@ import {
   buildEnemySheetPrompt,
   createDefaultConfig,
   createDefaultPoseSheet,
+  loadDefaultConfig,
   loadGameConfig,
   readFileAsDataUrl,
+  saveAsDefaultConfig,
   saveGameConfig,
   type EnemyProfile,
   type GameConfig,
@@ -81,9 +83,20 @@ class AdminApp {
       window.open(`${import.meta.env.BASE_URL}index.html`, '_blank');
     });
 
+    const btnSaveDefault = document.getElementById('btn-save-default') as HTMLButtonElement | null;
+    btnSaveDefault?.addEventListener('click', async () => {
+      if (!confirm('確定要將目前的所有設定（畫風、10 位敵人立繪、數值與台詞）保存為預設值嗎？')) return;
+      await saveAsDefaultConfig(this.config);
+      const orig = btnSaveDefault.textContent;
+      btnSaveDefault.textContent = '✅ 已保存預設值';
+      setTimeout(() => {
+        btnSaveDefault.textContent = orig;
+      }, 1500);
+    });
+
     document.getElementById('btn-reset-all')?.addEventListener('click', async () => {
       if (!confirm('確定要還原所有 10 位敵人設定、貼圖與台詞為預設值嗎？')) return;
-      this.config = createDefaultConfig();
+      this.config = await loadDefaultConfig();
       this.selectedEnemyId = this.config.activeEnemyId;
       await this.persistAndSync();
       this.renderRoster();
@@ -360,6 +373,11 @@ class AdminApp {
     const inputScale = document.getElementById('input-ps-scale') as HTMLInputElement | null;
     const inputOy = document.getElementById('input-ps-oy') as HTMLInputElement | null;
     const inputChestY = document.getElementById('input-ps-chesty') as HTMLInputElement | null;
+    const chkChestPreview = document.getElementById('chk-ps-chest-preview') as HTMLInputElement | null;
+
+    chkChestPreview?.addEventListener('change', () => {
+      this.previewStage.setShowChestZonePreview(chkChestPreview.checked);
+    });
 
     fileInput?.addEventListener('change', async () => {
       const file = fileInput.files?.[0];
@@ -440,6 +458,11 @@ class AdminApp {
     const inputScale = document.getElementById('input-ps-scale') as HTMLInputElement | null;
     const inputOy = document.getElementById('input-ps-oy') as HTMLInputElement | null;
     const inputChestY = document.getElementById('input-ps-chesty') as HTMLInputElement | null;
+    const chkChestPreview = document.getElementById('chk-ps-chest-preview') as HTMLInputElement | null;
+
+    chkChestPreview?.addEventListener('change', () => {
+      this.previewStage.setShowChestZonePreview(chkChestPreview.checked);
+    });
     const valScale = document.getElementById('val-ps-scale');
     const valOy = document.getElementById('val-ps-oy');
     const valChestY = document.getElementById('val-ps-chesty');

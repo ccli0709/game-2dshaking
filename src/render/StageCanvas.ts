@@ -68,6 +68,7 @@ export class StageCanvas {
   private petals: Petal[] = [];
   private shards: ArmorShard[] = [];
   private chestBroken = false;
+  private showChestZonePreview = false;
 
   private bgImage: HTMLImageElement | null = null;
   private partImages: Partial<Record<CgPartKey, HTMLImageElement>> = {};
@@ -208,6 +209,10 @@ export class StageCanvas {
 
   setChestBroken(broken: boolean): void {
     this.chestBroken = broken;
+  }
+
+  setShowChestZonePreview(show: boolean): void {
+    this.showChestZonePreview = show;
   }
 
   /** 胸甲被打碎時的爆裂碎片與震動特效 */
@@ -700,7 +705,61 @@ export class StageCanvas {
         );
       }
     }
+
+    if (this.showChestZonePreview) {
+      this.drawChestZoneOverlay(
+        ctx,
+        ox + z.chest.cx * drawSize + rig.chest.x * 0.55,
+        oy + z.chest.cy * drawSize + rig.chest.y * 0.75 + breath * 0.8,
+        z.chest.rx * drawSize,
+        z.chest.ry * drawSize,
+        z.chest.cy,
+      );
+    }
+
     return true;
+  }
+
+  private drawChestZoneOverlay(
+    ctx: CanvasRenderingContext2D,
+    zcx: number,
+    zcy: number,
+    zrx: number,
+    zry: number,
+    chestY: number,
+  ): void {
+    ctx.save();
+    ctx.fillStyle = 'rgba(244, 114, 182, 0.22)';
+    ctx.strokeStyle = '#f472b6';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.ellipse(zcx, zcy, zrx, zry, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(zcx - zrx - 10, zcy);
+    ctx.lineTo(zcx + zrx + 10, zcy);
+    ctx.moveTo(zcx, zcy - zry - 6);
+    ctx.lineTo(zcx, zcy + zry + 6);
+    ctx.stroke();
+
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath();
+    ctx.arc(zcx, zcy, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText(`胸部熱區 Y=${chestY.toFixed(2)}`, zcx + 1, zcy - zry - 9);
+    ctx.fillStyle = '#fde047';
+    ctx.fillText(`胸部熱區 Y=${chestY.toFixed(2)}`, zcx, zcy - zry - 10);
+    ctx.restore();
   }
 
   private drawCharacter(
@@ -921,6 +980,23 @@ export class StageCanvas {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, w, h);
       ctx.restore();
+    }
+
+    if (this.showChestZonePreview) {
+      const chestZone = this.activeEnemy?.poseSheet?.deformZones.chest ?? {
+        cx: 0.5,
+        cy: 0.52,
+        rx: 0.14,
+        ry: 0.09,
+      };
+      this.drawChestZoneOverlay(
+        ctx,
+        bx + (chestZone.cx - 0.5) * partBaseSize + rig.chest.x,
+        by - partBaseSize * 0.5 + chestZone.cy * partBaseSize + rig.chest.y,
+        chestZone.rx * partBaseSize,
+        chestZone.ry * partBaseSize,
+        chestZone.cy,
+      );
     }
   }
 

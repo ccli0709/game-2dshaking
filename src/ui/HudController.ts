@@ -78,9 +78,9 @@ export class HudController {
       }
       if (res) {
         el.classList.add(`res-${res}`);
-        el.textContent = res === 'miss' ? '✕' : res === 'perfect' ? '★' : '✓';
+        el.textContent = res === 'miss' ? '❌' : res === 'perfect' ? '⭐' : '✅';
       } else {
-        el.textContent = idx === 3 ? '✦' : idx === 9 ? '🔥' : '🛡️';
+        el.textContent = idx === 3 ? '⚡' : idx === 9 ? '🔥' : '🛡️';
       }
     });
     this.roundProgressFill.style.width = `${(currentIndex / 10) * 100}%`;

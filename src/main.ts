@@ -299,11 +299,6 @@ class GameApp {
       this.paused = false;
       this.lastTimeMs = performance.now();
     });
-    document.getElementById('btn-vocab-reset')?.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      this.vocab.resetProgress();
-      this.refreshVocabUI();
-    });
     document.getElementById('btn-victory-next')?.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       this.startPendingNextStage();
@@ -610,11 +605,18 @@ class GameApp {
 
   private finishGuardPhase(): void {
     const feverSec = this.qte.accumulatedFeverSeconds;
-    const allValid = this.qte.results.every((r) => r !== null && r !== 'miss');
-    const allPerfect = this.qte.results.every((r) => r === 'perfect');
+    const correctCount = this.qte.results.filter((r) => r === 'perfect' || r === 'late').length;
 
-    if (allValid && !this.rig.chestBroken) {
-      const breakChance = allPerfect ? 0.85 : 0.55;
+    let breakChance = 0;
+    if (correctCount >= 10) {
+      breakChance = 1;
+    } else if (correctCount >= 8) {
+      breakChance = 0.8;
+    } else if (correctCount >= 6) {
+      breakChance = 0.5;
+    }
+
+    if (breakChance > 0 && !this.rig.chestBroken) {
       if (Math.random() < breakChance) {
         this.rig.chestBroken = true;
         this.feverSinceChestBreak = 0;
@@ -636,6 +638,15 @@ class GameApp {
           : pickRandom(this.enemy.dialogues.fever),
       );
     } else {
+      if (this.rig.chestBroken) {
+        this.feverSinceChestBreak += 1;
+        if (this.feverSinceChestBreak >= 2) {
+          this.rig.chestBroken = false;
+          this.stage.setChestBroken(false);
+          this.feverSinceChestBreak = 0;
+          this.stage.spawnFloatingText(0.5, 0.45, '胸甲恢復！', '#38bdf8', 1.2);
+        }
+      }
       this.hud.setReplyDialogue('10 次攻擊全數失誤…直接進入下一輪！');
       this.nextSpawnDelay = 0.9;
     }

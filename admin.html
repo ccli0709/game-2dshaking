@@ -18,6 +18,7 @@
             匯入 JSON
             <input type="file" id="input-import" accept="application/json" hidden />
           </label>
+          <button class="btn btn-secondary" id="btn-save-default" type="button">保存為預設值</button>
           <button class="btn btn-danger" id="btn-reset-all" type="button">還原預設</button>
           <button class="btn btn-primary" id="btn-open-front" type="button">開啟前台遊戲 ↗</button>
         </div>
@@ -87,10 +88,16 @@
                   <span>垂直偏移 (<span id="val-ps-oy">0</span>)</span>
                   <input type="range" id="input-ps-oy" min="-150" max="150" step="2" value="0" />
                 </label>
-                <label class="field">
-                  <span>胸部熱區 Y (<span id="val-ps-chesty">0.52</span>)</span>
+                <div class="field">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label for="input-ps-chesty">胸部熱區 Y (<span id="val-ps-chesty">0.52</span>)</label>
+                    <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;white-space:nowrap;">
+                      <input type="checkbox" id="chk-ps-chest-preview" />
+                      預覽熱區位置
+                    </label>
+                  </div>
                   <input type="range" id="input-ps-chesty" min="0.25" max="0.75" step="0.01" value="0.52" />
-                </label>
+                </div>
               </div>
               <div id="posesheet-status" class="hint" style="margin-top:8px;">尚未匯入 5×4 立繪（目前使用下方 8 層分件）</div>
             </div>

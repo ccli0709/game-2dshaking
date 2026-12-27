@@ -7,9 +7,9 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>2D Shaking - 豎屏節奏格擋</title>
-    <script type="module" crossorigin src="./assets/main-UUqv0EBB.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/StageCanvas-fugcf_yH.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-D9H3PQMX.css">
+    <script type="module" crossorigin src="./assets/main-PSjt7GEh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/StageCanvas-CsOmqJq5.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-bPcVRNDm.css">
   </head>
   <body>
     <div id="app">
@@ -46,10 +46,7 @@
             <span class="shield active">🛡️</span>
           </div>
 
-          <!-- 題目對話框（上方）與敵人對白框（下方，下次出題時清除） -->
-          <div class="dialogue-bubble" id="dialogue-bubble">
-            點擊開始戰鬥後將在此出題！
-          </div>
+          <!-- 敵人對白框（下次出題時清除） -->
           <div class="dialogue-bubble reply-bubble hidden" id="reply-bubble"></div>
         </header>
 
@@ -62,8 +59,11 @@
           </div>
         </div>
 
-        <!-- 底部 HUD：10 格進度條 + 導覽列 -->
+        <!-- 底部 HUD：題目對話框 + 10 格進度條 + 導覽列 -->
         <footer class="bottom-hud">
+          <div class="dialogue-bubble question-box" id="dialogue-bubble">
+            點擊開始戰鬥後將在此出題！
+          </div>
           <div class="round-panel">
             <div class="round-slots" id="round-slots"></div>
             <div class="round-progress-track">
@@ -86,8 +86,24 @@
             <p class="vocab-summary" id="vocab-summary">已精熟 0 / 5000 字</p>
             <div class="vocab-level-grid" id="vocab-level-grid"></div>
             <div class="vocab-actions">
-              <button class="nav-btn danger-btn" id="btn-vocab-reset" type="button">清除單字進度</button>
               <button class="start-btn compact-btn" id="btn-vocab-close" type="button">返回戰鬥</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 戰績與敵人解鎖彈窗 -->
+        <div class="start-modal hidden" id="stats-modal">
+          <div class="start-card vocab-card stats-card">
+            <h2>📊 戰績與角色解鎖</h2>
+            <p class="vocab-summary" id="stats-summary">累計答對 0 題｜已解鎖 1 / 10 位角色</p>
+            <div class="stats-tabs">
+              <button class="stats-tab-btn active" data-stats-tab="enemies" type="button">🛡️ 敵人解鎖 (1/10)</button>
+              <button class="stats-tab-btn" data-stats-tab="words" type="button">📖 各單字戰績</button>
+            </div>
+            <div class="stats-panel" id="stats-panel-enemies"></div>
+            <div class="stats-panel hidden" id="stats-panel-words"></div>
+            <div class="vocab-actions">
+              <button class="start-btn compact-btn" id="btn-stats-close" type="button">返回戰鬥</button>
             </div>
           </div>
         </div>

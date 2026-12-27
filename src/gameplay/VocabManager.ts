@@ -169,8 +169,16 @@ export class VocabManager {
       if (pool.length === 0) pool = this.words;
     }
 
-    const filtered = pool.length > 1 ? pool.filter((w) => w.id !== this.lastWordId) : pool;
-    const target = filtered[Math.floor(Math.random() * filtered.length)];
+    const masteredPool = this.words.filter((w) => this.isMastered(w.id));
+    let target: VocabWord;
+    if (masteredPool.length > 0 && Math.random() < 0.001) {
+      const mFiltered =
+        masteredPool.length > 1 ? masteredPool.filter((w) => w.id !== this.lastWordId) : masteredPool;
+      target = mFiltered[Math.floor(Math.random() * mFiltered.length)];
+    } else {
+      const filtered = pool.length > 1 ? pool.filter((w) => w.id !== this.lastWordId) : pool;
+      target = filtered[Math.floor(Math.random() * filtered.length)];
+    }
     this.lastWordId = target.id;
 
     const direction: QuestionDirection = Math.random() < 0.5 ? 'en2zh' : 'zh2en';

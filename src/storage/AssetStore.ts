@@ -121,7 +121,7 @@ export function createDefaultPoseSheet(image: string | null = null): PoseSheetCo
   };
 }
 
-export const DEFAULT_STYLE_PROMPT = `Japanese bishoujo anime game illustration, crisp cel-shaded coloring, clean dark variable-weight lineart, luminous anime skin shading with soft rosy blush on cheeks/shoulders/knees, glossy volumetric hair highlights, expressive jewel-like anime eyes, ornate fantasy temple/battle attire with metallic gold trim and crisp fabric folds, voluptuous busty bishoujo proportions, dynamic combat & flustered armor-broken expressions, clean solid #00FF00 chroma key green background, NO text, NO UI, NO borders, NO background shadows. Story tone: high-fantasy sacred academy & heroic duelists.`;
+export const DEFAULT_STYLE_PROMPT = `Ultra-high-definition 2D Japanese bishoujo anime game illustration, masterwork 4K-grade sharp rendering, razor-sharp facial features and jewel-like anime eyes, crisp cel-shaded coloring, clean dark variable-weight lineart, luminous anime skin shading with soft rosy blush on cheeks/shoulders/knees, glossy volumetric hair highlights, ornate fantasy temple/battle attire with metallic gold trim and crisp fabric folds, voluptuous busty bishoujo proportions. Full-body head-to-toe composition in every pose with both feet/shoes completely visible (never cropped at thighs, knees, or ankles). High-impact dynamic active attack strikes at the exact moment of impact (with dramatic weapon motion arcs, or glowing magic circles and explosive spell energy bursts for mage/caster types) & flustered armor-broken expressions, clean solid #00FF00 chroma key green background, NO text, NO UI, NO borders, NO background shadows. Story tone: high-fantasy sacred academy & heroic duelists.`;
 
 export function buildEnemySheetPrompt(enemy: EnemyProfile, stylePrompt: string = DEFAULT_STYLE_PROMPT): string {
   const dialogueSummary = [
@@ -133,7 +133,7 @@ export function buildEnemySheetPrompt(enemy: EnemyProfile, stylePrompt: string =
     `clear(戰敗): ${enemy.dialogues.clear.join(' / ')}`,
   ].join('\n  ');
 
-  return `2D anime game character sprite sheet, 5x4 grid (20 equal 1:1 square panels, total 2560x2048), clean solid #00FF00 chroma green background, consistent character design, full-body standing/action portrait, NO text, NO UI, NO borders.
+  return `Ultra-high-definition 2D anime game character sprite sheet, 5x4 grid (20 equal 1:1 square panels, total 2560x2048), clean solid #00FF00 chroma green background, consistent character design, complete head-to-toe full-body standing/action portrait (including full legs, boots/shoes, and feet in every cell), NO text, NO UI, NO borders.
 
 Art Style & World Tone:
 ${stylePrompt.trim()}
@@ -146,11 +146,11 @@ Character Spec:
 
 5x4 Panels (Left-to-Right, Top-to-Bottom):
 Row 1 (Normal Armor):
-1. idle: Confident standing combat pose, holding signature weapon at side.
-2. attackTop: High-guard windup, raising weapon overhead for a downward cleave.
-3. attackMiddle: Mid-guard windup, holding weapon horizontally at chest height.
-4. attackBottom: Low-guard windup, crouching slightly with weapon angled low.
-5. attackSlash: Lunging forward with dynamic weapon slash motion, fierce expression.
+1. idle: Confident full-body standing combat pose, holding signature weapon at side.
+2. attackTop: Active high-angle downward strike at the moment of impact—forcefully swinging weapon down from overhead with sharp slash arc (or unleashing a descending magic burst/sigil for caster types), fierce expression.
+3. attackMiddle: Active mid-level horizontal thrust/strike at the moment of impact—lunging forward with weapon thrusting/sweeping at chest height and impact shockwave (or firing a forward magic beam/spell burst for caster types).
+4. attackBottom: Active low-angle sweeping strike at the moment of impact—low lunge sweeping weapon across ankle/knee level with dynamic motion trail (or erupting ground-level magic wave for caster types).
+5. attackSlash: Explosive full-power finishing slash/spell impact—forward lunge with dramatic weapon arc or intense magic detonation, fierce expression.
 
 Row 2 (Normal Hurt / Break / Clear):
 6. hurtTop: Upper-body hit reaction, flinching backward shielding chest/head, blushing "> <" face.
@@ -159,17 +159,17 @@ Row 2 (Normal Hurt / Break / Clear):
 9. chestBreak: Upper chest armor shattered/torn, revealing fitted inner lace corset/lingerie, flustered blush.
 10. clear: Kneeling/sitting defeated on ground, exhausted breath, teary blush, weapon dropped.
 
-Row 3 (Armor-Broken — shattered armor, more skin & inner lingerie exposed, shy blushing expressions):
+Row 3 (Armor-Broken — shattered armor, more skin & inner lingerie exposed, shy blushing expressions, keeping active mid-strike impact poses for 12–15):
 11. idle_broken | 12. attackTop_broken | 13. attackMiddle_broken | 14. attackBottom_broken | 15. attackSlash_broken
 
 Row 4 (Armor-Broken Hurt & Clear):
 16. hurtTop_broken | 17. hurtMiddle_broken | 18. hurtBottom_broken | 19. chestBreak | 20. clear_broken
 
 [Output & 5x4 Import Specification — Ready for Direct Game Import]:
-- Output a SINGLE merged PNG/JPG sprite sheet image in exact 5:4 aspect ratio (5 columns × 4 rows = 20 equal 1:1 square cells, recommended total 2560x2048, each cell 512x512).
+- Output a SINGLE merged PNG/JPG sprite sheet image in exact 5:4 aspect ratio (5 columns × 4 rows = 20 equal 1:1 square cells, total 2560x2048, each cell 512x512) with crisp, sharp, high-definition details (no blurry faces or low-res artifacts).
 - Strictly NO grid lines, NO borders, NO panel dividers, NO text labels, NO numbers, NO UI elements, NO cast shadows on the background.
 - Background: 100% uniform solid #00FF00 chroma key green across all 20 cells (for one-click auto green-screen removal).
-- Alignment & Scale Consistency: Keep character horizontally centered at 50% of each 512x512 cell, bottom anchor (feet/knees) aligned at 95% from top, >=8% headroom at top, and maintain identical head-to-body scale across all 20 panels (kneeling/defeated poses stay proportionally smaller than standing poses).`;
+- Alignment & Scale Consistency: Keep full head-to-toe character horizontally centered at 50% of each 512x512 cell, entire feet/shoes completely visible with bottom anchor aligned at 95% from top, >=8% headroom at top (NO knee, thigh, or foot cropping in any cell), and maintain identical head-to-body scale across all 20 panels (kneeling/defeated poses stay proportionally smaller than standing poses).`;
 }
 
 export interface GameConfig {
@@ -831,6 +831,7 @@ export function getActiveEnemy(config: GameConfig): EnemyProfile {
 const DB_NAME = '2dshaking_assets_db_v2';
 const STORE_NAME = 'config_store';
 const CONFIG_KEY = 'active_game_config_v2';
+const CUSTOM_DEFAULT_KEY = 'custom_default_game_config_v2';
 const CHANNEL_NAME = '2dshaking_config_sync_v2';
 
 function openDb(): Promise<IDBDatabase> {
@@ -847,8 +848,55 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-export async function loadGameConfig(): Promise<GameConfig> {
+export async function loadDefaultConfig(): Promise<GameConfig> {
   const defaults = createDefaultConfig();
+  try {
+    const db = await openDb();
+    return await new Promise((resolve) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).get(CUSTOM_DEFAULT_KEY);
+      req.onsuccess = () => {
+        const saved = req.result as Partial<GameConfig> | undefined;
+        if (!saved || !Array.isArray(saved.enemies) || saved.enemies.length === 0) {
+          resolve(defaults);
+          return;
+        }
+        const mergedEnemies = defaults.enemies.map((def) => {
+          const found = saved.enemies?.find((s) => s.id === def.id);
+          if (!found) return def;
+          return {
+            ...def,
+            ...found,
+            cgParts: { ...def.cgParts, ...(found.cgParts ?? {}) },
+            dialogues: { ...def.dialogues, ...(found.dialogues ?? {}) },
+          };
+        });
+        resolve({
+          activeEnemyId: saved.activeEnemyId ?? defaults.activeEnemyId,
+          stylePrompt: saved.stylePrompt ?? defaults.stylePrompt,
+          enemies: mergedEnemies,
+        });
+      };
+      req.onerror = () => resolve(defaults);
+    });
+  } catch {
+    return defaults;
+  }
+}
+
+export async function saveAsDefaultConfig(config: GameConfig): Promise<void> {
+  const db = await openDb();
+  const snapshot = structuredClone(config);
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).put(snapshot, CUSTOM_DEFAULT_KEY);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+export async function loadGameConfig(): Promise<GameConfig> {
+  const defaults = await loadDefaultConfig();
   try {
     const db = await openDb();
     return await new Promise((resolve) => {

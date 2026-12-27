@@ -212,6 +212,10 @@ function makeParts(id: string): Record<CgPartKey, CgPartConfig> {
   };
 }
 
+function makePoseSheet(id: string): PoseSheetConfig {
+  return createDefaultPoseSheet(`${import.meta.env.BASE_URL}assets/enemies/${id}/poses/${id}-cg-merged.png`);
+}
+
 function makeDialogues(
   name: string,
   tone: {
@@ -336,6 +340,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       maxShields: 3,
       backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/kaguya/bg.svg`,
       cgParts: makeParts('kaguya'),
+      poseSheet: makePoseSheet('kaguya'),
       dialogues: makeDialogues('輝夜', {
         idle: [
           '呵呵…想觸摸我的狐耳嗎？那得先接住這一刀喔。',
@@ -390,6 +395,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       maxShields: 3,
       backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/lilith/bg.svg`,
       cgParts: makeParts('lilith'),
+      poseSheet: makePoseSheet('lilith'),
       dialogues: makeDialogues('莉莉絲', {
         idle: [
           '嘻嘻…大哥哥的眼神好色喔，想被我的鐮刀勾住嗎？',
@@ -444,6 +450,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       maxShields: 3,
       backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/seraphina/bg.svg`,
       cgParts: makeParts('seraphina'),
+      poseSheet: makePoseSheet('seraphina'),
       dialogues: makeDialogues('塞拉菲娜', {
         idle: [
           '迷途的羔羊啊…你的眼神充滿了不潔的渴望呢。',
@@ -498,6 +505,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       maxShields: 3,
       backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/akane/bg.svg`,
       cgParts: makeParts('akane'),
+      poseSheet: makePoseSheet('akane'),
       dialogues: makeDialogues('茜', {
         idle: [
           '嘿！別一直盯著人家的運動背心看啦，要打就快來！',
@@ -552,6 +560,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       maxShields: 3,
       backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/nyx/bg.svg`,
       cgParts: makeParts('nyx'),
+      poseSheet: makePoseSheet('nyx'),
       dialogues: makeDialogues('妮克斯', {
         idle: [
           '系統偵測到你的視線…正在掃描我的敏感區域。',

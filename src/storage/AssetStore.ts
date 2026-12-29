@@ -616,6 +616,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       maxShields: 3,
       backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/meiling/bg.svg`,
       cgParts: makeParts('meiling'),
+      poseSheet: makePoseSheet('meiling'),
       dialogues: makeDialogues('美鈴', {
         idle: [
           '哎呀，客官一直盯著人家的旗袍開衩看，真失禮呢～',
@@ -670,6 +671,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       maxShields: 3,
       backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/camille/bg.svg`,
       cgParts: makeParts('camille'),
+      poseSheet: makePoseSheet('camille'),
       dialogues: makeDialogues('卡蜜兒', {
         idle: [
           '歡迎來到我的茶會♥ 你的視線只能留給我一個人喔。',
@@ -724,6 +726,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       maxShields: 3,
       backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/freya/bg.svg`,
       cgParts: makeParts('freya'),
+      poseSheet: makePoseSheet('freya'),
       dialogues: makeDialogues('芙蕾雅', {
         idle: [
           '凡人，竟敢用這種放肆的眼神仰望女武神？',
@@ -778,6 +781,7 @@ export function createDefaultEnemies(): EnemyProfile[] {
       maxShields: 3,
       backgroundImage: `${import.meta.env.BASE_URL}assets/enemies/chloe/bg.svg`,
       cgParts: makeParts('chloe'),
+      poseSheet: makePoseSheet('chloe'),
       dialogues: makeDialogues('克洛伊', {
         idle: [
           '主人，您的視線一直在人家白色的圍裙上打轉呢♥',

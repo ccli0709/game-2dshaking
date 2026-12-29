@@ -182,6 +182,8 @@ export class StageCanvas {
     this.canvas.width = Math.round(this.width * dpr);
     this.canvas.height = Math.round(this.height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.ctx.imageSmoothingEnabled = true;
+    this.ctx.imageSmoothingQuality = 'high';
   }
 
   triggerHitFeedback(power = 1, color = '#fde047', hitNormY?: number): void {

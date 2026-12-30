@@ -46,12 +46,11 @@ npm run preview  # 預覽打包結果
   - **📖 各單字戰績分頁**：顯示作答過的單字英文、中文、難度、答對進度（`✓ X/5`）、錯誤次數（`✕ Y`）與畢業標記（`🎓`），並提供 **`全部`、`Lv.1 ~ Lv.10` 難度篩選按鈕（含各難度完成率 `%`）**。
 
 ### 2.4 後台管理中心（`admin.html`）與 5×4 AI 立繪工作流
-- **統一採用 5×4（20 格、`2560×2048`）立繪規格**：移除舊版 3×2 切換與「停用並切回 8 層」按鈕，匯入時可自動進行 `#00FF00` 綠幕去背並即時調整整體縮放、垂直偏移與胸部熱區 Y。
-- **「🎨 畫風與故事主軸」分頁**：內建自伊索德 5×4 立繪逆向歸納的 `DEFAULT_STYLE_PROMPT`（日式賽璐璐美少女畫風與奇幻學園決鬥世界觀），可編輯、儲存至 IndexedDB 與還原預設。
-- **「📋 複製 AI 生圖 Prompt」**：匯出時自動整合 **全局畫風提示詞**、**角色名稱與設定**、**6 類戰鬥對話台詞**，並附上完整的 `5×4` 直接匯入規格說明。
-- **已產出立繪資產**：
-  - 伊索德（`public/assets/enemies/isolde/poses/`）：全套 5×4 透明 PNG 動作圖與合併圖 `isolde-cg-merged.png`（`2560×2048`）。
-  - 輝夜（`public/assets/enemies/kaguya/poses/`）：破甲前 10 格與破甲後 5 格獨立 PNG 及 `kaguya-cg-merged.png`（其餘 4 格破甲後動作因生圖配額限制暫以對應破甲圖補位）。
+- **統一採用 5×4（20 格、`4000×4096`，單格固定寬 `800px` × 高 `1024px`）立繪規格**：移除舊版 3×2 切換與「停用並切回 8 層」按鈕。前台 `StageCanvas` 依單格長寬比（`800/1024`）等比繪製並啟用 `imageSmoothingQuality = 'high'`，避免直向立繪壓扁或手機高 DPI 螢幕模糊；匯入與切圖時皆支援 `#00FF00` 綠幕自動去背（或直接使用透明 RGBA PNG），並可即時調整整體縮放、垂直偏移與胸部熱區 Y。
+- **「🎨 畫風與故事主軸」分頁**：內建 `DEFAULT_STYLE_PROMPT`（日式賽璐璐美少女畫風、奇幻學園決鬥世界觀、`800×1024` 單格 / `4000×4096` 合併透明 RGBA 輸出與綠幕規範），可編輯、儲存至 IndexedDB 與還原預設。
+- **「📋 複製 AI 生圖 Prompt」**：匯出時自動整合 **全局畫風提示詞**、**角色名稱與設定**、**6 類戰鬥對話台詞**，並附上完整的 `5×4`（`800×1024` 單格、`4000×4096` 總解析度）直接匯入規格說明。
+- **已產出並設為預設的 10 位角色立繪資產**：
+  - 全部 10 位敵人（`isolde`、`kaguya`、`lilith`、`seraphina`、`akane`、`nyx`、`meiling`、`camille`、`freya`、`chloe`）皆已於 `public/assets/enemies/<id>/poses/<id>-cg-merged.png` 內建 `4000×4096`（單格 `800×1024`）透明背景 RGBA PNG 合併立繪，並於 `AssetStore.ts` 設為預設 `poseSheet`，部署至 GitHub Pages 後無需本機 IndexedDB 即可直接載入。
 
 ---
 
@@ -64,7 +63,7 @@ game-2dshaking/
 ├── package.json                # Vite + TypeScript 設定
 ├── public/
 │   └── assets/
-│       ├── enemies/            # 10 位美少女敵人資產 (含 isolde / kaguya 5x4 PNG)
+│       ├── enemies/            # 10 位美少女敵人資產 (皆含 4000x4096 5x4 透明 RGBA PNG 預設立繪)
 │       └── vocab/              # TOEIC 5000 單字題庫 (toeic5000.json)
 └── src/
     ├── main.ts                 # 前台遊戲主程式、鍵盤/觸控綁定、戰績與角色解鎖邏輯

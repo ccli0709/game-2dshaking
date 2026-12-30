@@ -145,6 +145,17 @@ export class StageCanvas {
           cctx.imageSmoothingEnabled = true;
           cctx.imageSmoothingQuality = 'high';
           cctx.drawImage(sheetImg, col * cellW, row * cellH, cellW, cellH, 0, 0, cellW, cellH);
+          const corner = cctx.getImageData(0, 0, 1, 1).data;
+          if (corner[3] > 200 && corner[1] > 150 && corner[1] > corner[0] * 1.35 && corner[1] > corner[2] * 1.35) {
+            const imgData = cctx.getImageData(0, 0, cellW, cellH);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i + 1] > 150 && d[i + 1] > d[i] * 1.35 && d[i + 1] > d[i + 2] * 1.35) {
+                d[i + 3] = 0;
+              }
+            }
+            cctx.putImageData(imgData, 0, 0);
+          }
           nextPoses[pose] = c;
         }
       });

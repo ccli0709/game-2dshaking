@@ -142,6 +142,8 @@ export class StageCanvas {
         c.height = cellH;
         const cctx = c.getContext('2d');
         if (cctx) {
+          cctx.imageSmoothingEnabled = true;
+          cctx.imageSmoothingQuality = 'high';
           cctx.drawImage(sheetImg, col * cellW, row * cellH, cellW, cellH, 0, 0, cellW, cellH);
           nextPoses[pose] = c;
         }
@@ -627,15 +629,17 @@ export class StageCanvas {
 
     const cols = 8;
     const rows = 10;
+    const cellAspect = img.height > 0 ? img.width / img.height : 800 / 1024;
     const isAttackPose = pose.startsWith('attack');
     const isHurtPose = pose.startsWith('hurt');
     const poseScale = isAttackPose ? 1.3 : isHurtPose ? 1 / 1.1 : 1;
-    const drawSize = baseSize * cfg.scale * poseScale;
-    const depthAnchorY = isAttackPose ? drawSize * 0.06 : isHurtPose ? -drawSize * 0.04 : 0;
-    const ox = bx + cfg.offsetX - drawSize * 0.5;
+    const drawH = baseSize * cfg.scale * poseScale;
+    const drawW = drawH * cellAspect;
+    const depthAnchorY = isAttackPose ? drawH * 0.06 : isHurtPose ? -drawH * 0.04 : 0;
+    const ox = bx + cfg.offsetX - drawW * 0.5;
     const maxBottomY = this.height * 0.92;
-    const rawOy = by + cfg.offsetY - drawSize * 0.5 + depthAnchorY;
-    const oy = Math.min(rawOy, maxBottomY - drawSize * 0.95);
+    const rawOy = by + cfg.offsetY - drawH * 0.5 + depthAnchorY;
+    const oy = Math.min(rawOy, maxBottomY - drawH * 0.95);
     const breath = Math.sin(timeSec * 2.8) * 3;
     const z = cfg.deformZones;
 
@@ -660,8 +664,8 @@ export class StageCanvas {
         rowPts.push({
           sx: u * img.width,
           sy: v * img.height,
-          dx: ox + u * drawSize + chestDx + squeezeX + hairDx + skirtDx,
-          dy: oy + v * drawSize + chestDy + hairDy,
+          dx: ox + u * drawW + chestDx + squeezeX + hairDx + skirtDx,
+          dy: oy + v * drawH + chestDy + hairDy,
         });
       }
       pts.push(rowPts);
@@ -711,10 +715,10 @@ export class StageCanvas {
     if (this.showChestZonePreview) {
       this.drawChestZoneOverlay(
         ctx,
-        ox + z.chest.cx * drawSize + rig.chest.x * 0.55,
-        oy + z.chest.cy * drawSize + rig.chest.y * 0.75 + breath * 0.8,
-        z.chest.rx * drawSize,
-        z.chest.ry * drawSize,
+        ox + z.chest.cx * drawW + rig.chest.x * 0.55,
+        oy + z.chest.cy * drawH + rig.chest.y * 0.75 + breath * 0.8,
+        z.chest.rx * drawW,
+        z.chest.ry * drawH,
         z.chest.cy,
       );
     }

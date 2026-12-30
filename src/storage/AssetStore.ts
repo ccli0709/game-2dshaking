@@ -133,7 +133,7 @@ export function buildEnemySheetPrompt(enemy: EnemyProfile, stylePrompt: string =
     `clear(戰敗): ${enemy.dialogues.clear.join(' / ')}`,
   ].join('\n  ');
 
-  return `Ultra-high-definition 2D anime game character sprite sheet, 5x4 grid (20 equal 1:1 square panels, total 2560x2048), clean solid #00FF00 chroma green background, consistent character design, complete head-to-toe full-body standing/action portrait (including full legs, boots/shoes, and feet in every cell), NO text, NO UI, NO borders.
+  return `Ultra-high-definition 2D anime game character sprite sheet, 5x4 grid (20 equal 800x1024 portrait panels, total 4000x4096), clean solid #00FF00 chroma green background, consistent character design, complete head-to-toe full-body standing/action portrait (including full legs, boots/shoes, and feet in every cell), NO text, NO UI, NO borders.
 
 Art Style & World Tone:
 ${stylePrompt.trim()}
@@ -166,10 +166,10 @@ Row 4 (Armor-Broken Hurt & Clear):
 16. hurtTop_broken | 17. hurtMiddle_broken | 18. hurtBottom_broken | 19. chestBreak | 20. clear_broken
 
 [Output & 5x4 Import Specification — Ready for Direct Game Import]:
-- Output a SINGLE merged PNG/JPG sprite sheet image in exact 5:4 aspect ratio (5 columns × 4 rows = 20 equal 1:1 square cells, total 2560x2048, each cell 512x512) with crisp, sharp, high-definition details (no blurry faces or low-res artifacts).
+- Output a SINGLE merged PNG/JPG sprite sheet image in exact 5x4 grid (5 columns × 4 rows = 20 equal 800x1024 portrait cells, total 4000x4096) with crisp, sharp, high-definition details (no blurry faces or low-res artifacts).
 - Strictly NO grid lines, NO borders, NO panel dividers, NO text labels, NO numbers, NO UI elements, NO cast shadows on the background.
 - Background: 100% uniform solid #00FF00 chroma key green across all 20 cells (for one-click auto green-screen removal).
-- Alignment & Scale Consistency: Keep full head-to-toe character horizontally centered at 50% of each 512x512 cell, entire feet/shoes completely visible with bottom anchor aligned at 95% from top, >=8% headroom at top (NO knee, thigh, or foot cropping in any cell), and maintain identical head-to-body scale across all 20 panels (kneeling/defeated poses stay proportionally smaller than standing poses).`;
+- Alignment & Scale Consistency: Keep full head-to-toe character horizontally centered at 50% of each 800x1024 cell, entire feet/shoes completely visible with bottom anchor aligned at 95% from top, >=8% headroom at top (NO knee, thigh, or foot cropping in any cell), and maintain identical head-to-body scale across all 20 panels (kneeling/defeated poses stay proportionally smaller than standing poses).`;
 }
 
 export interface GameConfig {
